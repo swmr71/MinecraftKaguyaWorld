@@ -1,6 +1,6 @@
 # MinecraftKaguyaWorld
 
-映画「超かぐや姫！」の世界を Minecraft で再現したワールドを、**Git で管理・編集できるテキスト形式**で保存するリポジトリです。
+映画「超かぐや姫！」の世界を Minecraft で再現したワールド（Java 版・統合版 Bedrock 版のどちらも可）を、**Git で管理・編集できるテキスト形式**で保存するリポジトリです。
 プロジェクトの活動が終わったあとも、誰でも Pull Request で建築を追加・修正できます。
 
 ## 構成
@@ -8,7 +8,7 @@
 | パス | 内容 |
 |---|---|
 | `world/` | テキスト化したワールド（`world.json`、`level.snbt`、`dimensions/…/c.<x>.<z>.json`） |
-| `tools/world-text/` | ワールド ⇔ テキストの変換・検査ツール（Node.js、外部ライブラリ不要） |
+| `tools/world-text/` | ワールド ⇔ テキストの変換・検査ツール（Java 版・統合版対応。Node.js、外部ライブラリ不要） |
 | `.github/workflows/validate.yml` | PR と main で、ツールのテストとワールドのテキスト検査を実行 |
 | `.github/workflows/release.yml` | main の `world/` 更新時に、ワールドを復元して zip を Release へ公開 |
 | `CONTRIBUTING.md` | 貢献の手順 |
@@ -34,12 +34,13 @@ node tools/world-text/cli.js validate world
 
 ## 配布
 
-`main` の `world/` が更新されるたびに、Release に `world.zip`（Java 版ワールドフォルダ）が公開されます。
+`main` の `world/` が更新されるたびに、Release にワールドが公開されます。Java 版は `world.zip`（ワールドフォルダ）、統合版は `world.mcworld`（ダブルクリックで開けます）です。
 
 ## 以前の内容について
 
 このリポジトリには以前、Bedrock 専用サーバーの構成一式とワールド（`CPKWorld`）がありました。
 現在の `main` からは削除してあります。履歴（コミット `5438ab4` まで）から取り出せます。
+新しいツールは統合版のワールドも扱えるので、`CPKWorld` を `to-text` で変換して `world/` に置き直すこともできます。
 
 ## ライセンス
 

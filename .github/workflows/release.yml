@@ -30,8 +30,12 @@ jobs:
           fi
           node tools/world-text/cli.js validate world
           node tools/world-text/cli.js to-world world "$RUNNER_TEMP/world"
-          (cd "$RUNNER_TEMP/world" && zip -qr "$GITHUB_WORKSPACE/world.zip" .)
+          # 統合版(Bedrock)は .mcworld(zipの直下に level.dat と db/)、Java版は world.zip
+          EDITION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('world/world.json','utf8')).edition || 'java')")
+          if [ "$EDITION" = "bedrock" ]; then ASSET=world.mcworld; else ASSET=world.zip; fi
+          (cd "$RUNNER_TEMP/world" && zip -qr "$GITHUB_WORKSPACE/$ASSET" .)
           echo "built=true" >> "$GITHUB_OUTPUT"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
 
       - name: Release を作成
         if: steps.build.outputs.built == 'true'
@@ -39,7 +43,7 @@ jobs:
         with:
           tag_name: world-${{ github.run_number }}
           name: World ${{ github.run_number }}
-          files: world.zip
+          files: ${{ steps.build.outputs.asset }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
