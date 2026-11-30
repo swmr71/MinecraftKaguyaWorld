@@ -16,6 +16,11 @@
 > ワールドのデータ（`world/`）はまだ入っていません。最初のデータは、停止した本番サーバーのワールドを
 > `to-text` で変換して追加します（手順は [world/README.md](world/README.md)）。
 
+## 扱う範囲
+
+ワールドのうち、**X・Z とも -1000〜1000（ブロック座標）の範囲だけ**を扱います。範囲の外のチャンクは `world/` に入れられず、
+自動チェックで弾かれます（詳しくは [CONTRIBUTING.md](CONTRIBUTING.md)）。
+
 ## クイックスタート
 
 ```bash
@@ -26,7 +31,7 @@ node tools/world-text/cli.js to-world world my-world
 node tools/world-text/cli.js to-text my-world world
 
 # テキストの検査
-node tools/world-text/cli.js validate world
+node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000
 ```
 
 詳しい流れは [CONTRIBUTING.md](CONTRIBUTING.md)、テキスト形式やツールの制限は

@@ -17,6 +17,12 @@ on:
 permissions:
   contents: read
 
+# このリポジトリで扱う範囲（ブロック座標。範囲にかかるチャンクは丸ごと含む）。
+# 変える場合は release.yml と world/world.json の range も合わせて直す。
+env:
+  WORLD_RANGE_X: '-1000..1000'
+  WORLD_RANGE_Z: '-1000..1000'
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -37,10 +43,10 @@ jobs:
             echo "world/world.json がまだ無いので、ワールドの検査は行いません。"
             exit 0
           fi
-          node tools/world-text/cli.js validate world
+          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
 
       - name: 復元できることを確認
         run: |
           if [ ! -f world/world.json ]; then exit 0; fi
-          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored"
+          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
           test -f "$RUNNER_TEMP/restored/level.dat"
