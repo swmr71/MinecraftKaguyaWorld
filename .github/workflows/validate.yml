@@ -1,0 +1,52 @@
+name: Validate
+
+# PR とmainへのpushで、ツールのテストと、world/ のテキストが壊れていないかの検査を行う。
+on:
+  pull_request:
+    paths:
+      - 'world/**'
+      - 'tools/**'
+      - '.github/workflows/validate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'world/**'
+      - 'tools/**'
+      - '.github/workflows/validate.yml'
+
+permissions:
+  contents: read
+
+# このリポジトリで扱う範囲（ブロック座標。範囲にかかるチャンクは丸ごと含む）。
+# 変える場合は release.yml と world/world.json の range も合わせて直す。
+env:
+  WORLD_RANGE_X: '-1000..1000'
+  WORLD_RANGE_Z: '-1000..1000'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ツールのテスト
+        working-directory: tools/world-text
+        run: npm test
+
+      - name: ワールドのテキストを検査
+        run: |
+          if [ ! -f world/world.json ]; then
+            echo "world/world.json がまだ無いので、ワールドの検査は行いません。"
+            exit 0
+          fi
+          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+
+      - name: 復元できることを確認
+        run: |
+          if [ ! -f world/world.json ]; then exit 0; fi
+          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          test -f "$RUNNER_TEMP/restored/level.dat"

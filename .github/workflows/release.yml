@@ -1,0 +1,68 @@
+name: Release world
+
+# main の world/ が更新されたら、テキストからワールドを復元して zip を Release に載せる。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'world/**'
+
+permissions:
+  contents: write
+
+# validate.yml と同じ範囲
+env:
+  WORLD_RANGE_X: '-1000..1000'
+  WORLD_RANGE_Z: '-1000..1000'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ワールドを復元して zip にする
+        id: build
+        run: |
+          if [ ! -f world/world.json ]; then
+            echo "world/world.json が無いので何もしません。"
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/world" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          # 統合版(Bedrock)は .mcworld(zipの直下に level.dat と db/)、Java版は world.zip
+          EDITION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('world/world.json','utf8')).edition || 'java')")
+          if [ "$EDITION" = "bedrock" ]; then ASSET=world.mcworld; else ASSET=world.zip; fi
+          (cd "$RUNNER_TEMP/world" && zip -qr "$GITHUB_WORKSPACE/$ASSET" .)
+          echo "built=true" >> "$GITHUB_OUTPUT"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
+
+      - name: Release を作成
+        if: steps.build.outputs.built == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: world-${{ github.run_number }}
+          name: World ${{ github.run_number }}
+          files: ${{ steps.build.outputs.asset }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Discord に通知
+        if: always() && steps.build.outputs.built == 'true'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          STATUS: ${{ job.status }}
+          URL: https://github.com/${{ github.repository }}/releases/tag/world-${{ github.run_number }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then echo "DISCORD_WEBHOOK が未設定なので通知しません。"; exit 0; fi
+          if [ "$STATUS" = "success" ]; then
+            CONTENT="✅ ワールドの配布データを作成しました: $URL"
+          else
+            CONTENT="❌ ワールドの配布データ作成に失敗しました。Actions のログを確認してください。"
+          fi
+          jq -n --arg c "$CONTENT" '{content: $c}' | curl -sS -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"

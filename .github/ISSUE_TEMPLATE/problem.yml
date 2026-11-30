@@ -1,0 +1,28 @@
+name: 問題・改善
+description: ワールドやツールの不具合、直したい点の報告
+labels: ["問題"]
+body:
+  - type: input
+    id: title-hint
+    attributes:
+      label: 一言でいうと
+      description: "内容を簡潔に（例: ○○の橋が途中で切れている）"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類
+      options:
+        - 問題（進行や動作に影響がある）
+        - 改善（今は小さいが、将来問題になりうる）
+        - ツール（変換・検査の不具合）
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 詳細
+      description: 場所（ディメンションと座標）、再現手順、エラーメッセージなど
+    validations:
+      required: true

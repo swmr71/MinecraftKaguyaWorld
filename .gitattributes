@@ -1,0 +1,3 @@
+# ワールドのテキストは改行をLFに固定する（Windowsのautocrlfで全ファイルが変更扱いになるのを防ぐ）
+world/** text eol=lf
+tools/** text eol=lf

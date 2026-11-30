@@ -1,0 +1,21 @@
+name: 機能提案・建築の提案
+description: こうしたい、こういう建築を足したい、という提案
+labels: ["機能提案"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 提案内容
+    validations:
+      required: true
+  - type: textarea
+    id: place
+    attributes:
+      label: 場所（任意）
+      description: ディメンションと座標の範囲
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: 実装について
+      options:
+        - label: 自分で PR を出すつもりです
