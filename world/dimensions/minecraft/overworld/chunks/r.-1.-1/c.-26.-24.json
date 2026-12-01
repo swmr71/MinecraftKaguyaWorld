@@ -1,0 +1,586 @@
+{
+  "chunk": [-26, -24],
+  "dataVersion": 4903,
+  "status": "minecraft:full",
+  "inhabitedTime": 177262,
+  "yPos": -4,
+  "sections": [
+    {
+      "y": -5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      }
+    },
+    {
+      "y": -4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:bedrock",
+          "1": "minecraft:water[level=0]"
+        },
+        "layers": [
+          "0*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:water[level=0]"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:black_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=true]",
+          "2": "minecraft:black_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=true]",
+          "3": "minecraft:black_stained_glass_pane[east=false,north=true,south=false,waterlogged=false,west=true]",
+          "4": "minecraft:black_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=false]",
+          "5": "minecraft:black_stained_glass_pane[east=true,north=false,south=true,waterlogged=false,west=false]",
+          "6": "minecraft:black_stained_glass_pane[east=true,north=true,south=false,waterlogged=false,west=false]",
+          "7": "minecraft:black_stained_glass_pane[east=true,north=true,south=true,waterlogged=false,west=false]",
+          "8": "minecraft:cherry_wood[axis=x]",
+          "9": "minecraft:cherry_wood[axis=y]",
+          "10": "minecraft:cherry_wood[axis=z]",
+          "11": "minecraft:dark_oak_fence_gate[facing=east,in_wall=false,open=true,powered=false]",
+          "12": "minecraft:dark_oak_fence_gate[facing=north,in_wall=false,open=true,powered=false]",
+          "13": "minecraft:dark_oak_fence_gate[facing=north,in_wall=true,open=false,powered=false]",
+          "14": "minecraft:dark_oak_fence_gate[facing=south,in_wall=false,open=true,powered=false]",
+          "15": "minecraft:dark_oak_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "16": "minecraft:dark_oak_leaves[distance=2,persistent=true,waterlogged=false]",
+          "17": "minecraft:dark_oak_leaves[distance=3,persistent=true,waterlogged=false]",
+          "18": "minecraft:dark_oak_leaves[distance=5,persistent=true,waterlogged=false]",
+          "19": "minecraft:dark_oak_leaves[distance=6,persistent=true,waterlogged=false]",
+          "20": "minecraft:dark_oak_leaves[distance=7,persistent=true,waterlogged=false]",
+          "21": "minecraft:dark_oak_planks",
+          "22": "minecraft:dark_oak_slab[type=bottom,waterlogged=false]",
+          "23": "minecraft:dark_oak_slab[type=top,waterlogged=false]",
+          "24": "minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+          "25": "minecraft:dark_oak_stairs[facing=east,half=top,shape=inner_right,waterlogged=false]",
+          "26": "minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]",
+          "27": "minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+          "28": "minecraft:dark_oak_stairs[facing=north,half=top,shape=outer_left,waterlogged=false]",
+          "29": "minecraft:dark_oak_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+          "30": "minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+          "31": "minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+          "32": "minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+          "33": "minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+          "34": "minecraft:dark_oak_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]",
+          "35": "minecraft:dark_oak_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "36": "minecraft:dark_oak_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]",
+          "37": "minecraft:dark_oak_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]",
+          "38": "minecraft:dark_oak_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]",
+          "39": "minecraft:dark_oak_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]",
+          "40": "minecraft:dark_oak_trapdoor[facing=south,half=top,open=true,powered=false,waterlogged=false]",
+          "41": "minecraft:dark_oak_trapdoor[facing=west,half=bottom,open=false,powered=false,waterlogged=false]",
+          "42": "minecraft:dark_oak_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]",
+          "43": "minecraft:dark_oak_trapdoor[facing=west,half=top,open=false,powered=false,waterlogged=false]",
+          "44": "minecraft:dark_oak_wall_sign[facing=east,waterlogged=false]",
+          "45": "minecraft:dark_oak_wall_sign[facing=south,waterlogged=false]",
+          "46": "minecraft:dark_oak_wall_sign[facing=west,waterlogged=false]",
+          "47": "minecraft:dark_oak_wood[axis=x]",
+          "48": "minecraft:dark_prismarine_slab[type=top,waterlogged=false]",
+          "49": "minecraft:grass_block[snowy=false]",
+          "50": "minecraft:green_candle[candles=2,lit=false,waterlogged=false]",
+          "51": "minecraft:green_candle[candles=3,lit=false,waterlogged=false]",
+          "52": "minecraft:green_candle[candles=4,lit=false,waterlogged=false]",
+          "53": "minecraft:green_concrete",
+          "54": "minecraft:green_glazed_terracotta[facing=east]",
+          "55": "minecraft:green_shulker_box[facing=south]",
+          "56": "minecraft:green_stained_glass",
+          "57": "minecraft:green_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]",
+          "58": "minecraft:green_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]",
+          "59": "minecraft:green_stained_glass_pane[east=false,north=true,south=false,waterlogged=false,west=false]",
+          "60": "minecraft:green_wall_banner[facing=east]",
+          "61": "minecraft:green_wall_banner[facing=north]",
+          "62": "minecraft:green_wall_banner[facing=south]",
+          "63": "minecraft:green_wall_banner[facing=west]",
+          "64": "minecraft:green_wool",
+          "65": "minecraft:lime_terracotta",
+          "66": "minecraft:mangrove_leaves[distance=3,persistent=true,waterlogged=false]",
+          "67": "minecraft:mangrove_leaves[distance=6,persistent=true,waterlogged=false]",
+          "68": "minecraft:mangrove_leaves[distance=7,persistent=true,waterlogged=false]",
+          "69": "minecraft:moss_block",
+          "70": "minecraft:moss_carpet",
+          "71": "minecraft:nether_brick_slab[type=bottom,waterlogged=false]",
+          "72": "minecraft:nether_brick_slab[type=double,waterlogged=false]",
+          "73": "minecraft:nether_brick_slab[type=top,waterlogged=false]",
+          "74": "minecraft:nether_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+          "75": "minecraft:nether_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+          "76": "minecraft:nether_brick_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+          "77": "minecraft:nether_brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+          "78": "minecraft:nether_brick_wall[east=low,north=none,south=none,up=false,waterlogged=false,west=low]",
+          "79": "minecraft:nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]",
+          "80": "minecraft:nether_brick_wall[east=none,north=tall,south=low,up=true,waterlogged=false,west=none]",
+          "81": "minecraft:nether_brick_wall[east=tall,north=none,south=none,up=true,waterlogged=false,west=none]",
+          "82": "minecraft:nether_brick_wall[east=tall,north=tall,south=none,up=true,waterlogged=false,west=tall]",
+          "83": "minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]",
+          "84": "minecraft:oak_leaves[distance=2,persistent=true,waterlogged=false]",
+          "85": "minecraft:oak_leaves[distance=3,persistent=true,waterlogged=false]",
+          "86": "minecraft:oak_leaves[distance=4,persistent=true,waterlogged=false]",
+          "87": "minecraft:oak_leaves[distance=5,persistent=true,waterlogged=false]",
+          "88": "minecraft:oak_leaves[distance=6,persistent=true,waterlogged=false]",
+          "89": "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]",
+          "90": "minecraft:smooth_stone",
+          "91": "minecraft:spruce_wood[axis=x]",
+          "92": "minecraft:spruce_wood[axis=z]",
+          "93": "minecraft:stone",
+          "94": "minecraft:water[level=0]",
+          "95": "minecraft:zombie_head[powered=false,rotation=0]",
+          "96": "minecraft:zombie_head[powered=false,rotation=10]",
+          "97": "minecraft:zombie_head[powered=false,rotation=12]",
+          "98": "minecraft:zombie_head[powered=false,rotation=14]",
+          "99": "minecraft:zombie_head[powered=false,rotation=3]",
+          "100": "minecraft:zombie_head[powered=false,rotation=7]",
+          "101": "minecraft:zombie_head[powered=false,rotation=9]"
+        },
+        "layers": [
+          "94*256",
+          "90*256",
+          "0*6 93*9 0*106 34 0*9 39 22 24 43 36 0 22 30 71 0*11 23 72 21*2 0*12 71 91 9 8 71 34 0*9 41 24 10 21 72 0*13 22 0 71 0*13 41 0*2 22 0*36",
+          "0*9 49*4 0*121 22 0*2 5 2 0*13 31 21 9 44 0*12 7 9 30 0*13 6 21 3 0*69",
+          "0*152 46 32 0*14 26 9 32 0*13 4 10 0*70",
+          "0*152 14 31 0*13 23 9 71 0*13 23 29 9 0*15 40 0*54",
+          "0*151 38 33 30 0*6 58 48 0*4 26 21 8 29 0*6 53 48*2 0*4 92 27 0*9 48 0*4 45 0*9 57 0*46",
+          "0*120 73 0*13 4 1 71 0*8 69 53 89 0 76 25 30 37 0*7 89 88 64 26 21 47 92 21 72 33 0*6 22 74 8 21 12 45 26 32 0 28 0*6 17 84 83 53 0*13 85 16 59 0*44",
+          "0*101 53 0*14 48 23 0*15 73 0*14 46 9 44 0 4 2 0*6 88 87 88 0*2 26 77 0 24 9 22 44 0*4 79 86 22 35 0*5 12 0*6 86 85 84 17 0*13 86 52 0*45",
+          "0*85 68 0*13 20 89 22 53 0*13 53 65 69 0*14 83 0*2 48 20 57 0*9 8 9 78 13 20 48*2 0*6 88 69 53 0 75 0*3 48 57 0*5 88 87 86 54 53 0*11 87 69 66 59 0*60",
+          "0*98 48 0*2 68 0*11 48*2 0 20 89 0 48 69 53 0*13 20*4 0*8 11 9 77 0 89 64 20*3 0*6 88 52 0*3 55 20*4 0*4 99 88 18 67 68 0*2 20*4 0*7 101 62 0*4 20 0*55",
+          "0*97 20 89 0*4 53 20 0*7 20 68 89 0*4 20*2 0*10 42 35 48*2 20*3 0*9 46 9 0 68 20*3 68 0*9 80 0 63 20*2 69 50 0*6 70 19 20 15 57 0 69 20*2 0*10 69 0*59",
+          "0*83 89 20 0*11 20*2 89 20*3 61 20 0*8 20 89 65 0 64*2 20*2 0*8 20 48*2 81 64 89*2 20*2 0*7 89 65 48 68 65 89 64 20 68 70 0*7 89 64 65 82 64 20*2 56 0*9 69 89*2 55 20*3 0*10 68*2 57 20*2 0*56",
+          "0*96 100 20 89 20*3 0*10 89*2 20*3 69 20 0*9 89*2 64 65 20*3 89 0*8 89 20 64*2 20*4 97 0*9 89*2 65 20*2 69 0*11 70 20*2 60 20 0*12 95 0*59",
+          "0*113 89 20*3 0*11 89*4 20*2 69 0*10 89 20*6 0*10 70 20 64 20 68 0*13 20 96 0*74",
+          "0*129 20*5 0*12 20*5 0*13 51 20 98 0*89"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:moss_carpet",
+          "2": "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]",
+          "3": "minecraft:zombie_head[powered=false,rotation=2]"
+        },
+        "layers": [
+          "0*131 2*2 0*13 1*2 3 0*107",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 0,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 6,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 7,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 8,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 9,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 10,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 11,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 12,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 13,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 14,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 15,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 16,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 17,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 18,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 19,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    }
+  ],
+  "blockEntities": [
+    {
+      "pos": [-405, -29, -375],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-408, -28, -375],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-409, -26, -372],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-411, -25, -373],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-412, -24, -375],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-410, -24, -375],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-405, -24, -374],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-409, -22, -374],
+      "nbt": "{components:{},id:\"minecraft:shulker_box\",keepPacked:0b}"
+    },
+    {
+      "pos": [-416, -22, -373],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-414, -22, -372],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-413, -22, -372],
+      "nbt": "{components:{},id:\"minecraft:banner\",keepPacked:0b}"
+    },
+    {
+      "pos": [-413, -21, -375],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-410, -21, -374],
+      "nbt": "{components:{},id:\"minecraft:banner\",keepPacked:0b}"
+    },
+    {
+      "pos": [-410, -20, -378],
+      "nbt": "{components:{},id:\"minecraft:banner\",keepPacked:0b}"
+    },
+    {
+      "pos": [-411, -20, -373],
+      "nbt": "{components:{},id:\"minecraft:shulker_box\",keepPacked:0b}"
+    },
+    {
+      "pos": [-416, -19, -378],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-408, -19, -375],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-410, -19, -373],
+      "nbt": "{components:{},id:\"minecraft:banner\",keepPacked:0b}"
+    },
+    {
+      "pos": [-412, -19, -372],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-411, -18, -373],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-410, -17, -374],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    },
+    {
+      "pos": [-412, -16, -375],
+      "nbt": "{components:{},id:\"minecraft:skull\",keepPacked:0b}"
+    }
+  ],
+  "extra": {
+    "PostProcessing": "[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+    "blending_data": "{max_section:20,min_section:-4}",
+    "block_ticks": "[]",
+    "fluid_ticks": "[]",
+    "starlight.light_version": "10",
+    "structures": "{References:{},starts:{}}"
+  }
+}

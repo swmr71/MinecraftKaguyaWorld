@@ -14,6 +14,7 @@ permissions:
 env:
   WORLD_RANGE_X: '-1000..1000'
   WORLD_RANGE_Z: '-1000..1000'
+  WORLD_DIMENSIONS: 'minecraft:overworld'
 
 jobs:
   release:
@@ -33,8 +34,9 @@ jobs:
             echo "built=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
-          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/world" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          DIMS=$(for d in $WORLD_DIMENSIONS; do printf -- '--dimension %s ' "$d"; done)
+          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z" $DIMS
+          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/world" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z" $DIMS
           # 統合版(Bedrock)は .mcworld(zipの直下に level.dat と db/)、Java版は world.zip
           EDITION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('world/world.json','utf8')).edition || 'java')")
           if [ "$EDITION" = "bedrock" ]; then ASSET=world.mcworld; else ASSET=world.zip; fi

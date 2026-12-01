@@ -1,0 +1,425 @@
+{
+  "chunk": [34, -38],
+  "dataVersion": 4903,
+  "status": "minecraft:full",
+  "inhabitedTime": 1723,
+  "yPos": -4,
+  "sections": [
+    {
+      "y": -5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      }
+    },
+    {
+      "y": -4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:bedrock",
+          "1": "minecraft:water[level=0]"
+        },
+        "layers": [
+          "0*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:water[level=0]"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:cobblestone",
+          "2": "minecraft:cobblestone_slab[type=bottom,waterlogged=false]",
+          "3": "minecraft:cracked_deepslate_bricks",
+          "4": "minecraft:cracked_stone_bricks",
+          "5": "minecraft:deepslate_brick_slab[type=bottom,waterlogged=false]",
+          "6": "minecraft:deepslate_bricks",
+          "7": "minecraft:dripstone_block",
+          "8": "minecraft:granite",
+          "9": "minecraft:iron_block",
+          "10": "minecraft:lever[face=wall,facing=east,powered=true]",
+          "11": "minecraft:light[level=15,waterlogged=false]",
+          "12": "minecraft:moss_block",
+          "13": "minecraft:mossy_cobblestone",
+          "14": "minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]",
+          "15": "minecraft:mud_bricks",
+          "16": "minecraft:packed_mud",
+          "17": "minecraft:piston_head[facing=west,short=false,type=sticky]",
+          "18": "minecraft:smooth_stone",
+          "19": "minecraft:sticky_piston[extended=true,facing=west]",
+          "20": "minecraft:stone_brick_wall[east=low,north=low,south=low,up=false,waterlogged=false,west=low]",
+          "21": "minecraft:stone_brick_wall[east=low,north=low,south=none,up=true,waterlogged=false,west=low]",
+          "22": "minecraft:stone_brick_wall[east=none,north=low,south=low,up=true,waterlogged=false,west=low]",
+          "23": "minecraft:stone_brick_wall[east=none,north=low,south=none,up=true,waterlogged=false,west=low]",
+          "24": "minecraft:stone_bricks",
+          "25": "minecraft:water[level=0]"
+        },
+        "layers": [
+          "25*256",
+          "18*256",
+          "9 0 24*2 15 24 15 12*9 9 0 24*5 12*9 9 0 24 15*4 12*9 0 24*2 15 24*2 15*2 12*8 24 15*2 24 15*3 16 15 12*7 15*2 24*2 15 8 15 7 16 12*7 24 15 24 15 8 7 16 7 8 12*7 15*5 7 16 8 7*2 8 7 12*4 15*2 16 15 16*2 7 16 15 7 15*2 7 12*6 8*2 7 16 15 8 15 16 8 12*8 16 7 8 16 7 16*2 7 16 12*7 8 16 7 16 15 7 15 8 7 16*2 15 12*4 7*2 16 7 15 16 15*2 7 8 7 8 12*5 16 15 16 7*2 8 7 16 8 15 7 12*6 8 7 15*2 8 16 15 7*2 8 12*9 16 7 8 7 8*2 7",
+          "0*2 6 0*12 14 0*2 3 0*8 14 0*2 13*2 0*2 6 0*10 14 13 1 0 6 5 0*10 1*3 6 5 11 0*9 2 1*3 0*12 2 1*3 0*14 2 1 0*15 2 0*57 11 0*54 2 1*2 0*13",
+          "0*2 3 0*13 17 19 3 10 0*11 14 0*2 3 0*11 13*2 0 6 0*11 1*3 3 0*12 1*3 0*14 1*2 0*15 2 0*144",
+          "0*2 24 0*15 24 0*15 24 0*12 13 0 4 0*11 2 13 1 4 0*13 1*2 0*14 2 1 0*160",
+          "0*2 4 0*15 24 0*15 24 0*14 24 0*13 1 24 0*14 1 0*15 2 0*160",
+          "0*2 4 0*15 4 0*15 24 0*14 24 0*14 24 0*14 2 0*176",
+          "0*2 24 0*15 24 0*15 4 0*14 24 0*14 4 0*191",
+          "0*2 4 0*15 24 0*15 4 0*14 4 0*14 24 0*191",
+          "0*2 4 0*15 24 0*15 4 0*14 24 0*14 4 0*191",
+          "0*2 24 0*15 24 0*15 24 0*14 24 0*14 4 0*191",
+          "0*2 24 0*15 24 0*15 24 0*14 24 0*14 24 0*191",
+          "0*2 24 22 0*14 24 22 0*14 4 22 0*13 4 20 23 0*12 4 20 23 0*13 21 23 0*174",
+          "0*2 4 0*15 24 0*15 24 0*14 24 0*14 4 0*191",
+          "0*2 4 0*15 24 0*15 24 0*14 24 0*14 24 0*191"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:cracked_stone_bricks",
+          "2": "minecraft:stone_brick_slab[type=top,waterlogged=false]",
+          "3": "minecraft:stone_brick_stairs[facing=east,half=bottom,shape=inner_left,waterlogged=false]",
+          "4": "minecraft:stone_brick_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]",
+          "5": "minecraft:stone_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+          "6": "minecraft:stone_brick_stairs[facing=north,half=bottom,shape=outer_right,waterlogged=false]",
+          "7": "minecraft:stone_brick_stairs[facing=south,half=bottom,shape=inner_left,waterlogged=false]",
+          "8": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "6 3 1 0*13 2 5 8 0*13 4 7 1 0*13 7 1 0*14 1 0*191",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 0,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 6,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 7,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 8,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 9,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 10,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 11,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 12,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 13,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 14,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 15,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 16,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 17,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 18,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 19,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    }
+  ],
+  "extra": {
+    "PostProcessing": "[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+    "blending_data": "{max_section:20,min_section:-4}",
+    "block_ticks": "[]",
+    "fluid_ticks": "[]",
+    "starlight.light_version": "10",
+    "structures": "{References:{},starts:{}}"
+  }
+}

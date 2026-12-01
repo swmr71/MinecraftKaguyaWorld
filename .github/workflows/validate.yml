@@ -22,6 +22,8 @@ permissions:
 env:
   WORLD_RANGE_X: '-1000..1000'
   WORLD_RANGE_Z: '-1000..1000'
+  # 扱うディメンション（オーバーワールドだけ。ネザーとエンドは対象外）。スペース区切り
+  WORLD_DIMENSIONS: 'minecraft:overworld'
 
 jobs:
   validate:
@@ -43,10 +45,12 @@ jobs:
             echo "world/world.json がまだ無いので、ワールドの検査は行いません。"
             exit 0
           fi
-          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          DIMS=$(for d in $WORLD_DIMENSIONS; do printf -- '--dimension %s ' "$d"; done)
+          node tools/world-text/cli.js validate world --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z" $DIMS
 
       - name: 復元できることを確認
         run: |
           if [ ! -f world/world.json ]; then exit 0; fi
-          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z"
+          DIMS=$(for d in $WORLD_DIMENSIONS; do printf -- '--dimension %s ' "$d"; done)
+          node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z" $DIMS
           test -f "$RUNNER_TEMP/restored/level.dat"

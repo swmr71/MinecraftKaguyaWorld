@@ -18,8 +18,14 @@
 
 ## 扱う範囲
 
-ワールドのうち、**X・Z とも -1000〜1000（ブロック座標）の範囲だけ**を扱います。範囲の外のチャンクは `world/` に入れられず、
+ワールドのうち、**X・Z とも -1000〜1000（ブロック座標）の範囲の、オーバーワールドだけ**を扱います（ネザーとエンドは対象外）。範囲の外のチャンクと、ネザー・エンドは `world/` に入れられず、
 自動チェックで弾かれます（詳しくは [CONTRIBUTING.md](CONTRIBUTING.md)）。
+
+## Web から投稿する（GitHub 不要）
+
+最新のワールド（Release の `world.mcworld`）を編集し、サイトの変換ページで統一ファイル（`.worldtext`）に変換して、投稿ページにアップロードするだけで貢献できます。
+変更したチャンクだけが取り出され、管理者向けの Pull Request が自動で作られます（承認とマージは管理者がここで行います）。
+PR は `contrib/` ブランチで作られます。本文にはコマンドブロックを含むチャンクの警告が付くので、必ず内容を確認してください。
 
 ## クイックスタート
 
@@ -31,7 +37,7 @@ node tools/world-text/cli.js to-world world my-world
 node tools/world-text/cli.js to-text my-world world
 
 # テキストの検査
-node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000
+node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000 --dimension minecraft:overworld
 ```
 
 詳しい流れは [CONTRIBUTING.md](CONTRIBUTING.md)、テキスト形式やツールの制限は
