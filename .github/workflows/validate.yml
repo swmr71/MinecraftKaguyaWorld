@@ -22,8 +22,8 @@ permissions:
 env:
   WORLD_RANGE_X: '-1000..1000'
   WORLD_RANGE_Z: '-1000..1000'
-  # 扱うディメンション（エンドは対象外）。スペース区切り
-  WORLD_DIMENSIONS: 'minecraft:overworld minecraft:the_nether'
+  # 扱うディメンション（オーバーワールドだけ。ネザーとエンドは対象外）。スペース区切り
+  WORLD_DIMENSIONS: 'minecraft:overworld'
 
 jobs:
   validate:

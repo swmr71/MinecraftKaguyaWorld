@@ -14,7 +14,7 @@ permissions:
 env:
   WORLD_RANGE_X: '-1000..1000'
   WORLD_RANGE_Z: '-1000..1000'
-  WORLD_DIMENSIONS: 'minecraft:overworld minecraft:the_nether'
+  WORLD_DIMENSIONS: 'minecraft:overworld'
 
 jobs:
   release:
