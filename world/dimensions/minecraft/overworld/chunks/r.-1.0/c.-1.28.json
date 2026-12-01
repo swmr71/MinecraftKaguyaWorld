@@ -1,0 +1,2283 @@
+{
+  "chunk": [-1, 28],
+  "dataVersion": 4903,
+  "status": "minecraft:full",
+  "inhabitedTime": 22474,
+  "yPos": -4,
+  "sections": [
+    {
+      "y": -5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      }
+    },
+    {
+      "y": -4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:bedrock",
+          "1": "minecraft:water[level=0]"
+        },
+        "layers": [
+          "0*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256",
+          "1*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:water[level=0]"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:gravel",
+          "2": "minecraft:smooth_stone",
+          "3": "minecraft:water[level=0]"
+        },
+        "layers": [
+          "3*256",
+          "2*256",
+          "0*64 1*4 0*12 1*5 0*11 1*5 0*11 1*5 0*11 1*5 0*11 1*5 0*11 1*15 0 1*14 0*2 1*9 0*55",
+          "0*80 1*3 0*13 1*4 0*12 1*4 0*12 1*4 0*12 1*3 0*13 1*15 0 1*14 0*2 1*9 0*55",
+          "0*160 1*15 0 1*14 0*2 1*9 0*55",
+          "0*160 1*15 0 1*13 0*3 1*3 0*2 1*3 0*56",
+          "0*160 1*15 0 1*13 0*3 1*3 0*2 1*3 0*56",
+          "0*160 1*14 0*2 1*10 0*70",
+          "0*160 1*14 0*2 1*10 0*70",
+          "0*160 1*11 0*8 1*2 0*4 1 0*70",
+          "0*160 1*11 0*8 1*2 0*75",
+          "0*162 1*4 0*2 1*3 0*8 1*2 0*75",
+          "0*162 1*4 0*2 1*3 0*8 1*2 0*75",
+          "0*162 1*4 0*2 1*3 0*8 1 0*76",
+          "0*162 1*3 0*3 1*2 0*86",
+          "0*163 1*2 0*91"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": -1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:gravel",
+          "2": "minecraft:podzol[snowy=false]"
+        },
+        "layers": [
+          "0*163 1*2 0*91",
+          "0*164 1 0*91",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "2*160 0*96",
+          "2*160 0*96",
+          "2*160 0*96",
+          "2*160 0*96",
+          "2*160 0*96"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean",
+          "1": "minecraft:swamp"
+        },
+        "cells": "0*32 1*12 0*4 1*12 0*4"
+      }
+    },
+    {
+      "y": 0,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
+          "2": "minecraft:campfire[facing=west,lit=true,signal_fire=false,waterlogged=false]",
+          "3": "minecraft:podzol[snowy=false]",
+          "4": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "3*160 0*96",
+          "3*160 4*16 0*80",
+          "3*160 4*16 0*80",
+          "0*5 3*11 0*3 3*141 4*16 0*80",
+          "0*6 3*10 0*5 3*11 0*4 3*124 4*16 0*80",
+          "0*7 3*9 0*6 3*10 0*5 3*11 0*4 3*12 0*2 3*94 4*16 0*80",
+          "0*8 3*8 0*7 3*9 0*6 3*10 0*6 3*10 0*4 3*12 0*3 3*13 0 3*63 4*16 0*80",
+          "0*8 3*8 0*8 3*8 0*7 3*9 0*6 3*10 0*6 3*10 0*5 3*11 0*4 3*12 0*3 3*13 0*3 3*13 0*3 3*12 0 4*16 0*80",
+          "0*9 3*7 0*8 3*8 0*8 3*8 0*7 3*9 0*7 3*9 0*6 3*10 0*6 3*10 0*5 3*11 0*4 3*12 0*5 3*10 0 4*16 0*80",
+          "0*9 3*7 0*9 3*7 0*8 3*8 0*8 3*8 0*7 3*9 0*8 3*8 0*8 3*8 0*8 3*7 0*9 3*7 0*8 2 0 3*5 0*2 4*16 0*80",
+          "0*10 3*6 0*9 3*7 0*9 3*7 0*8 3*8 0*8 3*8 0*8 3*8 0*9 3*7 0*9 3*5 0*12 3*3 0*19 4*16 0*80",
+          "0*10 3*6 0*10 3*6 0*9 3*7 0*9 3*7 0*9 3*7 0*9 3*7 0*10 3*5 0*49 4*16 0*80",
+          "0*10 3*6 0*10 3*6 0*10 3*6 0*9 3*7 0*9 3*7 0*10 3*6 0*13 1 0*50 4*16 0*80",
+          "0*11 3*5 0*10 3*6 0*10 3*6 0*10 3*6 0*10 3*6 0*11 3*5 0*64 4*16 0*80",
+          "0*12 3*4 0*11 3*5 0*10 3*6 0*10 3*6 0*10 3*6 0*11 3*5 0*64 4*16 0*80",
+          "0*12 3*4 0*12 3*4 0*11 3*5 0*10 3*6 0*10 3*6 0*12 3*3 0*65 4*16 0*80"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean",
+          "1": "minecraft:swamp"
+        },
+        "cells": "1*12 0*4 1*12 0*4 1*12 0*4 1*12 0*4"
+      }
+    },
+    {
+      "y": 1,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:campfire[facing=east,lit=true,signal_fire=false,waterlogged=false]",
+          "2": "minecraft:podzol[snowy=false]",
+          "3": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "0*13 2*3 0*13 2*3 0*13 2*3 0*11 2*5 0*11 2*5 0*80 3*16 0*80",
+          "0*13 2*3 0*13 2*3 0*13 2*2 0*13 2*4 0*96 3*16 0*80",
+          "0*29 2 0*15 2*2 0*113 3*16 0*80",
+          "0*46 1 0*113 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80",
+          "0*160 3*16 0*80"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean",
+          "1": "minecraft:swamp"
+        },
+        "cells": "1*12 0*4 1*12 0*4 1*12 0*4 1*12 0*4"
+      }
+    },
+    {
+      "y": 2,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean",
+          "1": "minecraft:swamp"
+        },
+        "cells": "1*12 0*4 1*12 0*4 1*12 0*4 1*12 0*4"
+      }
+    },
+    {
+      "y": 3,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean",
+          "1": "minecraft:swamp"
+        },
+        "cells": "1*12 0*52"
+      }
+    },
+    {
+      "y": 4,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 5,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:stone_bricks"
+        },
+        "layers": [
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "0*160 1*16 0*80",
+          "1*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 6,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:anvil[facing=east]",
+          "2": "minecraft:anvil[facing=west]",
+          "3": "minecraft:black_stained_glass",
+          "4": "minecraft:chiseled_tuff_bricks",
+          "5": "minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]",
+          "6": "minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]",
+          "7": "minecraft:deepslate_brick_slab[type=bottom,waterlogged=false]",
+          "8": "minecraft:deepslate_brick_slab[type=double,waterlogged=false]",
+          "9": "minecraft:deepslate_brick_slab[type=top,waterlogged=false]",
+          "10": "minecraft:granite",
+          "11": "minecraft:gray_stained_glass",
+          "12": "minecraft:grindstone[face=wall,facing=north]",
+          "13": "minecraft:grindstone[face=wall,facing=south]",
+          "14": "minecraft:iron_chain[axis=z,waterlogged=false]",
+          "15": "minecraft:lectern[facing=east,has_book=false,powered=false]",
+          "16": "minecraft:light[level=15,waterlogged=false]",
+          "17": "minecraft:mangrove_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+          "18": "minecraft:mangrove_door[facing=east,half=lower,hinge=right,open=false,powered=false]",
+          "19": "minecraft:mangrove_door[facing=east,half=upper,hinge=left,open=false,powered=false]",
+          "20": "minecraft:mangrove_door[facing=east,half=upper,hinge=right,open=false,powered=false]",
+          "21": "minecraft:mangrove_door[facing=north,half=lower,hinge=left,open=false,powered=false]",
+          "22": "minecraft:mangrove_door[facing=north,half=upper,hinge=left,open=false,powered=false]",
+          "23": "minecraft:mangrove_door[facing=south,half=lower,hinge=left,open=false,powered=false]",
+          "24": "minecraft:mangrove_door[facing=south,half=upper,hinge=left,open=false,powered=false]",
+          "25": "minecraft:mangrove_door[facing=west,half=lower,hinge=left,open=false,powered=false]",
+          "26": "minecraft:mangrove_door[facing=west,half=upper,hinge=left,open=false,powered=false]",
+          "27": "minecraft:mangrove_fence[east=false,north=false,south=false,waterlogged=false,west=false]",
+          "28": "minecraft:mangrove_fence[east=false,north=false,south=true,waterlogged=false,west=true]",
+          "29": "minecraft:mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=false]",
+          "30": "minecraft:mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=true]",
+          "31": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+          "32": "minecraft:mangrove_fence[east=true,north=false,south=true,waterlogged=false,west=false]",
+          "33": "minecraft:mangrove_fence[east=true,north=true,south=false,waterlogged=false,west=false]",
+          "34": "minecraft:mangrove_fence_gate[facing=north,in_wall=false,open=false,powered=false]",
+          "35": "minecraft:mangrove_fence_gate[facing=south,in_wall=false,open=false,powered=false]",
+          "36": "minecraft:mangrove_fence_gate[facing=west,in_wall=false,open=false,powered=false]",
+          "37": "minecraft:mangrove_hanging_sign[attached=false,rotation=0,waterlogged=false]",
+          "38": "minecraft:mangrove_hanging_sign[attached=true,rotation=11,waterlogged=false]",
+          "39": "minecraft:mangrove_hanging_sign[attached=true,rotation=13,waterlogged=false]",
+          "40": "minecraft:mangrove_planks",
+          "41": "minecraft:mangrove_shelf[facing=east,powered=false,side_chain=unconnected,waterlogged=false]",
+          "42": "minecraft:mangrove_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+          "43": "minecraft:mangrove_shelf[facing=south,powered=false,side_chain=unconnected,waterlogged=false]",
+          "44": "minecraft:mangrove_shelf[facing=west,powered=false,side_chain=unconnected,waterlogged=false]",
+          "45": "minecraft:mangrove_slab[type=bottom,waterlogged=false]",
+          "46": "minecraft:mangrove_slab[type=double,waterlogged=false]",
+          "47": "minecraft:mangrove_slab[type=top,waterlogged=false]",
+          "48": "minecraft:mangrove_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+          "49": "minecraft:mangrove_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+          "50": "minecraft:mangrove_stairs[facing=west,half=top,shape=straight,waterlogged=false]",
+          "51": "minecraft:mangrove_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]",
+          "52": "minecraft:mangrove_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "53": "minecraft:mangrove_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]",
+          "54": "minecraft:mangrove_trapdoor[facing=east,half=top,open=true,powered=false,waterlogged=false]",
+          "55": "minecraft:mangrove_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]",
+          "56": "minecraft:mangrove_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]",
+          "57": "minecraft:mangrove_wall_hanging_sign[facing=east,waterlogged=false]",
+          "58": "minecraft:mangrove_wall_hanging_sign[facing=north,waterlogged=false]",
+          "59": "minecraft:mangrove_wall_hanging_sign[facing=south,waterlogged=false]",
+          "60": "minecraft:mangrove_wall_sign[facing=east,waterlogged=false]",
+          "61": "minecraft:nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "62": "minecraft:netherrack",
+          "63": "minecraft:ochre_froglight[axis=z]",
+          "64": "minecraft:polished_granite",
+          "65": "minecraft:red_terracotta",
+          "66": "minecraft:redstone_block",
+          "67": "minecraft:rooted_dirt",
+          "68": "minecraft:sandstone",
+          "69": "minecraft:stone_bricks",
+          "70": "minecraft:stripped_mangrove_log[axis=x]",
+          "71": "minecraft:stripped_mangrove_log[axis=y]",
+          "72": "minecraft:stripped_mangrove_log[axis=z]",
+          "73": "minecraft:tinted_glass",
+          "74": "minecraft:waxed_copper_chain[axis=z,waterlogged=false]",
+          "75": "minecraft:waxed_copper_grate[waterlogged=false]",
+          "76": "minecraft:waxed_copper_lantern[hanging=true,waterlogged=false]",
+          "77": "minecraft:waxed_exposed_copper_golem_statue[copper_golem_pose=standing,facing=west,waterlogged=false]",
+          "78": "minecraft:waxed_lightning_rod[facing=down,powered=false,waterlogged=false]",
+          "79": "minecraft:waxed_lightning_rod[facing=north,powered=false,waterlogged=false]",
+          "80": "minecraft:waxed_lightning_rod[facing=south,powered=false,waterlogged=false]",
+          "81": "minecraft:waxed_lightning_rod[facing=up,powered=false,waterlogged=false]"
+        },
+        "layers": [
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*12 66 0*2 66 0*11",
+          "69*5 64 10*2 64*2 10*2 67 64*3 69*5 64 10*2 64*2 10*3 64*3 69*5 10 64*2 10*2 64*3 67*2 10 69*5 67 64*2 10 67 64*3 10 67*2 69*5 10 67*2 64*2 67 10*2 64*3 69*5 10*3 64*2 67*2 10 64*3 69*5 64*3 67 10 64*3 67 10 67 69*5 64*3 67 10 64*3 10*2 67 69*5 10*3 64*2 67*2 10 64*3 69*5 67*2 10 64*2 67*2 10 64*3 69*5 10 64*2 10 67 64*3 10*2 67 69*5 10 64*2 10*2 64*3 67 10*2 69*5 64 10*2 64*2 67 10*2 64*3 69*5 64 10*2 64*2 10*3 64*3 69*5 10 64*2 10*2 64*3 10 67 10 69*5 67 64*2 10*2 64*3 67 10 67",
+          "23 0*11 16 0*19 21 0*16 18 0*14 71*3 41 0*12 15 40 44 52 0*12 40*2 77 41 0*12 40*2 70 41 0*12 40*2 77 41 0*12 15 40 44 52 0*12 71*3 41 0*13 17 0*14 23 0*31 21 0*15 11 18 0*14",
+          "24 0*31 22 0*16 20 0*14 72 71 6 0*13 51 57 45 0*13 81 0 56 0*13 81 0*15 81 0 55 0*13 52 57 45 0*13 72 71 6 0*14 19 0*14 24 0*31 22 0*15 11 20 0*14",
+          "43 0*31 42 0*15 42 41 0*14 72 71 60 0*13 43 0*15 81 0*15 81 0*15 81 0*15 42 0*15 72 71 60 0*13 34 41 0*14 43 0*31 42 0*15 42 41 0*14",
+          "48 0*15 36 0*15 49 0*15 46 52 0*14 71*2 41 0*13 48 0*15 78 0*15 78 0*15 78 0*15 49 0*15 71*2 41 0*13 46 54 0*14 48 0*15 36 0*15 49 0*15 46 52 0*14",
+          "50 41 0*14 62 36 0*15 41 0*14 6 50 0*14 42 71 50 0*13 65 48 0*14 50 0*15 47 0*15 50 0*15 65 49 0*14 42 71 50 0*13 6 50 0*14 50 41 0*14 62 36 0*14 11 41 0*14 6 50 0*14",
+          "68 50 60 0*14 45 60 0*13 68 50 60 0*13 5 32 41 0*14 71 75 50 34 53 0*10 5 29 0 80 0*12 68 50 60 74 0*12 25 45 0 74 0*12 68 50 60 74 0*12 5 32 41 79 0*12 73 71 75 50 35 0*11 5 33 41 0*13 68 50 60 0*13 3 45 60 0*13 68 50 60 0*13 5 32 41 0*13",
+          "0 63 52 47 0*13 63 52 36 60 0*12 63 52 47 0*13 63 52 46 47 0*12 71 45*3 37 9*2 0*9 63 52 34 28 37 9*2 0*9 63 52 34 31 37 9 7 0*8 26 63 52 34 31 37 9 7 0*9 63 52 34 31 37 9 7 0*9 63 52 34 30 37 9*2 0*9 71 45*3 37 9*2 0*9 63 52 46 47 0*12 63 52 47 0*13 63 52 36 60 0*12 63 52 47 0*13 63 52 46 47 0*11",
+          "0 72 9*2 46 9*3 0*9 72 76 46 47 34 0*11 72 9*2 46 9*3 0*9 72 9 8*3 7*2 0*9 71 9 8*3 7 0*9 70 72 9 8*2 7 0*10 70 72 9 8*2 7 0*10 70 72 9 8*2 7 0*10 70 72 9 8*2 7 0*10 70 72 9 8*2 7 0*11 71 9 8*3 7 0*10 72 9 8*3 7*2 0*9 72 9*2 46 9*3 0*9 72 76 46 47 34 0*11 72 9*2 46 9*3 0*9 72 9 8*3 7*2 0*8",
+          "4 8 7*4 0*10 4 9 8*2 9 8 7*2 0*8 4 9 7*4 0*10 4 9 7 0*14 71 8 7*2 0*11 4 1 7 0*13 4 9 7 16 0*12 4 9 7 16 0*12 4 9 7 0*13 4 2 7 0*14 71 8 7*2 0*11 4 8 7 0*3 16 0*9 4 8 7*4 0*10 4 9 8*2 9 8 7*2 0*8 4 9 7*4 0*10 4 9 7 0*13",
+          "4 61 38 0*13 4 6 0*14 4 61 39 0*13 4 2 0*15 71 59 0 27 0*11 4 6 0*14 4 13 0*14 4 14 0*14 4 12 0*14 4 6 0*15 71 58 16 27 0*11 4 1 0*14 4 61 38 0*13 4 6 0*14 4 61 39 0*13 4 2 0*14"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 7,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:anvil[facing=east]",
+          "2": "minecraft:anvil[facing=west]",
+          "3": "minecraft:barrier[waterlogged=false]",
+          "4": "minecraft:birch_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+          "5": "minecraft:blast_furnace[facing=west,lit=false]",
+          "6": "minecraft:blue_carpet",
+          "7": "minecraft:blue_stained_glass",
+          "8": "minecraft:cauldron",
+          "9": "minecraft:chiseled_tuff_bricks",
+          "10": "minecraft:crimson_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "11": "minecraft:cyan_carpet",
+          "12": "minecraft:cyan_stained_glass",
+          "13": "minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]",
+          "14": "minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]",
+          "15": "minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]",
+          "16": "minecraft:deepslate_tile_slab[type=double,waterlogged=false]",
+          "17": "minecraft:deepslate_tile_slab[type=top,waterlogged=false]",
+          "18": "minecraft:end_stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "19": "minecraft:flower_pot",
+          "20": "minecraft:grindstone[face=wall,facing=north]",
+          "21": "minecraft:grindstone[face=wall,facing=south]",
+          "22": "minecraft:hopper[enabled=true,facing=down]",
+          "23": "minecraft:iron_chain[axis=y,waterlogged=false]",
+          "24": "minecraft:iron_chain[axis=z,waterlogged=false]",
+          "25": "minecraft:lectern[facing=north,has_book=false,powered=false]",
+          "26": "minecraft:lectern[facing=south,has_book=false,powered=false]",
+          "27": "minecraft:light[level=15,waterlogged=false]",
+          "28": "minecraft:light_blue_carpet",
+          "29": "minecraft:light_blue_stained_glass",
+          "30": "minecraft:mangrove_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+          "31": "minecraft:mangrove_door[facing=east,half=lower,hinge=right,open=false,powered=false]",
+          "32": "minecraft:mangrove_door[facing=east,half=upper,hinge=left,open=false,powered=false]",
+          "33": "minecraft:mangrove_door[facing=east,half=upper,hinge=right,open=false,powered=false]",
+          "34": "minecraft:mangrove_door[facing=west,half=lower,hinge=left,open=false,powered=false]",
+          "35": "minecraft:mangrove_door[facing=west,half=lower,hinge=right,open=false,powered=false]",
+          "36": "minecraft:mangrove_door[facing=west,half=upper,hinge=left,open=false,powered=false]",
+          "37": "minecraft:mangrove_door[facing=west,half=upper,hinge=right,open=false,powered=false]",
+          "38": "minecraft:mangrove_fence[east=false,north=false,south=false,waterlogged=false,west=false]",
+          "39": "minecraft:mangrove_fence[east=false,north=false,south=true,waterlogged=false,west=false]",
+          "40": "minecraft:mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=false]",
+          "41": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=false]",
+          "42": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+          "43": "minecraft:mangrove_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+          "44": "minecraft:mangrove_fence[east=true,north=false,south=true,waterlogged=false,west=true]",
+          "45": "minecraft:mangrove_fence_gate[facing=north,in_wall=false,open=false,powered=false]",
+          "46": "minecraft:mangrove_fence_gate[facing=north,in_wall=true,open=false,powered=false]",
+          "47": "minecraft:mangrove_fence_gate[facing=south,in_wall=false,open=false,powered=false]",
+          "48": "minecraft:mangrove_fence_gate[facing=west,in_wall=false,open=false,powered=false]",
+          "49": "minecraft:mangrove_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "50": "minecraft:mangrove_hanging_sign[attached=true,rotation=11,waterlogged=false]",
+          "51": "minecraft:mangrove_hanging_sign[attached=true,rotation=13,waterlogged=false]",
+          "52": "minecraft:mangrove_shelf[facing=east,powered=false,side_chain=unconnected,waterlogged=false]",
+          "53": "minecraft:mangrove_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+          "54": "minecraft:mangrove_shelf[facing=south,powered=false,side_chain=unconnected,waterlogged=false]",
+          "55": "minecraft:mangrove_slab[type=bottom,waterlogged=false]",
+          "56": "minecraft:mangrove_slab[type=double,waterlogged=false]",
+          "57": "minecraft:mangrove_slab[type=top,waterlogged=false]",
+          "58": "minecraft:mangrove_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+          "59": "minecraft:mangrove_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+          "60": "minecraft:mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+          "61": "minecraft:mangrove_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+          "62": "minecraft:mangrove_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "63": "minecraft:mangrove_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]",
+          "64": "minecraft:mangrove_wall_hanging_sign[facing=north,waterlogged=false]",
+          "65": "minecraft:mangrove_wall_hanging_sign[facing=south,waterlogged=false]",
+          "66": "minecraft:mangrove_wall_sign[facing=east,waterlogged=false]",
+          "67": "minecraft:mangrove_wall_sign[facing=north,waterlogged=false]",
+          "68": "minecraft:mangrove_wall_sign[facing=south,waterlogged=false]",
+          "69": "minecraft:nether_brick_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]",
+          "70": "minecraft:nether_brick_wall[east=none,north=low,south=none,up=true,waterlogged=false,west=none]",
+          "71": "minecraft:nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "72": "minecraft:nether_brick_wall[east=none,north=none,south=tall,up=true,waterlogged=false,west=tall]",
+          "73": "minecraft:nether_brick_wall[east=none,north=tall,south=none,up=true,waterlogged=false,west=tall]",
+          "74": "minecraft:netherrack",
+          "75": "minecraft:sea_lantern",
+          "76": "minecraft:stripped_mangrove_log[axis=y]",
+          "77": "minecraft:stripped_mangrove_wood[axis=z]",
+          "78": "minecraft:waxed_copper_golem_statue[copper_golem_pose=standing,facing=west,waterlogged=false]",
+          "79": "minecraft:waxed_copper_lantern[hanging=true,waterlogged=false]",
+          "80": "minecraft:waxed_exposed_copper_bulb[lit=false,powered=false]",
+          "81": "minecraft:white_carpet"
+        },
+        "layers": [
+          "9 72 40 0*13 9 10 79 0*13 9 73 39 0*13 9 0 48 0*14 76 43 46 71 0*11 9 14 55 57 0*12 9 59 68 0*13 9 63 0*14 9 61 67 0*13 9 14 55 57 0*13 76 44 46 71 0*11 9 0 48 0*13 9 72 40 0*13 9 10 79 0*13 9 73 39 0*13 9 0 48 0*13",
+          "9 74 56 57 0*12 9 74 56 57 0*12 9 74 56 57 0*12 9 74 55 56 61 0*12 76 56 55 56 62 0*10 9 56 55*2 59 0*11 9 55 56 55 57 66 0*10 9 55 56 55 57 66 0*10 9 55 56 55 57 66 0*10 9 56 55*2 61 0*12 76 56 55 56 62 0*10 9 74 55*2 59 0*11 9 74 56 57 0*12 9 74 56 57 0*12 9 74 56 57 0*12 9 74 55 56 61 0*11",
+          "48 0*2 78 62 0*11 35 27 0 80 66 0*11 60 0*2 78 62 0*11 9 31 0*2 52 0*12 76 64 0 69 0*11 9 14 0*2 49 0*11 9 26 0*2 48 0*11 9 4 0*2 41 0*11 9 25 0*2 48 0*11 9 14 0*2 49 0*12 76 64 0 70 0*11 9 30 0*2 52 0*11 48 0*2 78 62 0*11 35 27 0 80 66 0*11 60 0*2 78 62 0*11 9 31 0*2 52 0*11",
+          "58 0*15 37 0*15 60 0*15 9 33 0*15 76 0*14 8*2 0*14 5 18 0*14 42 19 0*14 5 18 0*14 9 8 0*15 76 0*14 9 32 0*14 58 0*15 37 0*15 60 0*15 9 33 0*14",
+          "58 0*15 77 0*15 48 0*15 9 52 0*15 76 52 0*13 9 23 0*14 5 18 0*14 42 66 0*14 5 18 0*14 9 23 0*14 9 76 52 0*13 9 52 0*14 58 0*15 77 0*15 48 0*15 9 52 0*14",
+          "48*2 0*14 34 0*15 60 48 0*14 8 41 0*15 76 52 0*6 3 0*6 9 23 0*7 3 29 12 3*2 7 0 5 18 0*7 3 12 29 12 3 12 3 42 66 0*8 75 7 3 29 75 3 5 18 0*13 3 9 23 0*15 76 52 0*13 8 41 0*14 48*2 0*14 34 0*15 60 48 0*14 8 41 0*14",
+          "58 0*15 36 0*15 60 0*15 8 0*16 76 56 57 0*4 3 12 0*6 9 22 0*6 3 29 0*2 11 81 0*2 5 18 0*4 17*2 3 7 0*3 6 0 28 42 66 0*4 17*2 0*3 11 28 0*2 11 5 18 0*4 17*2 0*7 11 9 22 0*15 76 56 57 0*12 8 0*15 58 0*15 36 0*15 60 0*15 8 0*15",
+          "58 52 0*14 77 52 0*14 48 52 0*15 77 48 53*2 17*3 0*9 76 13 55*2 16*2 15 81 0*8 77 52 45 17 15*3 6 0*8 77 66 45 17 15 0*2 28 0*8 77 48 45 17 15 0*11 77 66 45 17 15 0*11 77 52 47 17 15*3 0*9 76 13 55*2 17 16 15 0*9 77 48 54*2 17*3 0*8 58 52 0*14 77 52 0*14 48 52 0*15 77 48 53*2 17*3 0*8",
+          "0 55 56 57*2 16 15*2 0*9 56 57 0*2 17*3 0*9 55 56 57*2 16 15*2 0*9 17*3 16 15 0*11 76 17 16*2 15 0*11 77 17 15 0*13 77 17 15 0*13 77 17 15 0*13 77 17 15 0*13 17*2 15 0*13 16*5 15 0*10 16 17*2 16 15 0*11 55 56 57*2 16 15*2 0*9 56 57 0*2 17*3 0*9 55 56 57*2 16 15*2 0*9 17*3 16 15 0*10",
+          "9 71 50 15*2 0*11 9 14 16*2 15 0*11 9 71 51 15*2 0*11 9 2 0*15 76 65 0 38 0*11 9 14 0*14 9 21 0*14 9 24 0*14 9 20 0*14 9 14 0*15 76 64 27 38 0*11 9 1 0*14 9 71 50 15*2 0*11 9 14 16*2 15 0*11 9 71 51 15*2 0*11 9 2 0*14",
+          "9 72 40 0*13 9 10 79 0*13 9 73 39 0*13 9 0 48 0*14 76 43 46 71 0*11 9 14 55 57 0*12 9 59 68 0*13 9 63 0*14 9 61 67 0*13 9 14 55 57 0*13 76 44 46 71 0*11 9 0 48 0*13 9 72 40 0*13 9 10 79 0*13 9 73 39 0*13 9 0 48 0*13",
+          "9 74 56 57 0*12 9 74 56 57 0*12 9 74 56 57 0*12 9 74 55 56 61 0*12 76 56 55 56 62 0*10 9 56 55*2 59 0*11 9 55 56 55 57 66 0*10 9 55 56 55 57 66 0*10 9 55 56 55 57 66 0*10 9 56 55*2 61 0*12 76 56 55 56 62 0*10 9 74 55*2 59 0*11 9 74 56 57 0*12 9 74 56 57 0*12 9 74 56 57 0*12 9 74 55 56 61 0*11",
+          "48 0*2 78 62 0*11 35 27 0 80 66 0*11 60 0*2 78 62 0*11 9 31 0*2 52 0*12 76 64 0 69 0*11 9 14 0*2 49 0*11 9 26 0*2 48 0*11 9 4 0*2 41 0*11 9 25 0*2 48 0*11 9 14 0*2 49 0*12 76 64 0 70 0*11 9 30 0*2 52 0*11 48 0*2 78 62 0*11 35 27 0 80 66 0*11 60 0*2 78 62 0*11 9 31 0*2 52 0*11",
+          "58 0*15 37 0*15 60 0*15 9 33 0*15 76 0*14 8*2 0*14 5 18 0*14 42 19 0*14 5 18 0*14 9 8 0*15 76 0*14 9 32 0*14 58 0*15 37 0*15 60 0*15 9 33 0*14",
+          "58 0*15 77 0*15 48 0*15 9 52 0*15 76 52 0*13 9 23 0*14 5 18 0*14 42 66 0*14 5 18 0*14 9 23 0*14 9 76 52 0*13 9 52 0*14 58 0*15 77 0*15 48 0*15 9 52 0*14",
+          "48*2 0*14 34 0*15 60 48 0*14 8 41 0*15 76 52 0*13 9 23 0*14 5 18 0*14 42 66 0*14 5 18 0*14 9 23 0*15 76 52 0*13 8 41 0*14 48*2 0*14 34 0*15 60 48 0*14 8 41 0*14"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 8,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:anvil[facing=east]",
+          "2": "minecraft:anvil[facing=west]",
+          "3": "minecraft:barrier[waterlogged=false]",
+          "4": "minecraft:birch_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+          "5": "minecraft:blast_furnace[facing=west,lit=false]",
+          "6": "minecraft:cauldron",
+          "7": "minecraft:chiseled_tuff_bricks",
+          "8": "minecraft:crimson_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "9": "minecraft:crimson_trapdoor[facing=east,half=bottom,open=false,powered=false,waterlogged=false]",
+          "10": "minecraft:crimson_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "11": "minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]",
+          "12": "minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]",
+          "13": "minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]",
+          "14": "minecraft:deepslate_tile_slab[type=double,waterlogged=false]",
+          "15": "minecraft:deepslate_tile_slab[type=top,waterlogged=false]",
+          "16": "minecraft:end_stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "17": "minecraft:flower_pot",
+          "18": "minecraft:grindstone[face=wall,facing=north]",
+          "19": "minecraft:grindstone[face=wall,facing=south]",
+          "20": "minecraft:hopper[enabled=true,facing=down]",
+          "21": "minecraft:iron_chain[axis=y,waterlogged=false]",
+          "22": "minecraft:iron_chain[axis=z,waterlogged=false]",
+          "23": "minecraft:lectern[facing=north,has_book=false,powered=false]",
+          "24": "minecraft:lectern[facing=south,has_book=false,powered=false]",
+          "25": "minecraft:light[level=15,waterlogged=false]",
+          "26": "minecraft:light_blue_stained_glass",
+          "27": "minecraft:magenta_carpet",
+          "28": "minecraft:magenta_stained_glass",
+          "29": "minecraft:mangrove_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+          "30": "minecraft:mangrove_door[facing=east,half=lower,hinge=right,open=false,powered=false]",
+          "31": "minecraft:mangrove_door[facing=east,half=upper,hinge=left,open=false,powered=false]",
+          "32": "minecraft:mangrove_door[facing=east,half=upper,hinge=right,open=false,powered=false]",
+          "33": "minecraft:mangrove_door[facing=west,half=lower,hinge=left,open=false,powered=false]",
+          "34": "minecraft:mangrove_door[facing=west,half=lower,hinge=right,open=false,powered=false]",
+          "35": "minecraft:mangrove_door[facing=west,half=upper,hinge=left,open=false,powered=false]",
+          "36": "minecraft:mangrove_door[facing=west,half=upper,hinge=right,open=false,powered=false]",
+          "37": "minecraft:mangrove_fence[east=false,north=false,south=false,waterlogged=false,west=false]",
+          "38": "minecraft:mangrove_fence[east=false,north=false,south=true,waterlogged=false,west=false]",
+          "39": "minecraft:mangrove_fence[east=false,north=true,south=false,waterlogged=false,west=false]",
+          "40": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=false]",
+          "41": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+          "42": "minecraft:mangrove_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+          "43": "minecraft:mangrove_fence[east=true,north=false,south=true,waterlogged=false,west=true]",
+          "44": "minecraft:mangrove_fence_gate[facing=north,in_wall=false,open=false,powered=false]",
+          "45": "minecraft:mangrove_fence_gate[facing=north,in_wall=true,open=false,powered=false]",
+          "46": "minecraft:mangrove_fence_gate[facing=south,in_wall=false,open=false,powered=false]",
+          "47": "minecraft:mangrove_fence_gate[facing=west,in_wall=false,open=false,powered=false]",
+          "48": "minecraft:mangrove_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "49": "minecraft:mangrove_hanging_sign[attached=true,rotation=11,waterlogged=false]",
+          "50": "minecraft:mangrove_hanging_sign[attached=true,rotation=13,waterlogged=false]",
+          "51": "minecraft:mangrove_shelf[facing=east,powered=false,side_chain=unconnected,waterlogged=false]",
+          "52": "minecraft:mangrove_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+          "53": "minecraft:mangrove_shelf[facing=south,powered=false,side_chain=unconnected,waterlogged=false]",
+          "54": "minecraft:mangrove_slab[type=bottom,waterlogged=false]",
+          "55": "minecraft:mangrove_slab[type=double,waterlogged=false]",
+          "56": "minecraft:mangrove_slab[type=top,waterlogged=false]",
+          "57": "minecraft:mangrove_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+          "58": "minecraft:mangrove_stairs[facing=north,half=top,shape=straight,waterlogged=false]",
+          "59": "minecraft:mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+          "60": "minecraft:mangrove_stairs[facing=south,half=top,shape=straight,waterlogged=false]",
+          "61": "minecraft:mangrove_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "62": "minecraft:mangrove_trapdoor[facing=east,half=top,open=false,powered=false,waterlogged=false]",
+          "63": "minecraft:mangrove_wall_hanging_sign[facing=north,waterlogged=false]",
+          "64": "minecraft:mangrove_wall_hanging_sign[facing=south,waterlogged=false]",
+          "65": "minecraft:mangrove_wall_sign[facing=east,waterlogged=false]",
+          "66": "minecraft:mangrove_wall_sign[facing=north,waterlogged=false]",
+          "67": "minecraft:mangrove_wall_sign[facing=south,waterlogged=false]",
+          "68": "minecraft:nether_brick_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]",
+          "69": "minecraft:nether_brick_wall[east=none,north=low,south=none,up=true,waterlogged=false,west=none]",
+          "70": "minecraft:nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "71": "minecraft:nether_brick_wall[east=none,north=none,south=tall,up=true,waterlogged=false,west=tall]",
+          "72": "minecraft:nether_brick_wall[east=none,north=tall,south=none,up=true,waterlogged=false,west=tall]",
+          "73": "minecraft:netherrack",
+          "74": "minecraft:pink_carpet",
+          "75": "minecraft:pink_stained_glass",
+          "76": "minecraft:purple_carpet",
+          "77": "minecraft:sea_lantern",
+          "78": "minecraft:stripped_mangrove_log[axis=y]",
+          "79": "minecraft:stripped_mangrove_wood[axis=z]",
+          "80": "minecraft:waxed_copper_golem_statue[copper_golem_pose=standing,facing=west,waterlogged=false]",
+          "81": "minecraft:waxed_copper_lantern[hanging=true,waterlogged=false]",
+          "82": "minecraft:waxed_exposed_copper_bulb[lit=false,powered=false]"
+        },
+        "layers": [
+          "57 0*9 26*2 0*4 35 0*15 59 0*15 6 0*16 78 55 56 0*12 7 20 0*14 5 16 0*4 15*2 0*8 41 65 0*4 15*2 0*8 5 16 0*4 15*2 0*8 7 20 0*15 78 55 56 0*12 6 0*15 57 0*15 35 0*15 59 0*15 6 0*15",
+          "57 51 0*8 26 0*5 79 51 0*14 47 51 0*15 79 47 52*2 15*3 0*9 78 11 54*2 14*2 13 0*9 79 51 44 15 13*3 0*9 79 65 44 15 13 0*11 79 47 44 15 13 0*11 79 65 44 15 13 0*11 79 51 46 15 13*3 0*9 78 11 54*2 15 14 13 0*9 79 47 53*2 15*3 0*8 57 51 0*14 79 51 0*14 47 51 0*15 79 47 52*2 15*3 0*8",
+          "0 54 55 56*2 14 13*2 0*9 55 56 0*2 15*3 0*9 54 55 56*2 14 13*2 0*9 15*3 14 13 0*11 78 15 14*2 13 0*11 79 15 13 0*13 79 15 13 0*13 79 15 13 0*13 79 15 13 0*13 15*2 13 0*13 14*5 13 0*10 14 15*2 14 13 0*11 54 55 56*2 14 13*2 0*9 55 56 0*2 15*3 0*9 54 55 56*2 14 13*2 0*9 15*3 14 13 0*10",
+          "7 70 49 13*2 0*11 7 12 14*2 13 0*11 7 70 50 13*2 0*11 7 2 0*15 78 64 0 37 0*11 7 12 0*14 7 19 0*14 7 22 0*14 7 18 0*14 7 12 0*15 78 63 25 37 0*11 7 1 0*14 7 70 49 13*2 0*11 7 12 14*2 13 0*11 7 70 50 13*2 0*11 7 2 0*14",
+          "7 71 39 0*13 7 8 81 0*13 7 72 38 0*13 7 0 47 0*14 78 42 45 70 0*11 7 12 54 56 0*12 7 58 67 0*13 7 62 0*14 7 60 66 0*13 7 12 54 56 0*13 78 43 45 70 0*11 7 0 47 0*13 7 71 39 0*13 7 8 81 0*13 7 72 38 0*13 7 0 47 0*13",
+          "7 73 55 56 0*12 7 73 55 56 0*12 7 73 55 56 0*12 7 73 54 55 60 0*12 78 55 54 55 61 0*10 7 55 54*2 58 0*11 7 54 55 54 56 65 0*10 7 54 55 54 56 65 0*10 7 54 55 54 56 65 0*10 7 55 54*2 60 0*12 78 55 54 55 61 0*10 7 73 54*2 58 0*11 7 73 55 56 0*12 7 73 55 56 0*12 7 73 55 56 0*12 7 73 54 55 60 0*11",
+          "47 0*2 80 61 0*11 34 25 0 82 65 0*11 59 0*2 80 61 0*11 7 30 0*2 51 0*12 78 63 0 68 0*11 7 12 0*2 48 0*11 7 24 0*2 47 0*11 7 4 0*2 40 0*11 7 23 0*2 47 0*11 7 12 0*2 48 0*12 78 63 0 69 0*11 7 29 0*2 51 0*11 47 0*2 80 61 0*11 34 25 0 82 65 0*11 59 0*2 80 61 0*11 7 30 0*2 51 0*11",
+          "57 0*15 36 0*15 59 0*15 7 32 0*15 78 0*14 6*2 0*14 5 16 0*14 41 17 0*14 5 16 0*14 7 6 0*15 78 0*14 7 31 0*14 57 0*15 36 0*15 59 0*15 7 32 0*14",
+          "57 0*15 79 0*15 47 0*15 7 51 0*15 78 51 0*13 7 21 0*14 5 16 0*14 41 65 0*14 5 16 0*14 7 21 0*14 7 78 51 0*13 7 51 0*14 57 0*15 79 0*15 47 0*15 7 51 0*14",
+          "47*2 0*14 33 0*15 59 47 0*14 6 40 0*15 78 51 0*13 7 21 0*14 5 16 0*14 41 65 0*14 5 16 0*14 7 21 0*15 78 51 0*13 6 40 0*14 47*2 0*14 33 0*15 59 47 0*14 6 40 0*14",
+          "57 0*15 35 0*15 59 0*15 6 0*16 78 55 56 0*12 7 20 0*8 3 77 3 75 0*2 5 16 0*4 15*2 3 75 3 75 28 75 0*2 41 65 0*4 15*2 75*2 28 75 28 77 0*2 5 16 0*4 15*2 77 3 0*6 7 20 0*15 78 55 56 0*12 6 0*15 57 0*15 35 0*15 59 0*15 6 0*15",
+          "57 51 0*14 79 51 0*14 47 51 0*14 2 79 47 52*2 15*3 0*9 78 11 54*2 14*2 13 0*9 79 51 44 15 13*3 0*2 27 0 9 28 0*3 79 65 44 15 13 0*2 76 0 74 0*2 10 0*3 79 47 44 15 13 0*7 28 0*3 79 65 44 15 13 0*3 9 0*7 79 51 46 15 13*3 0*9 78 11 54*2 15 14 13 0*8 1 79 47 53*2 15*3 0*8 57 51 0*14 79 51 0*14 47 51 0*14 2 79 47 52*2 15*3 0*8",
+          "0 54 55 56*2 14 13*2 0*9 55 56 0*2 15*3 0*9 54 55 56*2 14 13*2 0*9 15*3 14 13 0*11 78 15 14*2 13 0*8 3 28 0 79 15 13 0*9 75 3 28 0 79 15 13 0*9 77 75*2 0 79 15 13 0*9 28 0*3 79 15 13 0*13 15*2 13 0*13 14*5 13 0*10 14 15*2 14 13 0*11 54 55 56*2 14 13*2 0*9 55 56 0*2 15*3 0*9 54 55 56*2 14 13*2 0*9 15*3 14 13 0*10",
+          "7 70 49 13*2 0*11 7 12 14*2 13 0*11 7 70 50 13*2 0*11 7 2 0*15 78 64 0 37 0*9 27 28 7 12 0*12 74 75 7 19 0*13 77 7 22 0*14 7 18 0*14 7 12 0*15 78 63 25 37 0*11 7 1 0*14 7 70 49 13*2 0*11 7 12 14*2 13 0*11 7 70 50 13*2 0*11 7 2 0*14",
+          "7 71 39 0*13 7 8 81 0*13 7 72 38 0*13 7 0 47 0*14 78 42 45 70 0*11 7 12 54 56 0*12 7 58 67 0*13 7 62 0*14 7 60 66 0*13 7 12 54 56 0*13 78 43 45 70 0*11 7 0 47 0*13 7 71 39 0*13 7 8 81 0*13 7 72 38 0*13 7 0 47 0*13",
+          "7 73 55 56 0*12 7 73 55 56 0*12 7 73 55 56 0*12 7 73 54 55 60 0*12 78 55 54 55 61 0*10 7 55 54*2 58 0*11 7 54 55 54 56 65 0*10 7 54 55 54 56 65 0*10 7 54 55 54 56 65 0*10 7 55 54*2 60 0*12 78 55 54 55 61 0*10 7 73 54*2 58 0*11 7 73 55 56 0*12 7 73 55 56 0*12 7 73 55 56 0*12 7 73 54 55 60 0*11"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 9,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air",
+          "1": "minecraft:birch_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]",
+          "2": "minecraft:blast_furnace[facing=west,lit=false]",
+          "3": "minecraft:cauldron",
+          "4": "minecraft:chiseled_tuff_bricks",
+          "5": "minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]",
+          "6": "minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]",
+          "7": "minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]",
+          "8": "minecraft:deepslate_tile_slab[type=double,waterlogged=false]",
+          "9": "minecraft:deepslate_tile_slab[type=top,waterlogged=false]",
+          "10": "minecraft:end_stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=tall]",
+          "11": "minecraft:flower_pot",
+          "12": "minecraft:hopper[enabled=true,facing=down]",
+          "13": "minecraft:iron_chain[axis=y,waterlogged=false]",
+          "14": "minecraft:lectern[facing=north,has_book=false,powered=false]",
+          "15": "minecraft:lectern[facing=south,has_book=false,powered=false]",
+          "16": "minecraft:light[level=15,waterlogged=false]",
+          "17": "minecraft:mangrove_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+          "18": "minecraft:mangrove_door[facing=east,half=lower,hinge=right,open=false,powered=false]",
+          "19": "minecraft:mangrove_door[facing=east,half=upper,hinge=left,open=false,powered=false]",
+          "20": "minecraft:mangrove_door[facing=east,half=upper,hinge=right,open=false,powered=false]",
+          "21": "minecraft:mangrove_door[facing=west,half=lower,hinge=left,open=false,powered=false]",
+          "22": "minecraft:mangrove_door[facing=west,half=lower,hinge=right,open=false,powered=false]",
+          "23": "minecraft:mangrove_door[facing=west,half=upper,hinge=left,open=false,powered=false]",
+          "24": "minecraft:mangrove_door[facing=west,half=upper,hinge=right,open=false,powered=false]",
+          "25": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=false]",
+          "26": "minecraft:mangrove_fence[east=false,north=true,south=true,waterlogged=false,west=true]",
+          "27": "minecraft:mangrove_fence_gate[facing=north,in_wall=false,open=false,powered=false]",
+          "28": "minecraft:mangrove_fence_gate[facing=south,in_wall=false,open=false,powered=false]",
+          "29": "minecraft:mangrove_fence_gate[facing=west,in_wall=false,open=false,powered=false]",
+          "30": "minecraft:mangrove_fence_gate[facing=west,in_wall=true,open=false,powered=false]",
+          "31": "minecraft:mangrove_shelf[facing=east,powered=false,side_chain=unconnected,waterlogged=false]",
+          "32": "minecraft:mangrove_shelf[facing=north,powered=false,side_chain=unconnected,waterlogged=false]",
+          "33": "minecraft:mangrove_shelf[facing=south,powered=false,side_chain=unconnected,waterlogged=false]",
+          "34": "minecraft:mangrove_slab[type=bottom,waterlogged=false]",
+          "35": "minecraft:mangrove_slab[type=double,waterlogged=false]",
+          "36": "minecraft:mangrove_slab[type=top,waterlogged=false]",
+          "37": "minecraft:mangrove_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+          "38": "minecraft:mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+          "39": "minecraft:mangrove_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+          "40": "minecraft:mangrove_wall_hanging_sign[facing=north,waterlogged=false]",
+          "41": "minecraft:mangrove_wall_sign[facing=east,waterlogged=false]",
+          "42": "minecraft:nether_brick_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]",
+          "43": "minecraft:nether_brick_wall[east=none,north=low,south=none,up=true,waterlogged=false,west=none]",
+          "44": "minecraft:stripped_mangrove_log[axis=y]",
+          "45": "minecraft:stripped_mangrove_wood[axis=z]",
+          "46": "minecraft:waxed_copper_golem_statue[copper_golem_pose=standing,facing=west,waterlogged=false]",
+          "47": "minecraft:waxed_exposed_copper_bulb[lit=false,powered=false]"
+        },
+        "layers": [
+          "29 0*2 46 39 0*11 22 16 0 47 41 0*11 38 0*2 46 39 0*11 4 18 0*2 31 0*12 44 40 0 42 0*11 4 6 0*2 30 0*11 4 15 0*2 29 0*11 4 1 0*2 25 0*11 4 14 0*2 29 0*11 4 6 0*2 30 0*12 44 40 0 43 0*11 4 17 0*2 31 0*11 29 0*2 46 39 0*11 22 16 0 47 41 0*11 38 0*2 46 39 0*11 4 18 0*2 31 0*11",
+          "37 0*15 24 0*15 38 0*15 4 20 0*15 44 0*14 3*2 0*14 2 10 0*14 26 11 0*14 2 10 0*14 4 3 0*15 44 0*14 4 19 0*14 37 0*15 24 0*15 38 0*15 4 20 0*14",
+          "37 0*15 45 0*15 29 0*15 4 31 0*15 44 31 0*13 4 13 0*14 2 10 0*14 26 41 0*14 2 10 0*14 4 13 0*14 4 44 31 0*13 4 31 0*14 37 0*15 45 0*15 29 0*15 4 31 0*14",
+          "29*2 0*14 21 0*15 38 29 0*14 3 25 0*15 44 31 0*13 4 13 0*14 2 10 0*14 26 41 0*14 2 10 0*14 4 13 0*15 44 31 0*13 3 25 0*14 29*2 0*14 21 0*15 38 29 0*14 3 25 0*14",
+          "37 0*15 23 0*15 38 0*15 3 0*16 44 35 36 0*12 4 12 0*14 2 10 0*4 9*2 0*8 26 41 0*4 9*2 0*8 2 10 0*4 9*2 0*8 4 12 0*15 44 35 36 0*12 3 0*15 37 0*15 23 0*15 38 0*15 3 0*15",
+          "37 31 0*14 45 31 0*14 29 31 0*15 45 29 32*2 9*3 0*9 44 5 34*2 8*2 7 0*9 45 31 27 9 7*3 0*9 45 41 27 9 7 0*11 45 29 27 9 7 0*11 45 41 27 9 7 0*11 45 31 28 9 7*3 0*9 44 5 34*2 9 8 7 0*9 45 29 33*2 9*3 0*8 37 31 0*14 45 31 0*14 29 31 0*15 45 29 32*2 9*3 0*8",
+          "0 34 35 36*2 8 7*2 0*9 35 36 0*2 9*3 0*9 34 35 36*2 8 7*2 0*9 9*3 8 7 0*11 44 9 8*2 7 0*11 45 9 7 0*13 45 9 7 0*13 45 9 7 0*13 45 9 7 0*13 9*2 7 0*13 8*5 7 0*10 8 9*2 8 7 0*11 34 35 36*2 8 7*2 0*9 35 36 0*2 9*3 0*9 34 35 36*2 8 7*2 0*9 9*3 8 7 0*10",
+          "0 7*4 0*12 8*3 7 0*12 7*4 0*13 8 7 0*13 44 8 7 0*13 7 0*15 7 0*15 7 0*15 7 0*15 7 0*15 8*3 7 0*12 7 8 0*14 7*4 0*12 8*3 7 0*12 7*4 0*13 8 7 0*12",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256",
+          "0*256"
+        ]
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 10,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 11,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 12,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 13,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 14,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 15,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 16,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 17,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 18,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    },
+    {
+      "y": 19,
+      "blocks": {
+        "palette": {
+          "0": "minecraft:air"
+        }
+      },
+      "biomes": {
+        "palette": {
+          "0": "minecraft:deep_ocean"
+        }
+      }
+    }
+  ],
+  "blockEntities": [
+    {
+      "pos": [-9, 9, 457],
+      "nbt": "{CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;0,0,0,0],Items:[],Paper.StopCooking:[B;0b,0b,0b,0b],components:{},id:\"minecraft:campfire\",keepPacked:0b}"
+    },
+    {
+      "pos": [-3, 12, 454],
+      "nbt": "{CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;0,0,0,0],Items:[],Paper.StopCooking:[B;0b,0b,0b,0b],components:{},id:\"minecraft:campfire\",keepPacked:0b}"
+    },
+    {
+      "pos": [-2, 19, 450],
+      "nbt": "{CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;0,0,0,0],Items:[],Paper.StopCooking:[B;0b,0b,0b,0b],components:{},id:\"minecraft:campfire\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 102, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 102, 453],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 102, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 102, 454],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 102, 454],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 102, 455],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 102, 456],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 102, 456],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 102, 457],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 102, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 102, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 103, 452],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 103, 453],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 103, 457],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 103, 458],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 104, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 104, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 104, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 104, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 104, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 104, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 105, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 105, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 106, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 106, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 106, 451],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",item:{count:1,id:\"minecraft:mangrove_stairs\"},keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 106, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 106, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 106, 459],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",item:{count:1,id:\"minecraft:gray_stained_glass\"},keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 106, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 106, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 106, 463],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",item:{count:1,id:\"minecraft:gray_stained_glass\"},keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 448],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 450],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 107, 451],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",item:{count:1,id:\"minecraft:mangrove_hanging_sign\"},keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 107, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 107, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 107, 459],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 460],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 462],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 107, 463],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 107, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 108, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 453],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 457],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 108, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 108, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 448],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 111, 449],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 450],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 111, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 111, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 460],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 111, 461],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 111, 462],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 112, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 112, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 112, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 112, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 113, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 113, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 113, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 114, 448],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 114, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"s\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 114, 450],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 114, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 114, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 114, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 114, 454],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 114, 456],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 114, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 114, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 114, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 114, 460],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 114, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 114, 462],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 114, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 115, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-16, 115, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 116, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 116, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 116, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 116, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 116, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 116, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 116, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 116, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 117, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 117, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 117, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 117, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 117, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 118, 453],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 118, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 118, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 118, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 118, 457],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 449],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 119, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 119, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 452],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 119, 458],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 119, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 119, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 461],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 119, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 119, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 119, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 448],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 121, 449],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 450],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 121, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 121, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 460],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 121, 461],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 121, 462],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 122, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 122, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 122, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 122, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 123, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 123, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 123, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 124, 448],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 124, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 124, 450],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 124, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 124, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 124, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 124, 454],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 124, 456],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 124, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 124, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 124, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 124, 460],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 124, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 124, 462],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 124, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 125, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-16, 125, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 126, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 126, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 126, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 126, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 126, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 126, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 126, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 126, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 127, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 127, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 127, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 127, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 127, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 128, 453],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 128, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 128, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 128, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 128, 457],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 449],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 129, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 129, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 452],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 129, 458],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 129, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 129, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 461],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 129, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 129, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 129, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 448],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 131, 449],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",item:{count:1,id:\"minecraft:deepslate_tile_slab\"},keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 450],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 131, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 131, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 460],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 131, 461],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 131, 462],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 132, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 132, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 132, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 132, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 133, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 133, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 133, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 134, 448],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 134, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 134, 450],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 134, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 134, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 134, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 134, 454],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 134, 456],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 134, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 134, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 134, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 134, 460],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 134, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 134, 462],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 134, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 135, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-16, 135, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 136, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 136, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 136, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 136, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 136, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 136, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 136, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 136, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 137, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 137, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 137, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 137, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 137, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 138, 453],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 138, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 138, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 138, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 138, 457],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 449],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 139, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 139, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 452],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 139, 458],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 139, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 139, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 461],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 139, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 139, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 139, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 448],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 141, 449],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 450],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 141, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 141, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 460],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 141, 461],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 141, 462],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 142, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 142, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 142, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 142, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 143, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 143, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-11, 143, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 144, 448],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 144, 449],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 144, 450],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 144, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 144, 452],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 144, 453],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 144, 454],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 144, 456],
+      "nbt": "{components:{},id:\"minecraft:lectern\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 144, 457],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 144, 458],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:hanging_sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 144, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 144, 460],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 144, 461],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 144, 462],
+      "nbt": "{components:{},id:\"minecraft:copper_golem_statue\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 144, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 145, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-16, 145, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 146, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 146, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 146, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 146, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 146, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 146, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 146, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 146, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 147, 452],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 147, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 147, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 147, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-14, 147, 458],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 148, 453],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 148, 454],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 148, 455],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-16, 148, 456],
+      "nbt": "{Items:[],Paper.CookSpeedMultiplier:1.0d,RecipesUsed:{},components:{},cooking_time_spent:0s,cooking_total_time:0s,id:\"minecraft:blast_furnace\",keepPacked:0b,lit_time_remaining:0s,lit_total_time:0s}"
+    },
+    {
+      "pos": [-15, 148, 457],
+      "nbt": "{Items:[],TransferCooldown:0,components:{},id:\"minecraft:hopper\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 448],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 449],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 450],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 149, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 149, 451],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 452],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 453],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 454],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 456],
+      "nbt": "{back_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},components:{},front_text:{color:\"black\",has_glowing_text:0b,messages:[\"\",\"\",\"\",\"\"]},id:\"minecraft:sign\",is_waxed:0b,keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 457],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-14, 149, 458],
+      "nbt": "{components:{},id:\"minecraft:decorated_pot\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 149, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 149, 459],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 460],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 461],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-15, 149, 462],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-13, 149, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    },
+    {
+      "pos": [-12, 149, 463],
+      "nbt": "{Items:[],align_items_to_bottom:0b,components:{},id:\"minecraft:shelf\",keepPacked:0b}"
+    }
+  ],
+  "extra": {
+    "PostProcessing": "[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]",
+    "blending_data": "{max_section:20,min_section:-4}",
+    "block_ticks": "[]",
+    "fluid_ticks": "[]",
+    "starlight.light_version": "10",
+    "structures": "{References:{},starts:{}}"
+  }
+}
