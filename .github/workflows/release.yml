@@ -50,6 +50,7 @@ jobs:
         with:
           tag_name: world-${{ github.run_number }}
           name: World ${{ github.run_number }}
+          body_path: .github/release-body.md
           files: ${{ steps.build.outputs.asset }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
