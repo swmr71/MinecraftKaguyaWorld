@@ -6,7 +6,7 @@
       "minecraft:overworld": {
         generator: {
           settings: {
-            biome: "minecraft:plains",
+            biome: "minecraft:deep_ocean",
             features: 0b,
             lakes: 0b,
             layers: [
@@ -15,8 +15,24 @@
                 height: 1
               },
               {
+                block: "minecraft:deepslate",
+                height: 64
+              },
+              {
+                block: "minecraft:stone",
+                height: 5
+              },
+              {
+                block: "minecraft:dirt",
+                height: 5
+              },
+              {
+                block: "minecraft:gravel",
+                height: 5
+              },
+              {
                 block: "minecraft:water",
-                height: 32
+                height: 90
               }
             ]
           },
