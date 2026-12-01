@@ -18,7 +18,7 @@
 
 ## 扱う範囲
 
-ワールドのうち、**X・Z とも -1000〜1000（ブロック座標）の範囲だけ**を扱います。範囲の外のチャンクは `world/` に入れられず、
+ワールドのうち、**X・Z とも -1000〜1000（ブロック座標）の範囲の、オーバーワールドとネザーだけ**を扱います（エンドは対象外）。範囲の外のチャンクと、エンドは `world/` に入れられず、
 自動チェックで弾かれます（詳しくは [CONTRIBUTING.md](CONTRIBUTING.md)）。
 
 ## Web から投稿する（GitHub 不要）
@@ -37,7 +37,7 @@ node tools/world-text/cli.js to-world world my-world
 node tools/world-text/cli.js to-text my-world world
 
 # テキストの検査
-node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000
+node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000 --dimension minecraft:overworld --dimension minecraft:the_nether
 ```
 
 詳しい流れは [CONTRIBUTING.md](CONTRIBUTING.md)、テキスト形式やツールの制限は

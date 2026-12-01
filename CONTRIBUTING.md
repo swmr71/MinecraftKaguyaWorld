@@ -14,7 +14,7 @@ iPhone の Minecraft で編集したワールドも使えます。統一ファ�
 
 ## 扱う範囲
 
-このリポジトリで扱うのは、**X・Z とも -1000〜1000（ブロック座標）の範囲だけ**です（範囲にかかるチャンクは丸ごと含まれるので、実際は 16 ブロック単位で少し広がります。高さ Y は制限しません）。
+このリポジトリで扱うのは、**X・Z とも -1000〜1000（ブロック座標）の範囲の、オーバーワールドとネザーだけ**です（**エンドは対象外**）。範囲にかかるチャンクは丸ごと含まれるので、実際は 16 ブロック単位で少し広がります。高さ Y は制限しません。
 
 - `world/` には、この範囲のチャンクしか入れられません。範囲の外のチャンクを含む PR は、自動チェック（`validate`）で失敗します。
 - 範囲は `world/world.json` の `range` に記録されていて、`to-text` は何も指定しなくてもそれを使います。範囲の外に建築しても、テキストには取り込まれません。
@@ -59,11 +59,11 @@ git status
 git diff --stat
 ```
 
-範囲（X・Z とも -1000〜1000）は `world/world.json` に記録されているので、上のコマンドのままで構いません
-（「記録された範囲を使います」と表示されます）。明示したいときは次のとおりです。
+範囲（X・Z とも -1000〜1000）と対象のディメンション（オーバーワールドとネザー）は `world/world.json` に記録されているので、上のコマンドのままで構いません
+（「記録された範囲を使います」などと表示されます）。明示したいときは次のとおりです。
 
 ```bash
-node tools/world-text/cli.js to-text my-world world --x -1000..1000 --z -1000..1000
+node tools/world-text/cli.js to-text my-world world --x -1000..1000 --z -1000..1000 --dimension minecraft:overworld --dimension minecraft:the_nether
 ```
 
 座標はブロック座標で、範囲にかかるチャンクは丸ごと含まれます（詳しくは [tools/world-text/README.md](tools/world-text/README.md)）。
@@ -76,7 +76,7 @@ node tools/world-text/cli.js to-text my-world world --x -1000..1000 --z -1000..1
 ### 5. 検査してから PR を出す
 
 ```bash
-node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000
+node tools/world-text/cli.js validate world --x -1000..1000 --z -1000..1000 --dimension minecraft:overworld --dimension minecraft:the_nether
 ```
 
 `OK` になったらコミットして push し、PR を作成します。PR テンプレートの内容（どこをどう変えたか、座標）を書いてください。
