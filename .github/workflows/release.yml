@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'world/**'
+      - 'bedrock-base/**'
 
 permissions:
   contents: write
@@ -44,6 +45,21 @@ jobs:
           echo "built=true" >> "$GITHUB_OUTPUT"
           echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
 
+      # 統合版（簡易版）。Java 版のテキストを統合版に変換する。失敗しても、Java 版のリリースは出す。
+      # 変換できないブロックは空気になり、ブロックエンティティ・エンティティは引き継がない（説明文に書いてある）。
+      - name: 統合版（簡易版）を作る
+        id: bedrock
+        if: steps.build.outputs.built == 'true' && steps.build.outputs.asset == 'world.zip'
+        continue-on-error: true
+        run: |
+          node tools/world-text/cli.js convert world "$RUNNER_TEMP/bedrock-text" --to bedrock --base bedrock-base --on-unmapped air | tee "$RUNNER_TEMP/convert.log"
+          node tools/world-text/cli.js validate "$RUNNER_TEMP/bedrock-text"
+          node tools/world-text/cli.js to-world "$RUNNER_TEMP/bedrock-text" "$RUNNER_TEMP/bedrock-world"
+          # 統合版は .mcworld（zipの直下に level.dat と db/）
+          (cd "$RUNNER_TEMP/bedrock-world" && zip -qr "$GITHUB_WORKSPACE/world.mcworld" .)
+          echo "built=true" >> "$GITHUB_OUTPUT"
+          { echo '### 統合版（簡易版）の変換結果'; echo '```'; head -c 6000 "$RUNNER_TEMP/convert.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Release を作成
         if: steps.build.outputs.built == 'true'
         uses: softprops/action-gh-release@v2
@@ -51,7 +67,10 @@ jobs:
           tag_name: world-${{ github.run_number }}
           name: World ${{ github.run_number }}
           body_path: .github/release-body.md
-          files: ${{ steps.build.outputs.asset }}
+          # 統合版の生成に失敗したときは world.mcworld が無いので、一致しないファイルは無視される（既定）
+          files: |
+            ${{ steps.build.outputs.asset }}
+            world.mcworld
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

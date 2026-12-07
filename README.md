@@ -8,13 +8,17 @@
 | パス | 内容 |
 |---|---|
 | `world/` | テキスト化したワールド（`world.json`、`level.snbt`、`dimensions/…/c.<x>.<z>.json`） |
+| `bedrock-base/` | 統合版（簡易版）を作るときの土台（`level.dat` の設定など）。Java 版から統合版に変換するときに使う |
 | `tools/world-text/` | ワールド ⇔ テキストの変換・検査ツール（Java 版・統合版対応。Node.js、外部ライブラリ不要） |
 | `.github/workflows/validate.yml` | PR と main で、ツールのテストとワールドのテキスト検査を実行 |
 | `.github/workflows/release.yml` | main の `world/` 更新時に、ワールドを復元して zip を Release へ公開 |
 | `CONTRIBUTING.md` | 貢献の手順 |
 
-> ワールドのデータ（`world/`）はまだ入っていません。最初のデータは、停止した本番サーバーのワールドを
-> `to-text` で変換して追加します（手順は [world/README.md](world/README.md)）。
+## ダウンロード
+
+最新の Release に、**`world.zip`（Java 版）** と **`world.mcworld`（統合版・簡易版）** があります。
+開き方と、統合版の制限は、Release の説明文に書いてあります。
+
 
 ## 扱う範囲
 
@@ -23,7 +27,7 @@
 
 ## Web から投稿する（GitHub 不要）
 
-最新のワールド（Release の `world.mcworld`）を編集し、サイトの変換ページで統一ファイル（`.worldtext`）に変換して、投稿ページにアップロードするだけで貢献できます。
+最新のワールド（Release の `world.zip`）を編集し、サイトの変換ページで統一ファイル（`.worldtext`）に変換して、投稿ページにアップロードするだけで貢献できます。
 変更したチャンクだけが取り出され、管理者向けの Pull Request が自動で作られます（承認とマージは管理者がここで行います）。
 PR は `contrib/` ブランチで作られます。本文にはコマンドブロックを含むチャンクの警告が付くので、必ず内容を確認してください。
 
