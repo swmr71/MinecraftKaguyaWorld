@@ -5,12 +5,14 @@ on:
   pull_request:
     paths:
       - 'world/**'
+      - 'bedrock-base/**'
       - 'tools/**'
       - '.github/workflows/validate.yml'
   push:
     branches: [main]
     paths:
       - 'world/**'
+      - 'bedrock-base/**'
       - 'tools/**'
       - '.github/workflows/validate.yml'
 
@@ -54,3 +56,12 @@ jobs:
           DIMS=$(for d in $WORLD_DIMENSIONS; do printf -- '--dimension %s ' "$d"; done)
           node tools/world-text/cli.js to-world world "$RUNNER_TEMP/restored" --x "$WORLD_RANGE_X" --z "$WORLD_RANGE_Z" $DIMS
           test -f "$RUNNER_TEMP/restored/level.dat"
+
+      - name: 統合版への変換を確認（簡易版を作れること）
+        run: |
+          if [ ! -f world/world.json ]; then exit 0; fi
+          node tools/world-text/cli.js validate bedrock-base
+          node tools/world-text/cli.js convert world "$RUNNER_TEMP/bedrock-text" --to bedrock --base bedrock-base --on-unmapped air
+          node tools/world-text/cli.js validate "$RUNNER_TEMP/bedrock-text"
+          node tools/world-text/cli.js to-world "$RUNNER_TEMP/bedrock-text" "$RUNNER_TEMP/bedrock-world"
+          test -f "$RUNNER_TEMP/bedrock-world/level.dat"
