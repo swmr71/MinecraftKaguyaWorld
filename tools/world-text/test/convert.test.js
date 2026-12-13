@@ -262,6 +262,26 @@ test('ブロック: 予想で書いた規則（レッドストーンの粉・感
   assert.deepStrictEqual([stand.brewing_stand_slot_a_bit, stand.brewing_stand_slot_b_bit, stand.brewing_stand_slot_c_bit], [true, false, true]);
 });
 
+test('看板の文字: Java ⇔ 統合版（書いた人の ID は持ち越さない）', () => {
+  const { javaSignToBedrock, bedrockSignToJava } = require('../src/convert/chunks');
+  const java = '{back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},components:{},front_text:{color:"light_gray",has_glowing_text:1b,messages:[{color:"dark_blue",text:"[Kit]"},{"":"freemoney"},{"":""},{"":""}]},id:"minecraft:sign",is_waxed:1b,keepPacked:0b}';
+  const b = javaSignToBedrock(java);
+  assert.match(b, /id:"Sign"/);
+  assert.match(b, /Text:"§1\[Kit\]§r\\nfreemoney\\n\\n"/, '色は § の書式コードに、4行は \\n でつなぐ');
+  assert.match(b, /IgnoreLighting:1b/, '光る文字');
+  assert.match(b, /IsWaxed:1b/);
+  assert.match(b, /SignTextColor:-6447721/, 'light_gray');
+  assert.match(b, /BackText:\{[^}]*SignTextColor:-16777216/, '黒は実機と同じ値');
+  // 実機（統合版 1.26.62）の看板。TextOwner は、書いた人の Xbox ユーザー ID なので、出力に残さない
+  const real = '{BackText:{FilteredText:"",HideGlowOutline:0b,IgnoreLighting:0b,PersistFormatting:1b,SignTextColor:-16777216,Text:"裏\\nかかかかかか\\nかかかさかか",TextOwner:"2535417312610142"},BlockEntityVersion:0,FrontText:{FilteredText:"",HideGlowOutline:0b,IgnoreLighting:0b,PersistFormatting:1b,SignTextColor:-16777216,Text:"表\\nああ\\nああああ\\n",TextOwner:"2535417312610142"},IsWaxed:0b,id:"Sign"}';
+  const j = bedrockSignToJava(real);
+  assert.ok(!j.includes('2535417312610142') && !j.includes('TextOwner'));
+  assert.match(j, /front_text:\{color:"black",has_glowing_text:0b,messages:\["表","ああ","ああああ",""\]\}/);
+  assert.match(j, /back_text:\{color:"black",has_glowing_text:0b,messages:\["裏","かかかかかか","かかかさかか",""\]\}/);
+  assert.match(j, /id:"minecraft:sign"/);
+  assert.strictEqual(javaSignToBedrock('{id:"minecraft:sign"'), null, '壊れた SNBT は null');
+});
+
 test('チャンク: 統合版のドアの下半分に、真上の上半分のちょうつがいを写す', () => {
   const { fixDoorHinges } = require('../src/convert/chunks');
   const door = (hinge, upper) => `minecraft:wooden_door[door_hinge_bit=${hinge},minecraft:cardinal_direction="north",open_bit=false,upper_block_bit=${upper}]@1`;
@@ -287,6 +307,7 @@ function normalize(state) {
   if (p.name.endsWith('_stairs')) delete p.props.shape;
   if (p.name.endsWith('_leaves')) delete p.props.distance;
   if (p.name.endsWith('_trapdoor') || p.name.endsWith('_fence_gate')) delete p.props.powered; // 統合版に powered は無い
+  if (p.name.endsWith('shulker_box')) delete p.props.facing; // 向きは、統合版ではブロックエンティティ側
   if (p.name === 'minecraft:note_block') p.props = {}; // 音の高さ・楽器は、統合版ではブロックエンティティ側（捨てる）
   if (p.name === 'minecraft:vine') delete p.props.up; // 統合版のツタに、上向きは無い
   if (p.name.endsWith('_bed')) p.name = 'minecraft:red_bed'; // 色は、統合版ではブロックエンティティ側にあるので、戻せない

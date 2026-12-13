@@ -353,6 +353,7 @@ const IGNORABLE = [
   [(n) => n.endsWith('_door') || n.endsWith('_trapdoor') || n.endsWith('_fence_gate'), ['powered']], // 統合版のドア・トラップドア・ゲートには powered が無い（開閉は open_bit）
   [(n) => n === 'minecraft:campfire' || n === 'minecraft:soul_campfire', ['signal_fire']], // 統合版に無い（干し草の上の煙）
   [(n) => n === 'minecraft:lectern', ['has_book']], // 本は、統合版ではブロックエンティティ側
+  [(n) => n.endsWith('shulker_box'), ['facing']], // 統合版のシュルカーボックスは、向きをブロックエンティティ側に持つ
   [(n) => n === 'minecraft:note_block', ['instrument', 'note', 'powered']], // 統合版の音符ブロックはプロパティを持たない（音は、ブロックエンティティ側）
 ];
 

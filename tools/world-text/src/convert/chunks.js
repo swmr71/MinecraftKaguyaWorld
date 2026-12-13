@@ -110,6 +110,95 @@ function bedColors(blockEntities) {
   return out;
 }
 
+// ---- 看板の文字
+// Java: {front_text:{color, has_glowing_text, messages:[4つ]}, back_text:{...}, is_waxed, id:"minecraft:sign"}。messages の各要素は、文字列・{text, color, ...}・{"": 文字列}（リストの中で文字列を包んだ形）
+// 統合版: {FrontText:{Text:"1行目\n2行目\n3行目\n4行目", SignTextColor:<ARGB の整数>, IgnoreLighting:<光る文字>, ...}, BackText:{...}, IsWaxed, id:"Sign"}
+// 統合版の TextOwner（書いた人の Xbox ユーザー ID）は、個人情報なので、読んでも書かない。
+const DYE_RGB = { white: 0xF9FFFE, orange: 0xF9801D, magenta: 0xC74EBD, light_blue: 0x3AB3DA, yellow: 0xFED83D, lime: 0x80C71F, pink: 0xF38BAA, gray: 0x474F52, light_gray: 0x9D9D97, cyan: 0x169C9C, purple: 0x8932B8, blue: 0x3C44AA, brown: 0x835432, green: 0x5E7C16, red: 0xB02E26 };
+const argb = (rgb) => (0xFF000000 | rgb) | 0;
+const SIGN_BLACK = -16777216; // 実機の看板の黒（0xFF000000）
+const TEXT_CODES = { black: '0', dark_blue: '1', dark_green: '2', dark_aqua: '3', dark_red: '4', dark_purple: '5', gold: '6', gray: '7', dark_gray: '8', blue: '9', green: 'a', aqua: 'b', red: 'c', light_purple: 'd', yellow: 'e', white: 'f' };
+const STYLE_CODES = { bold: 'l', italic: 'o', obfuscated: 'k', strikethrough: 'm', underlined: 'n' };
+const q = (s) => JSON.stringify(s);
+
+/** SNBT のリストのタグ → 各要素のタグの配列（リストは { type: 要素の型, items: [値...] } を持つ） */
+const listTags = (tag) => (tag && tag.type === 'list' && tag.value && Array.isArray(tag.value.items) ? tag.value.items.map((v) => ({ type: tag.value.type, value: v })) : []);
+
+/** Java の文字コンポーネント（SNBT のタグ）→ 統合版の書式つき文字列（色・太字などは § の書式コード） */
+function componentText(tag) {
+  if (!tag) return '';
+  if (tag.type === 'string') return tag.value;
+  if (tag.type === 'list') return listTags(tag).map(componentText).join('');
+  if (tag.type !== 'compound') return '';
+  const m = tag.value;
+  const t = m.get('text') || m.get('');
+  let s = t && t.type === 'string' ? t.value : '';
+  const extra = m.get('extra');
+  s += listTags(extra).map(componentText).join('');
+  let codes = '';
+  const c = m.get('color');
+  if (c && c.type === 'string' && TEXT_CODES[c.value]) codes += `§${TEXT_CODES[c.value]}`;
+  for (const [k, code] of Object.entries(STYLE_CODES)) { const v = m.get(k); if (v && Number(v.value) === 1) codes += `§${code}`; }
+  return codes && s ? `${codes}${s}§r` : s;
+}
+
+/** Java の看板のブロックエンティティ → 統合版のブロックエンティティ（SNBT）。読めなければ null */
+function javaSignToBedrock(nbtText) {
+  let t;
+  try { t = snbt.parse(nbtText); } catch { return null; }
+  const side = (name) => {
+    const s = t.value.get(name);
+    const lines = ['', '', '', ''];
+    let color = SIGN_BLACK;
+    let glow = 0;
+    if (s && s.type === 'compound') {
+      const msgs = s.value.get('messages');
+      listTags(msgs).slice(0, 4).forEach((m, i) => { lines[i] = componentText(m).replace(/\n/g, ' '); });
+      const c = s.value.get('color');
+      if (c && c.type === 'string' && DYE_RGB[c.value] !== undefined) color = argb(DYE_RGB[c.value]);
+      const g = s.value.get('has_glowing_text');
+      if (g && Number(g.value) === 1) glow = 1;
+    }
+    return `{FilteredText:"",HideGlowOutline:0b,IgnoreLighting:${glow}b,PersistFormatting:1b,SignTextColor:${color},Text:${q(lines.join('\n'))}}`;
+  };
+  const w = t.value.get('is_waxed');
+  return `{BackText:${side('back_text')},BlockEntityVersion:0,FrontText:${side('front_text')},IsWaxed:${w && Number(w.value) === 1 ? 1 : 0}b,id:"Sign"}`;
+}
+
+const nearestDye = (v) => {
+  if (v === SIGN_BLACK || v === 0) return 'black';
+  const r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
+  let best = 'black', bd = (0x1D - r) ** 2 + (0x1D - g) ** 2 + (0x21 - b) ** 2;
+  for (const [n, rgb] of Object.entries(DYE_RGB)) {
+    const d = (((rgb >> 16) & 255) - r) ** 2 + (((rgb >> 8) & 255) - g) ** 2 + ((rgb & 255) - b) ** 2;
+    if (d < bd) { bd = d; best = n; }
+  }
+  return best;
+};
+
+/** 統合版の看板のブロックエンティティ → Java の看板のブロックエンティティ（SNBT）。書式コードは外す。読めなければ null */
+function bedrockSignToJava(nbtText) {
+  let t;
+  try { t = snbt.parse(nbtText); } catch { return null; }
+  const side = (name) => {
+    const s = t.value.get(name);
+    let lines = ['', '', '', ''];
+    let color = 'black';
+    let glow = 0;
+    if (s && s.type === 'compound') {
+      const tx = s.value.get('Text');
+      if (tx && tx.type === 'string') { const parts = tx.value.split('\n'); lines = [0, 1, 2, 3].map((i) => (parts[i] || '').replace(/§[0-9a-fk-or]/gi, '')); }
+      const c = s.value.get('SignTextColor');
+      if (c && c.type === 'int') color = nearestDye(c.value);
+      const g = s.value.get('IgnoreLighting');
+      if (g && Number(g.value) === 1) glow = 1;
+    }
+    return `{color:${q(color)},has_glowing_text:${glow}b,messages:[${lines.map(q).join(',')}]}`;
+  };
+  const w = t.value.get('IsWaxed');
+  return `{back_text:${side('BackText')},front_text:${side('FrontText')},id:"minecraft:sign",is_waxed:${w && Number(w.value) === 1 ? 1 : 0}b}`;
+}
+
 /** 変換できなかったものの置き換え */
 function substitute(onUnmapped, original, airState) {
   if (onUnmapped === 'air') return airState;
@@ -145,6 +234,7 @@ function javaChunkToBedrock(text, ctx) {
   const biomeStorages = new Map();
   const javaSecs = [...(text.sections || [])].sort((a, b) => a.y - b.y);
   const bedEntities = [];
+  const signCells = new Set(); // 変換後に、看板のブロックになったセル（看板の文字は、そのセルにだけ付ける）
 
   for (const sec of javaSecs) {
     const jb = decodeStorage(sec.blocks, `セクション${sec.y}.blocks`);
@@ -165,6 +255,10 @@ function javaChunkToBedrock(text, ctx) {
       return { ok: false, state: sub, water: false };
     });
     const names0 = mapped.map((m) => m.state || air);
+    const isSign = names0.map((n) => /^minecraft:[a-z_]*(standing|wall)_sign/.test(n));
+    if (isSign.some(Boolean)) {
+      for (let i = 0; i < 4096; i++) if (isSign[jb.indices[i]]) signCells.add(`${text.chunk[0] * 16 + (i & 15)},${sec.y * 16 + (i >> 8)},${text.chunk[1] * 16 + ((i >> 4) & 15)}`);
+    }
     const hasWater = mapped.some((m) => m.water);
     const isAir = jb.names.map((n) => JAVA_AIR.has(n));
     // 高さマップ（統合版 Data3D。x*16+z の並びと仮定）: 柱ごとの最も高い非空気ブロックの y + 65
@@ -204,9 +298,16 @@ function javaChunkToBedrock(text, ctx) {
     prev = b;
   }
   out.biomes = { heightmap: rle.encode(heights), storages };
-  if (bedEntities.length) out.blockEntities = bedEntities;
+  const signEntities = [];
+  for (const be of text.blockEntities || []) {
+    if (entityId(be.nbt) !== 'minecraft:sign' || !signCells.has(be.pos.join(','))) continue;
+    const nbt = javaSignToBedrock(be.nbt);
+    if (nbt) signEntities.push({ pos: be.pos, nbt });
+  }
+  if (bedEntities.length || signEntities.length) out.blockEntities = [...bedEntities, ...signEntities];
 
-  for (const be of text.blockEntities || []) if (entityId(be.nbt) !== 'minecraft:bed') report.drop(`ブロックエンティティ ${entityId(be.nbt)}`);
+  const carried = (be) => entityId(be.nbt) === 'minecraft:bed' || (entityId(be.nbt) === 'minecraft:sign' && signEntities.some((s) => s.pos.join(',') === be.pos.join(',')));
+  for (const be of text.blockEntities || []) if (!carried(be)) report.drop(`ブロックエンティティ ${entityId(be.nbt)}`);
   for (const e of text.entities || []) report.drop(`エンティティ ${entityId(e)}`);
   report.chunks++;
   return out;
@@ -296,10 +397,15 @@ function bedrockChunkToJava(text, ctx) {
     sections.push({ y, blocks, biomes: biomesText });
   }
 
-  for (const be of text.blockEntities || []) if (!/id:"Bed"/.test(be.nbt || '')) report.drop(`ブロックエンティティ ${entityId(be.nbt)}`);
+  const javaEntities = [];
+  for (const be of text.blockEntities || []) {
+    if (/id:"Bed"/.test(be.nbt || '')) continue;
+    if (/id:"Sign"/.test(be.nbt || '')) { const nbt = bedrockSignToJava(be.nbt); if (nbt) { javaEntities.push({ pos: be.pos, nbt }); continue; } }
+    report.drop(`ブロックエンティティ ${entityId(be.nbt)}`);
+  }
   for (const e of text.entities || []) report.drop(`エンティティ ${e.nbt ? entityId(e.nbt) : e.id}`);
   report.chunks++;
-  return {
+  const javaChunk = {
     chunk: text.chunk,
     dataVersion: ctx.dataVersion,
     status: 'minecraft:full',
@@ -307,6 +413,8 @@ function bedrockChunkToJava(text, ctx) {
     yPos: lo,
     sections,
   };
+  if (javaEntities.length) javaChunk.blockEntities = javaEntities;
+  return javaChunk;
 }
 
 // ---------------------------------------------------------------- バイオーム表
@@ -328,4 +436,4 @@ function createBiomes(table) {
   };
 }
 
-module.exports = { javaChunkToBedrock, bedrockChunkToJava, fixDoorHinges, createBiomes, Report, decodeStorage, encodeStorage };
+module.exports = { javaChunkToBedrock, bedrockChunkToJava, fixDoorHinges, javaSignToBedrock, bedrockSignToJava, createBiomes, Report, decodeStorage, encodeStorage };
