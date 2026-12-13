@@ -114,6 +114,61 @@ const POTION_TYPES = ['water', 'mundane', 'long_mundane', 'thick', 'awkward', 'n
   'weakness', 'long_weakness', 'decay', 'turtle_master', 'long_turtle_master', 'strong_turtle_master', 'slow_falling', 'long_slow_falling', 'strong_slowness'];
 const POTION_ALIASES = { wither: 'decay', 'luck': 'water' };
 
+// 旗: 統合版の色の番号は、染料の色の逆の並び（黒=0 と 白=15 を実機で確認。ほかは一般的な並びに基づく予想）。柄は、2〜3文字の記号（cr=十字, hh=上半分, rs=右の縞 を実機で確認）
+const BANNER_COLORS = { black: 0, red: 1, green: 2, brown: 3, blue: 4, purple: 5, cyan: 6, light_gray: 7, gray: 8, pink: 9, lime: 10, yellow: 11, light_blue: 12, magenta: 13, orange: 14, white: 15 };
+const BANNER_PATTERNS = {
+  stripe_bottom: 'bs', stripe_top: 'ts', stripe_left: 'ls', stripe_right: 'rs', stripe_center: 'cs', stripe_middle: 'ms', stripe_downright: 'drs', stripe_downleft: 'dls',
+  small_stripes: 'ss', cross: 'cr', straight_cross: 'sc', diagonal_left: 'ld', diagonal_right: 'rd', diagonal_up_left: 'lud', diagonal_up_right: 'rud', half_vertical: 'vh',
+  half_vertical_right: 'vhr', half_horizontal: 'hh', half_horizontal_bottom: 'hhb', square_bottom_left: 'bl', square_bottom_right: 'br', square_top_left: 'tl', square_top_right: 'tr',
+  triangle_bottom: 'bt', triangle_top: 'tt', triangles_bottom: 'bts', triangles_top: 'tts', circle: 'mc', rhombus: 'mr', border: 'bo', curly_border: 'cbo', bricks: 'bri',
+  gradient: 'gra', gradient_up: 'gru', creeper: 'cre', skull: 'sku', flower: 'flo', mojang: 'moj', globe: 'glb', piglin: 'pig', flow: 'flw', guster: 'gus',
+};
+
+/** 旗のブロックエンティティ。色は、ブロックの名前（blue_banner など）から。ブロックが旗でなければ null */
+function bannerToBedrock(t, javaState) {
+  const m = /^minecraft:([a-z_]+?)_(?:wall_)?banner(?:\[|$)/.exec(javaState || '');
+  if (!m || BANNER_COLORS[m[1]] === undefined) return null;
+  const patterns = [];
+  for (const p of listTags(t.value.get('patterns'))) {
+    if (p.type !== 'compound') continue;
+    const c = p.value.get('color');
+    const pt = p.value.get('pattern');
+    const color = c && c.type === 'string' ? BANNER_COLORS[c.value] : undefined;
+    const code = pt && pt.type === 'string' ? BANNER_PATTERNS[pt.value.replace(/^minecraft:/, '')] : undefined;
+    if (color !== undefined && code) patterns.push(`{Color:${color},Pattern:${q(code)}}`);
+  }
+  return `{Base:${BANNER_COLORS[m[1]]},BlockEntityVersion:0,${patterns.length ? `Patterns:[${patterns.join(',')}],` : ''}Type:0,id:"Banner"}`;
+}
+
+const BANNER_COLOR_NAMES = Object.fromEntries(Object.entries(BANNER_COLORS).map(([k, v]) => [v, k]));
+const BANNER_PATTERN_NAMES = Object.fromEntries(Object.entries(BANNER_PATTERNS).map(([k, v]) => [v, k]));
+
+/** 統合版の旗のブロックエンティティ → { color: ベースの色の名前, patterns: Java の patterns の SNBT（無ければ空文字） }。読めなければ null */
+function bannerToJava(nbtText) {
+  let t;
+  try { t = snbt.parse(nbtText); } catch { return null; }
+  const base = t.value.get('Base');
+  const color = base && BANNER_COLOR_NAMES[Number(base.value)];
+  if (!color) return null;
+  const patterns = [];
+  for (const p of listTags(t.value.get('Patterns'))) {
+    if (p.type !== 'compound') continue;
+    const c = p.value.get('Color');
+    const pt = p.value.get('Pattern');
+    const cn = c && BANNER_COLOR_NAMES[Number(c.value)];
+    const pn = pt && pt.type === 'string' && BANNER_PATTERN_NAMES[pt.value];
+    if (cn && pn) patterns.push(`{color:${q(cn)},pattern:${q(`minecraft:${pn}`)}}`);
+  }
+  return { color, patterns: patterns.length ? `patterns:[${patterns.join(',')}],` : '' };
+}
+
+/** 本のページ（Java は {raw:"..."} か、文字列、コンポーネント）→ 統合版の {photoname, text} */
+const pageText = (p) => {
+  if (p.type === 'compound') { const raw = p.value.get('raw'); if (raw) return raw.type === 'string' ? raw.value : componentText(raw); }
+  return componentText(p);
+};
+const bookTitle = (t) => (t && t.type === 'compound' && t.value.get('raw') ? pageText(t) : t ? componentText(t) : '');
+
 const SKIP_NAME_MAP = /_(sign|hanging_sign|bed|banner|head|skull)$/; // ブロック名とアイテム名が違うもの（ブロックの対応表を使わない）
 const bedrockItemName = (id) => (SKIP_NAME_MAP.test(id) ? id : (blockNames[id] || id));
 const keyOk = (k) => /^[A-Za-z0-9_.+-]+$/.test(k);
@@ -185,6 +240,19 @@ function javaItemToBedrock(m, slot, drop) {
     }
     comps.delete('potion_contents');
   }
+  // 本: 書かれた本（題名・著者・ページ）と、書き込める本（ページ）。書いた人の ID（xuid）は、書かない
+  const wb = comps.get('written_book_content');
+  if (jid === 'minecraft:written_book' && wb && wb.type === 'compound') {
+    const author = wb.value.get('author');
+    const pages = listTags(wb.value.get('pages')).map((p) => `{photoname:"",text:${q(pageText(p))}}`);
+    tag.push(`author:${q(author && author.type === 'string' ? author.value : '')}`, 'generation:0', `pages:[${pages.join(',')}]`, `title:${q(bookTitle(wb.value.get('title')))}`, 'xuid:""');
+    comps.delete('written_book_content');
+  }
+  const wr = comps.get('writable_book_content');
+  if (jid === 'minecraft:writable_book' && wr && wr.type === 'compound') {
+    tag.push(`pages:[${listTags(wr.value.get('pages')).map((p) => `{photoname:"",text:${q(pageText(p))}}`).join(',')}]`);
+    comps.delete('writable_book_content');
+  }
   comps.delete('rarity'); comps.delete('max_stack_size');
   for (const k of comps.keys()) drop(`アイテムの components ${k}`);
   const block = blockTag(name);
@@ -239,12 +307,13 @@ function furnace(t, drop, id) {
 const isShulker = (id) => id === 'minecraft:shulker_box' || /^minecraft:[a-z_]+_shulker_box$/.test(id);
 
 /** Java のブロックエンティティ（{pos, nbt}）→ 統合版の SNBT。対象外・読めないときは null。drop(kind) で、捨てたものを数える */
-function javaBlockEntityToBedrock(be, drop) {
+function javaBlockEntityToBedrock(be, drop, javaState) {
   let t;
   try { t = snbt.parse(be.nbt); } catch { return null; }
   const idTag = t.value.get('id');
   const id = idTag && idTag.value;
   if (id === 'minecraft:sign') return javaSignToBedrock(be.nbt);
+  if (id === 'minecraft:banner') return bannerToBedrock(t, javaState);
   if (CONTAINERS[id]) return CONTAINERS[id](t, drop);
   if (isShulker(id)) return `{BlockEntityVersion:0,Findable:0b,Items:${slottedItems(t, drop)},facing:1b,id:"ShulkerBox"}`;
   if (id === 'minecraft:mob_spawner') {
@@ -257,4 +326,4 @@ function javaBlockEntityToBedrock(be, drop) {
   return null;
 }
 
-module.exports = { componentText, listTags, q, javaSignToBedrock, bedrockSignToJava, javaItemToBedrock, javaBlockEntityToBedrock, POTION_TYPES, ENCHANT_IDS };
+module.exports = { componentText, listTags, q, bannerToJava, javaSignToBedrock, bedrockSignToJava, javaItemToBedrock, javaBlockEntityToBedrock, POTION_TYPES, ENCHANT_IDS };

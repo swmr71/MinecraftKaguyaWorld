@@ -80,7 +80,7 @@ test('ブロック: 雪・光・点灯したかまど・水・壁・柵', () => 
 
 test('ブロック: 規則が無いものは推測せず変換不能になる', () => {
   for (const s of [
-    'minecraft:white_wall_banner[facing=north]',
+    'minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]',
     'minecraft:oak_wall_hanging_sign[facing=north,waterlogged=false]',
     'minecraft:oak_wall_hanging_sign[facing=south,waterlogged=false]',
   ]) {
@@ -345,6 +345,7 @@ function normalize(state) {
   if (p.name.endsWith('shulker_box')) delete p.props.facing; // 向きは、統合版ではブロックエンティティ側
   if (p.name === 'minecraft:note_block') p.props = {}; // 音の高さ・楽器は、統合版ではブロックエンティティ側（捨てる）
   if (p.name === 'minecraft:vine') delete p.props.up; // 統合版のツタに、上向きは無い
+  if (p.name.endsWith('_banner')) p.name = p.name.replace(/^minecraft:[a-z_]+?_(wall_)?banner$/, (m, w) => `minecraft:white_${w || ''}banner`); // 旗の色は、ブロックエンティティ側（チャンクの変換で戻す）
   if (p.name.endsWith('_bed')) p.name = 'minecraft:red_bed'; // 色は、統合版ではブロックエンティティ側にあるので、戻せない
   if (p.name === 'minecraft:chest' || p.name === 'minecraft:trapped_chest') delete p.props.type; // 大きいチェストの左右は、ブロックエンティティ側
   if (p.name === 'minecraft:lectern') delete p.props.has_book;
@@ -503,7 +504,7 @@ test('フォルダ変換: 変換できないブロックは、既定では何も
   const bbase = path.join(root, 'bbase');
   const bout = path.join(root, 'bout');
   const orig = makeJavaText(jdir);
-  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:white_wall_banner[facing=north]';
+  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]';
   fs.writeFileSync(path.join(jdir, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), JSON.stringify(orig));
   makeBedrockBase(bbase);
 

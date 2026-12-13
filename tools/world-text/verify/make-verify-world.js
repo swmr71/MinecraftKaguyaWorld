@@ -42,6 +42,8 @@ const STONE = 'minecraft:stone';
 // ---------------------------------------------------------------- 配置
 const blocks = new Map(); // "x,y,z" → Java のブロックステート
 const put = (x, y, z, state) => blocks.set(`${x},${y},${z}`, state);
+const entities = new Map(); // "x,y,z" → Java のブロックエンティティ（SNBT）
+const putBE = (x, y, z, nbt) => entities.set(`${x},${y},${z}`, nbt);
 const rows = []; // { z, title, expect, cols: [{ x, label }] }
 
 let rowIndex = 0;
@@ -170,6 +172,32 @@ addRow('立て看板・壁看板・音符ブロック（実機で確認済みの
   ...F4.map((f) => ({ label: `wall facing=${f}`, build: (x, z) => { const [tx, tz] = at(x, z, f); put(x, Y, z, STONE); put(tx, Y, tz, S('oak_wall_sign', { facing: f, waterlogged: 'false' })); } })),
   { label: 'note_block', build: (x, z) => put(x, Y, z, S('note_block', { instrument: 'harp', note: '5', powered: 'false' })) },
 ]);
+// 旗
+const bannerBE = (patterns) => `{patterns:[${patterns.map(([c, p]) => `{color:"${c}",pattern:"minecraft:${p}"}`).join(',')}],components:{},id:"minecraft:banner"}`;
+addRow('旗（立てた旗）', '色と柄が、Java 版と同じ。左から: 黒地に白の十字 / 白地に黄の上半分 / 赤地に青の右の縞 / 青地に白の円。旗の色の番号（黒=0, 白=15）は実機で確認、ほかの色と柄の記号は予想。', [
+  ['black', [['white', 'cross']]], ['white', [['yellow', 'half_horizontal']]], ['red', [['blue', 'stripe_right']]], ['blue', [['white', 'circle']]],
+].map(([base, pats]) => ({ label: `${base}の旗 ${pats.map(([c, p]) => `${c}の${p}`).join('+')}`, build: (x, z) => { put(x, Y, z, S(`${base}_banner`, { rotation: '0' })); putBE(x, Y, z, bannerBE(pats)); } })));
+addRow('旗（壁の旗）', '上と同じ柄を、壁に付けたもの。支えの石の、その向きの側に付く。左から: 北・東・南・西。', F4.map((f, i) => ({
+  label: `wall facing=${f}`, build: (x, z) => { const [tx, tz] = at(x, z, f); put(x, Y, z, STONE); put(tx, Y, tz, S(['black', 'white', 'red', 'blue'][i] + '_wall_banner', { facing: f })); putBE(tx, Y, tz, bannerBE([[['white', 'yellow', 'blue', 'white'][i], ['cross', 'half_horizontal', 'stripe_right', 'circle'][i]]])); },
+})));
+// 入れ物の中身
+const itm = (slot, count, id, comps = '') => `{Slot:${slot}b,count:${count},id:"${id}"${comps ? `,components:${comps}` : ''}}`;
+addRow('入れ物の中身', '開くと、アイテムが入っている。左から: チェスト（りんご・名前つきの石・鋭さIIIのダイヤの剣・書かれた本・ポーション）/ かまど / 彫り込み本棚（本が3冊）/ 醸造台（瓶3本）/ シュルカーボックス。', [
+  { label: 'chest', build: (x, z) => {
+    put(x, Y, z, S('chest', { facing: 'south', type: 'single', waterlogged: 'false' }));
+    putBE(x, Y, z, `{Items:[${[
+      itm(0, 12, 'minecraft:apple'),
+      itm(1, 1, 'minecraft:stone', '{custom_name:"名前つきの石",repair_cost:0}'),
+      itm(2, 1, 'minecraft:diamond_sword', '{"minecraft:enchantments":{"minecraft:sharpness":3},damage:0}'),
+      itm(3, 1, 'minecraft:written_book', '{"minecraft:written_book_content":{author:"著者",pages:[{raw:"1ページ目"},{raw:"2ページ目"}],title:{raw:"題名"}}}'),
+      itm(4, 1, 'minecraft:potion', '{"minecraft:potion_contents":{potion:"minecraft:strong_strength"}}'),
+    ].join(',')}],id:"minecraft:chest"}`);
+  } },
+  { label: 'furnace（材料・燃料・完成品、燃えている）', build: (x, z) => { put(x, Y, z, S('furnace', { facing: 'south', lit: 'true' })); putBE(x, Y, z, `{Items:[${itm(0, 17, 'minecraft:raw_iron')},${itm(1, 58, 'minecraft:charcoal')},${itm(2, 47, 'minecraft:iron_ingot')}],cooking_time_spent:104s,cooking_total_time:200s,lit_time_remaining:97s,lit_total_time:1600s,id:"minecraft:furnace"}`); } },
+  { label: 'chiseled_bookshelf（本 0・4・5）', build: (x, z) => { put(x, Y, z, shelf('south', [0, 4, 5])); putBE(x, Y, z, `{Items:[${itm(0, 1, 'minecraft:book')},${itm(4, 1, 'minecraft:book')},${itm(5, 1, 'minecraft:book')}],last_interacted_slot:5,id:"minecraft:chiseled_bookshelf"}`); } },
+  { label: 'brewing_stand（瓶3本: 水・凡庸・濃厚）', build: (x, z) => { put(x, Y, z, S('brewing_stand', { has_bottle_0: 'true', has_bottle_1: 'true', has_bottle_2: 'true' })); putBE(x, Y, z, `{Items:[${['water', 'mundane', 'thick'].map((p, i) => itm(i, 1, 'minecraft:potion', `{"minecraft:potion_contents":{potion:"minecraft:${p}"}}`)).join(',')}],id:"minecraft:brewing_stand"}`); } },
+  { label: 'shulker_box（ゾンビのスポーンエッグ）', build: (x, z) => { put(x, Y, z, S('shulker_box', { facing: 'up' })); putBE(x, Y, z, `{Items:[${itm(0, 1, 'minecraft:zombie_spawn_egg')}],id:"minecraft:shulker_box"}`); } },
+]);
 // ピストン
 addRow('ピストン', '向き（facing）の側に、押し出す面（木の面）が向く。', ['north', 'east', 'south', 'west', 'up', 'down'].map((f) => ({
   label: `piston facing=${f}`, build: (x, z) => put(x, Y, z, S('piston', { extended: 'false', facing: f })),
@@ -207,6 +235,12 @@ for (let cz = 0; cz < SIZE / 16; cz++) for (let cx = 0; cx < SIZE / 16; cx++) {
     sections.push({ y: sy, blocks: any ? encodeStorage(names, idx) : { palette: { 0: 'minecraft:air' } }, biomes: { palette: { 0: 'minecraft:plains' } } });
   }
   const chunk = { chunk: [cx, cz], dataVersion: JSON.parse(fs.readFileSync(path.join(javaText, 'world.json'), 'utf8')).dataVersion, status: 'minecraft:full', inhabitedTime: 0, yPos: -4, sections };
+  const be = [];
+  for (const [k, nbt] of entities) {
+    const [bx, by, bz] = k.split(',').map(Number);
+    if (bx >> 4 === cx && bz >> 4 === cz) be.push({ pos: [bx, by, bz], nbt });
+  }
+  if (be.length) chunk.blockEntities = be;
   const rd = path.join(dimDir, `r.${cx >> 5}.${cz >> 5}`);
   fs.mkdirSync(rd, { recursive: true });
   fs.writeFileSync(path.join(rd, `c.${cx}.${cz}.json`), JSON.stringify(chunk));
