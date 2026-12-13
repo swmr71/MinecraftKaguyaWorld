@@ -343,6 +343,18 @@ node tools/world-text/cli.js to-world   bedrock-out <出力する統合版のワ
 （原点と +X・+Z の方向に、土などで目印を置くと、向きを読み違えません）。メインメニューに戻ってから `.mcworld` をエクスポートして `to-text` し、
 パレットの値を読みます（置いた向きと保存された値の関係が分かれば、規則を書けます）。ドアは、二重ドアを、閉じたものと開いたものの両方で置きます。
 
+#### 確認用ワールドを作る（`verify/make-verify-world.js`）
+
+規則を足したときに、実機で見比べるためのワールドを作ります。規則を書いたブロックを、行ごとに並べた足場を作り、**同じ配置**の Java 版ワールドと、convert で作った統合版ワールドを出します。座標ごとの「想定している見え方」の表（`GUIDE.md`）も出ます。
+
+```bash
+node tools/world-text/verify/make-verify-world.js --java-text world --bedrock-base bedrock-base --out verify-out
+(cd verify-out/java-world && zip -r ../verify-java.zip .)             # Java 版: 展開して saves に置く
+(cd verify-out/bedrock-world && zip -r ../verify-bedrock.mcworld .)   # 統合版: 開くと取り込まれる
+```
+
+新しい規則を足したら、`verify/make-verify-world.js` に、そのブロックの行（`addRow`）を足してください。
+
 #### 検証状況（版の変換）
 
 - Java 版のカタログの全プロパティ値で、Java → 統合版 → Java の往復が一致することを、テストで確認しています。
