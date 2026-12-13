@@ -89,9 +89,9 @@ test('ブロック: 規則が無いものは推測せず変換不能になる', 
     assert.ok(r.reason.length > 0);
   }
   // 4方向の向き（cardinal_direction）は、実機で確認できるまで既定では変換しない
-  assert.strictEqual(conv.toBedrock('minecraft:furnace[facing=north,lit=false]').ok, false);
+  assert.strictEqual(conv.toBedrock('minecraft:jack_o_lantern[facing=north]').ok, false);
   const opt = createConverter({ assumeCardinal: true });
-  const f = opt.toBedrock('minecraft:furnace[facing=north,lit=false]');
+  const f = opt.toBedrock('minecraft:jack_o_lantern[facing=north]');
   assert.ok(f.ok);
   assert.strictEqual(parseBedrock(f.state).props['minecraft:cardinal_direction'], 'north');
 });
@@ -170,6 +170,70 @@ test('ブロック: トラップドア・フェンスゲートは、実機（統
   }
 });
 
+test('ブロック: 実機（統合版 1.26.62）で確認した向き・状態で、かまど・チェスト・ボタン・レバー・たいまつ・看板などを変換する', () => {
+  const props = (s) => parseBedrock(conv.toBedrock(s).state).props;
+  const CD = 'minecraft:cardinal_direction';
+  // 原点から外向きに歩きながら置いた。腕 = 進む方向。Java の facing は、置き方ごとの規則（かまど・チェストなどは進む方向の逆）
+  const arms = ['west', 'north', 'east', 'south'];
+  const opp = { west: 'east', east: 'west', north: 'south', south: 'north' };
+  for (const w of arms) {
+    // かまど系・チェスト・書見台: Java の facing（= 進む方向の逆）と同じ値
+    for (const n of ['furnace', 'blast_furnace', 'smoker']) assert.strictEqual(props(`minecraft:${n}[facing=${opp[w]},lit=false]`)[CD], opp[w], `${n} ${w}`);
+    assert.strictEqual(props(`minecraft:chest[facing=${opp[w]},type=single,waterlogged=false]`)[CD], opp[w]);
+    assert.strictEqual(props(`minecraft:lectern[facing=${opp[w]},has_book=false,powered=false]`)[CD], opp[w]);
+    // キャンプファイヤー: Java の facing = 進む方向 = 統合版の値
+    assert.strictEqual(props(`minecraft:campfire[facing=${w},lit=true,signal_fire=false,waterlogged=false]`)[CD], w);
+    assert.strictEqual(props(`minecraft:soul_campfire[facing=${w},lit=false,signal_fire=false,waterlogged=false]`).extinguished, true);
+  }
+  // 砥石・彫り込み本棚: Java の facing（進む方向の逆）→ direction。西の腕=3, 北=0, 東=1, 南=2
+  const dir = { west: 3, north: 0, east: 1, south: 2 };
+  for (const w of arms) {
+    assert.strictEqual(props(`minecraft:grindstone[face=floor,facing=${opp[w]}]`).direction, dir[w], `砥石 ${w}`);
+    assert.strictEqual(props(`minecraft:grindstone[face=floor,facing=${opp[w]}]`).attachment, 'standing');
+    const shelf = props(`minecraft:chiseled_bookshelf[facing=${opp[w]},slot_0_occupied=false,slot_1_occupied=false,slot_2_occupied=false,slot_3_occupied=false,slot_4_occupied=false,slot_5_occupied=false]`);
+    assert.strictEqual(shelf.direction, dir[w], `本棚 ${w}`);
+    assert.strictEqual(shelf.books_stored, 0);
+  }
+  // ボタン: 床=1・天井=0・壁=Java の facing（北=2, 南=3, 西=4, 東=5）
+  assert.strictEqual(props('minecraft:oak_button[face=floor,facing=north,powered=false]').facing_direction, 1);
+  assert.strictEqual(props('minecraft:oak_button[face=ceiling,facing=north,powered=false]').facing_direction, 0);
+  for (const [f, n] of Object.entries({ north: 2, south: 3, west: 4, east: 5 })) assert.strictEqual(props(`minecraft:oak_button[face=wall,facing=${f},powered=true]`).facing_direction, n);
+  assert.strictEqual(props('minecraft:oak_button[face=wall,facing=east,powered=true]').button_pressed_bit, true);
+  assert.ok(conv.toBedrock('minecraft:stone_button[face=floor,facing=north,powered=false]').ok);
+  // レバー: 床・天井は向きの軸だけ。壁は Java の facing
+  assert.strictEqual(props('minecraft:lever[face=floor,facing=east,powered=false]').lever_direction, 'up_east_west');
+  assert.strictEqual(props('minecraft:lever[face=floor,facing=west,powered=true]').lever_direction, 'up_east_west');
+  assert.strictEqual(props('minecraft:lever[face=floor,facing=south,powered=false]').lever_direction, 'up_north_south');
+  assert.strictEqual(props('minecraft:lever[face=ceiling,facing=north,powered=false]').lever_direction, 'down_north_south');
+  assert.strictEqual(props('minecraft:lever[face=ceiling,facing=west,powered=false]').lever_direction, 'down_east_west');
+  for (const f of ['north', 'south', 'east', 'west']) assert.strictEqual(props(`minecraft:lever[face=wall,facing=${f},powered=false]`).lever_direction, f);
+  assert.strictEqual(props('minecraft:lever[face=floor,facing=west,powered=true]').open_bit, true);
+  // 壁のたいまつ: 壁のある側の方角 = Java の facing の逆（進む方向）
+  for (const w of arms) {
+    assert.strictEqual(props(`minecraft:wall_torch[facing=${opp[w]}]`).torch_facing_direction, w, `たいまつ ${w}`);
+    assert.strictEqual(props(`minecraft:soul_wall_torch[facing=${opp[w]}]`).torch_facing_direction, w);
+  }
+  assert.strictEqual(parseBedrock(conv.toBedrock('minecraft:wall_torch[facing=east]').state).name, 'minecraft:torch');
+  assert.strictEqual(parseBedrock(conv.toBedrock('minecraft:copper_wall_torch[facing=east]').state).name, 'minecraft:copper_torch');
+  assert.strictEqual(props('minecraft:torch').torch_facing_direction, 'top');
+  assert.strictEqual(props('minecraft:soul_torch').torch_facing_direction, 'top');
+  assert.strictEqual(conv.toJava('minecraft:torch[torch_facing_direction="west"]@1', false).state, 'minecraft:wall_torch[facing=east]');
+  assert.strictEqual(conv.toJava('minecraft:soul_torch[torch_facing_direction="top"]@1', false).state, 'minecraft:soul_torch');
+  // 看板: 立て看板は rotation が同じ数値。壁看板は facing_direction（西の腕の壁看板 = east = 5）
+  assert.strictEqual(props('minecraft:oak_sign[rotation=12,waterlogged=false]').ground_sign_direction, 12);
+  assert.strictEqual(parseBedrock(conv.toBedrock('minecraft:oak_sign[rotation=12,waterlogged=false]').state).name, 'minecraft:standing_sign');
+  assert.strictEqual(parseBedrock(conv.toBedrock('minecraft:spruce_sign[rotation=0,waterlogged=false]').state).name, 'minecraft:spruce_standing_sign');
+  assert.strictEqual(props('minecraft:oak_wall_sign[facing=east,waterlogged=false]').facing_direction, 5);
+  assert.strictEqual(parseBedrock(conv.toBedrock('minecraft:oak_wall_sign[facing=east,waterlogged=false]').state).name, 'minecraft:wall_sign');
+  // ベッド: 西の腕で、head が西側（facing=west）= direction 1。色は持ち越さない
+  const bed = conv.toBedrock('minecraft:blue_bed[facing=west,occupied=false,part=head]');
+  assert.strictEqual(parseBedrock(bed.state).name, 'minecraft:bed');
+  assert.deepStrictEqual({ d: parseBedrock(bed.state).props.direction, h: parseBedrock(bed.state).props.head_piece_bit }, { d: 1, h: true });
+  // ピストン: 伸びていないものだけ
+  assert.ok(conv.toBedrock('minecraft:piston[extended=false,facing=up]').ok);
+  assert.strictEqual(conv.toBedrock('minecraft:piston[extended=true,facing=up]').ok, false);
+});
+
 test('チャンク: 統合版のドアの下半分に、真上の上半分のちょうつがいを写す', () => {
   const { fixDoorHinges } = require('../src/convert/chunks');
   const door = (hinge, upper) => `minecraft:wooden_door[door_hinge_bit=${hinge},minecraft:cardinal_direction="north",open_bit=false,upper_block_bit=${upper}]@1`;
@@ -195,6 +259,13 @@ function normalize(state) {
   if (p.name.endsWith('_stairs')) delete p.props.shape;
   if (p.name.endsWith('_leaves')) delete p.props.distance;
   if (p.name.endsWith('_trapdoor') || p.name.endsWith('_fence_gate')) delete p.props.powered; // 統合版に powered は無い
+  if (p.name.endsWith('_bed')) p.name = 'minecraft:red_bed'; // 色は、統合版ではブロックエンティティ側にあるので、戻せない
+  if (p.name === 'minecraft:chest' || p.name === 'minecraft:trapped_chest') delete p.props.type; // 大きいチェストの左右は、ブロックエンティティ側
+  if (p.name === 'minecraft:lectern') delete p.props.has_book;
+  if (p.name === 'minecraft:campfire' || p.name === 'minecraft:soul_campfire') delete p.props.signal_fire;
+  if (p.name === 'minecraft:piston' || p.name === 'minecraft:sticky_piston') delete p.props.extended;
+  if (p.name.endsWith('_button') && p.props.face !== 'wall') delete p.props.facing; // 床・天井のボタンは、向きを持たない
+  if (p.name === 'minecraft:lever' && p.props.face !== 'wall') p.props.facing = (p.props.facing === 'east' || p.props.facing === 'west') ? 'x' : 'z'; // 向きの軸だけ
   if (p.name.endsWith('_door')) { // 統合版のドアに powered は無い。ちょうつがいは上半分だけが持つ（下半分は、チャンクの変換で上半分から写す）
     delete p.props.powered;
     if (p.props.half === 'lower') delete p.props.hinge;
