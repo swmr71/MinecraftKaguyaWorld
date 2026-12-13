@@ -229,7 +229,9 @@ test('ブロック: 実機（統合版 1.26.62）で確認した向き・状態�
   const bed = conv.toBedrock('minecraft:blue_bed[facing=west,occupied=false,part=head]');
   assert.strictEqual(parseBedrock(bed.state).name, 'minecraft:bed');
   assert.deepStrictEqual({ d: parseBedrock(bed.state).props.direction, h: parseBedrock(bed.state).props.head_piece_bit }, { d: 1, h: true });
-  // ピストン: 伸びていないものだけ
+  // ピストン: 統合版の facing_direction は Java の facing の逆（水平は実機の確認用ワールドで 180° 逆と確認。上下は予想）
+  for (const [f, n] of Object.entries({ north: 3, south: 2, east: 4, west: 5, up: 0, down: 1 })) assert.strictEqual(props(`minecraft:piston[extended=false,facing=${f}]`).facing_direction, n, `ピストン ${f}`);
+  assert.strictEqual(conv.toJava('minecraft:sticky_piston[facing_direction=2]@1', false).state, 'minecraft:sticky_piston[facing=south]');
   assert.ok(conv.toBedrock('minecraft:piston[extended=false,facing=up]').ok);
   assert.strictEqual(conv.toBedrock('minecraft:piston[extended=true,facing=up]').ok, false);
 });

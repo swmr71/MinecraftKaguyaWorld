@@ -55,6 +55,7 @@ const axisName = (f) => (f === 'east' || f === 'west' ? 'east_west' : 'north_sou
 const VINE_BITS = { south: 1, west: 2, north: 4, east: 8 };
 const FACE_BITS = { down: 1, up: 2, north: 4, south: 8, west: 16, east: 32 };
 const HORIZ = ['north', 'south', 'east', 'west'];
+const OPPOSITE6 = { ...OPPOSITE, up: 'down', down: 'up' };
 const ANVILS = new Set(['minecraft:anvil', 'minecraft:chipped_anvil', 'minecraft:damaged_anvil']);
 const WALL_TO_B = { none: 'none', low: 'short', tall: 'tall' };
 const WALL_TO_J = { none: 'none', short: 'low', tall: 'tall' };
@@ -257,7 +258,14 @@ const GROUPS = [
     toJ: (q) => ({ facing: TRAPDOOR_DIR_INV[q.direction], half: q.upside_down_bit ? 'top' : 'bottom' }),
     ok: (p) => p.facing in TRAPDOOR_DIR && (p.half === 'bottom' || p.half === 'top'),
   },
-  { // 6方向（ピストン・ホッパー・樽など）
+  { // ピストン。統合版の facing_direction は、Java の facing の逆（実機で、確認用ワールドの水平のピストンが 180° 逆に見えた。上下は同じ理屈で反転した予想）
+    only: (n) => n === 'minecraft:piston' || n === 'minecraft:sticky_piston',
+    j: ['facing'], b: ['facing_direction'],
+    toB: (p) => ({ facing_direction: FD[OPPOSITE6[p.facing]] }),
+    toJ: (q) => ({ facing: OPPOSITE6[FD_INV[q.facing_direction]] }),
+    ok: (p) => p.facing in OPPOSITE6,
+  },
+  { // 6方向（ホッパー・樽など）
     j: ['facing'], b: ['facing_direction'],
     toB: (p) => ({ facing_direction: FD[p.facing] }),
     toJ: (q) => ({ facing: FD_INV[q.facing_direction] }),
