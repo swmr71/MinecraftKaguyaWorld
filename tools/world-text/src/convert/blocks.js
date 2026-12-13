@@ -51,6 +51,10 @@ const WALL_TORCHES = { 'minecraft:wall_torch': 'minecraft:torch', 'minecraft:sou
 const STANDING_TORCHES = { 'minecraft:torch': 'minecraft:wall_torch', 'minecraft:soul_torch': 'minecraft:soul_wall_torch', 'minecraft:copper_torch': 'minecraft:copper_wall_torch' };
 const SLOTS = [0, 1, 2, 3, 4, 5].map((i) => `slot_${i}_occupied`);
 const axisName = (f) => (f === 'east' || f === 'west' ? 'east_west' : 'north_south');
+// 予想で書いたもの（実機では未確認）: ビット表。ツタ（south=1, west=2, north=4, east=8）、グロウライケン・スカルクの脈（down=1, up=2, north=4, south=8, west=16, east=32）
+const VINE_BITS = { south: 1, west: 2, north: 4, east: 8 };
+const FACE_BITS = { down: 1, up: 2, north: 4, south: 8, west: 16, east: 32 };
+const HORIZ = ['north', 'south', 'east', 'west'];
 const ANVILS = new Set(['minecraft:anvil', 'minecraft:chipped_anvil', 'minecraft:damaged_anvil']);
 const WALL_TO_B = { none: 'none', low: 'short', tall: 'tall' };
 const WALL_TO_J = { none: 'none', short: 'low', tall: 'tall' };
@@ -159,6 +163,69 @@ const GROUPS = [
     j: ['rotation'], b: ['ground_sign_direction'],
     toB: (p) => ({ ground_sign_direction: Number(p.rotation) }),
     toJ: (q) => ({ rotation: String(q.ground_sign_direction) }),
+  },
+  { // レッドストーンの粉。名前・つながり（none/side/up）・強さ（redstone_signal）が対応する
+    only: (n) => n === 'minecraft:redstone_wire',
+    j: ['east', 'north', 'south', 'west', 'power'], b: ['redstone_east', 'redstone_north', 'redstone_south', 'redstone_west', 'redstone_signal'],
+    toB: (p) => ({ redstone_east: p.east, redstone_north: p.north, redstone_south: p.south, redstone_west: p.west, redstone_signal: Number(p.power) }),
+    toJ: (q) => ({ east: q.redstone_east, north: q.redstone_north, south: q.redstone_south, west: q.redstone_west, power: String(q.redstone_signal) }),
+  },
+  { // 感圧板（押されたら 15）。重さで強さの変わる感圧板（power）は、強さをそのまま
+    only: (n) => n.endsWith('_pressure_plate') && !n.endsWith('_weighted_pressure_plate'),
+    j: ['powered'], b: ['redstone_signal'],
+    toB: (p) => ({ redstone_signal: p.powered === 'true' ? 15 : 0 }),
+    toJ: (q) => ({ powered: jbool(q.redstone_signal > 0) }),
+  },
+  {
+    only: (n) => n.endsWith('_weighted_pressure_plate'),
+    j: ['power'], b: ['redstone_signal'],
+    toB: (p) => ({ redstone_signal: Number(p.power) }),
+    toJ: (q) => ({ power: String(q.redstone_signal) }),
+  },
+  { // コンポスター（溜まった量 0〜8）
+    only: (n) => n === 'minecraft:composter',
+    j: ['level'], b: ['composter_fill_level'],
+    toB: (p) => ({ composter_fill_level: Number(p.level) }),
+    toJ: (q) => ({ level: String(q.composter_fill_level) }),
+  },
+  { // ハチの巣・ハチの巣箱（向きは砥石などと同じ表。予想）
+    only: (n) => n === 'minecraft:beehive' || n === 'minecraft:bee_nest',
+    j: ['facing', 'honey_level'], b: ['direction', 'honey_level'],
+    toB: (p) => ({ direction: DIR4[p.facing], honey_level: Number(p.honey_level) }),
+    toJ: (q) => ({ facing: DIR4_INV[q.direction], honey_level: String(q.honey_level) }),
+    ok: (p) => p.facing in DIR4,
+  },
+  { // アメジストの芽・クラスター（向き 6方向をそのまま。予想）
+    only: (n) => n.endsWith('_amethyst_bud') || n === 'minecraft:amethyst_cluster',
+    j: ['facing'], b: ['minecraft:block_face'],
+    toB: (p) => ({ 'minecraft:block_face': p.facing }),
+    toJ: (q) => ({ facing: q['minecraft:block_face'] }),
+  },
+  { // ツタ。4方向をビットにする（上向きのツタは、統合版に無いので、側面が1つも無いものは変換しない。予想）
+    only: (n) => n === 'minecraft:vine',
+    j: ['north', 'east', 'south', 'west', 'up'], b: ['vine_direction_bits'],
+    toB: (p) => ({ vine_direction_bits: HORIZ.reduce((s, k) => s + (p[k] === 'true' ? VINE_BITS[k] : 0), 0) }),
+    toJ: (q) => ({ ...Object.fromEntries(HORIZ.map((k) => [k, jbool(q.vine_direction_bits & VINE_BITS[k])])), up: 'false' }),
+    ok: (p) => HORIZ.some((k) => p[k] === 'true'),
+  },
+  { // グロウライケン・スカルクの脈。6面をビットにする（予想）
+    only: (n) => n === 'minecraft:glow_lichen' || n === 'minecraft:sculk_vein',
+    j: ['down', 'up', 'north', 'south', 'west', 'east'], b: ['multi_face_direction_bits'],
+    toB: (p) => ({ multi_face_direction_bits: Object.keys(FACE_BITS).reduce((s, k) => s + (p[k] === 'true' ? FACE_BITS[k] : 0), 0) }),
+    toJ: (q) => Object.fromEntries(Object.keys(FACE_BITS).map((k) => [k, jbool(q.multi_face_direction_bits & FACE_BITS[k])])),
+  },
+  { // 機織り機（向きは砥石などと同じ表。予想）
+    only: (n) => n === 'minecraft:loom',
+    j: ['facing'], b: ['direction'],
+    toB: (p) => ({ direction: DIR4[p.facing] }),
+    toJ: (q) => ({ facing: DIR4_INV[q.direction] }),
+    ok: (p) => p.facing in DIR4,
+  },
+  { // 醸造台（瓶の有無。slot_0/1/2 が a/b/c）
+    only: (n) => n === 'minecraft:brewing_stand',
+    j: ['has_bottle_0', 'has_bottle_1', 'has_bottle_2'], b: ['brewing_stand_slot_a_bit', 'brewing_stand_slot_b_bit', 'brewing_stand_slot_c_bit'],
+    toB: (p) => ({ brewing_stand_slot_a_bit: p.has_bottle_0 === 'true', brewing_stand_slot_b_bit: p.has_bottle_1 === 'true', brewing_stand_slot_c_bit: p.has_bottle_2 === 'true' }),
+    toJ: (q) => ({ has_bottle_0: jbool(q.brewing_stand_slot_a_bit), has_bottle_1: jbool(q.brewing_stand_slot_b_bit), has_bottle_2: jbool(q.brewing_stand_slot_c_bit) }),
   },
   { // 金床（欠けた・壊れた金床も、統合版では別のブロック名で、プロパティは向きだけ）
     only: (n) => ANVILS.has(n),
@@ -277,6 +344,7 @@ const IGNORABLE = [
   [(n) => n.endsWith('_door') || n.endsWith('_trapdoor') || n.endsWith('_fence_gate'), ['powered']], // 統合版のドア・トラップドア・ゲートには powered が無い（開閉は open_bit）
   [(n) => n === 'minecraft:campfire' || n === 'minecraft:soul_campfire', ['signal_fire']], // 統合版に無い（干し草の上の煙）
   [(n) => n === 'minecraft:lectern', ['has_book']], // 本は、統合版ではブロックエンティティ側
+  [(n) => n === 'minecraft:note_block', ['instrument', 'note', 'powered']], // 統合版の音符ブロックはプロパティを持たない（音は、ブロックエンティティ側）
 ];
 
 /** 統合版で、別のブロックになる「点灯」版（Java は lit プロパティ） */

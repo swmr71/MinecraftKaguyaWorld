@@ -80,8 +80,8 @@ test('ブロック: 雪・光・点灯したかまど・水・壁・柵', () => 
 
 test('ブロック: 規則が無いものは推測せず変換不能になる', () => {
   for (const s of [
-    'minecraft:note_block[instrument=basedrum,note=1,powered=false]',
-    'minecraft:note_block[instrument=harp,note=0,powered=false]',
+    'minecraft:white_wall_banner[facing=north]',
+    'minecraft:oak_wall_hanging_sign[facing=north,waterlogged=false]',
     'minecraft:oak_wall_hanging_sign[facing=south,waterlogged=false]',
   ]) {
     const r = conv.toBedrock(s);
@@ -234,6 +234,28 @@ test('ブロック: 実機（統合版 1.26.62）で確認した向き・状態�
   assert.strictEqual(conv.toBedrock('minecraft:piston[extended=true,facing=up]').ok, false);
 });
 
+test('ブロック: 予想で書いた規則（レッドストーンの粉・感圧板・コンポスター・ツタ・グロウライケン・ハチの巣・アメジスト・音符ブロック）', () => {
+  const props = (s) => parseBedrock(conv.toBedrock(s).state).props;
+  assert.deepStrictEqual(props('minecraft:redstone_wire[east=side,north=none,power=7,south=up,west=none]'),
+    { redstone_east: 'side', redstone_north: 'none', redstone_signal: 7, redstone_south: 'up', redstone_west: 'none' });
+  assert.strictEqual(props('minecraft:stone_pressure_plate[powered=true]').redstone_signal, 15);
+  assert.strictEqual(props('minecraft:oak_pressure_plate[powered=false]').redstone_signal, 0);
+  assert.strictEqual(props('minecraft:light_weighted_pressure_plate[power=9]').redstone_signal, 9);
+  assert.strictEqual(props('minecraft:composter[level=6]').composter_fill_level, 6);
+  // ツタ: south=1, west=2, north=4, east=8（予想）。上向きだけのツタは変換しない
+  assert.strictEqual(props('minecraft:vine[east=true,north=false,south=true,up=false,west=false]').vine_direction_bits, 9);
+  assert.strictEqual(conv.toBedrock('minecraft:vine[east=false,north=false,south=false,up=true,west=false]').ok, false);
+  // グロウライケン: down=1, up=2, north=4, south=8, west=16, east=32（予想）
+  assert.strictEqual(props('minecraft:glow_lichen[down=true,east=false,north=false,south=false,up=false,waterlogged=false,west=false]').multi_face_direction_bits, 1);
+  assert.strictEqual(props('minecraft:glow_lichen[down=false,east=true,north=false,south=false,up=true,waterlogged=false,west=true]').multi_face_direction_bits, 50);
+  assert.strictEqual(props('minecraft:beehive[facing=north,honey_level=3]').direction, 2);
+  assert.strictEqual(props('minecraft:large_amethyst_bud[facing=down,waterlogged=false]')['minecraft:block_face'], 'down');
+  assert.deepStrictEqual(props('minecraft:note_block[instrument=bass,note=12,powered=true]'), {});
+  assert.strictEqual(props('minecraft:loom[facing=north]').direction, 2);
+  const stand = props('minecraft:brewing_stand[has_bottle_0=true,has_bottle_1=false,has_bottle_2=true]');
+  assert.deepStrictEqual([stand.brewing_stand_slot_a_bit, stand.brewing_stand_slot_b_bit, stand.brewing_stand_slot_c_bit], [true, false, true]);
+});
+
 test('チャンク: 統合版のドアの下半分に、真上の上半分のちょうつがいを写す', () => {
   const { fixDoorHinges } = require('../src/convert/chunks');
   const door = (hinge, upper) => `minecraft:wooden_door[door_hinge_bit=${hinge},minecraft:cardinal_direction="north",open_bit=false,upper_block_bit=${upper}]@1`;
@@ -259,6 +281,8 @@ function normalize(state) {
   if (p.name.endsWith('_stairs')) delete p.props.shape;
   if (p.name.endsWith('_leaves')) delete p.props.distance;
   if (p.name.endsWith('_trapdoor') || p.name.endsWith('_fence_gate')) delete p.props.powered; // 統合版に powered は無い
+  if (p.name === 'minecraft:note_block') p.props = {}; // 音の高さ・楽器は、統合版ではブロックエンティティ側（捨てる）
+  if (p.name === 'minecraft:vine') delete p.props.up; // 統合版のツタに、上向きは無い
   if (p.name.endsWith('_bed')) p.name = 'minecraft:red_bed'; // 色は、統合版ではブロックエンティティ側にあるので、戻せない
   if (p.name === 'minecraft:chest' || p.name === 'minecraft:trapped_chest') delete p.props.type; // 大きいチェストの左右は、ブロックエンティティ側
   if (p.name === 'minecraft:lectern') delete p.props.has_book;
@@ -385,7 +409,7 @@ test('フォルダ変換: 変換できないブロックは、既定では何も
   const bbase = path.join(root, 'bbase');
   const bout = path.join(root, 'bout');
   const orig = makeJavaText(jdir);
-  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:note_block[instrument=harp,note=0,powered=false]';
+  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:white_wall_banner[facing=north]';
   fs.writeFileSync(path.join(jdir, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), JSON.stringify(orig));
   makeBedrockBase(bbase);
 
