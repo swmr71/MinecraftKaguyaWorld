@@ -6,7 +6,8 @@
 // 2つを並べて見比べると、向きや付き方のずれがすぐ分かる。座標ごとの「想定している見え方」の表（GUIDE.md）も出す。
 //
 // 使い方:
-//   node verify/make-verify-world.js --java-text <Java版のテキストフォルダ（world/）> --bedrock-base <統合版の土台（bedrock-base/）> --out <出力フォルダ>
+//   node verify/make-verify-world.js --java-text <Java版のテキストフォルダ（world/）> --bedrock-base <統合版の土台（bedrock-base/）> --out <出力フォルダ> [--only 旗,入れ物]
+//   --only: 行の名前に、この文字列（カンマ区切りで、どれか）を含む行だけを作る。新しい規則を足したときに、その行だけを確認するのに使う
 // 出力:
 //   <out>/java-world/         … Java 版のワールド（フォルダ）
 //   <out>/bedrock-world/      … 統合版のワールド（フォルダ）。zip にして拡張子を .mcworld にすると取り込める
@@ -25,6 +26,7 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.a
 const javaTextDir = arg('--java-text');
 const bedrockBase = arg('--bedrock-base');
 const outDir = arg('--out');
+const only = arg('--only') ? arg('--only').split(',').map((s) => s.trim()).filter(Boolean) : null;
 if (!javaTextDir || !bedrockBase || !outDir) {
   console.error('使い方: node verify/make-verify-world.js --java-text <world/> --bedrock-base <bedrock-base/> --out <出力フォルダ>');
   process.exit(2);
@@ -49,6 +51,7 @@ const rows = []; // { z, title, expect, cols: [{ x, label }] }
 let rowIndex = 0;
 /** 1行を作る。items: [{ label, build(x, z) }]。x は 3, 8, 13, … に並ぶ */
 function addRow(title, expect, items) {
+  if (only && !only.some((k) => title.includes(k))) return; // --only に合わない行は、作らない
   const z = 3 + 4 * rowIndex++;
   const cols = items.map((it, i) => {
     const x = 3 + 5 * i;
