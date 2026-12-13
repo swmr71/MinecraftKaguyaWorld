@@ -282,6 +282,41 @@ test('看板の文字: Java ⇔ 統合版（書いた人の ID は持ち越さ�
   assert.strictEqual(javaSignToBedrock('{id:"minecraft:sign"'), null, '壊れた SNBT は null');
 });
 
+test('ブロックエンティティ: 入れ物の中身が、実機（統合版 1.26.62）のデータと同じ形になる', () => {
+  const { javaBlockEntityToBedrock } = require('../src/convert/blockentity');
+  const dropped = [];
+  const conv1 = (nbt) => javaBlockEntityToBedrock({ pos: [0, 0, 0], nbt }, (k) => dropped.push(k));
+  // チェスト: 普通のアイテム・道具・名前つき・エンチャントつき
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:12,id:"minecraft:apple"},{Slot:2b,components:{damage:0},count:1,id:"minecraft:diamond_sword"},{Slot:4b,components:{custom_name:"名前が変わった石",repair_cost:0},count:1,id:"minecraft:stone"},{Slot:6b,components:{"minecraft:enchantments":{"minecraft:sharpness":3},repair_cost:1,damage:0},count:1,id:"minecraft:netherite_sword"}],components:{},id:"minecraft:chest",keepPacked:0b}'),
+    '{BlockEntityVersion:0,Findable:0b,Items:[{Count:12b,Damage:0s,Name:"minecraft:apple",Slot:0b,WasPickedUp:0b},{Count:1b,Damage:0s,Name:"minecraft:diamond_sword",Slot:2b,WasPickedUp:0b,tag:{Damage:0}},{Block:{name:"minecraft:stone",states:{},version:18168865},Count:1b,Damage:0s,Name:"minecraft:stone",Slot:4b,WasPickedUp:0b,tag:{RepairCost:0,display:{Name:"名前が変わった石"}}},{Count:1b,Damage:0s,Name:"minecraft:netherite_sword",Slot:6b,WasPickedUp:0b,tag:{Damage:0,RepairCost:1,ench:[{id:9s,lvl:3s}]}}],id:"Chest"}');
+  // かまど: 材料・燃料・完成品と、燃えている時間
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:17,id:"minecraft:raw_iron"},{Slot:1b,count:58,id:"minecraft:charcoal"},{Slot:2b,count:47,id:"minecraft:iron_ingot"}],cooking_time_spent:104s,cooking_total_time:200s,lit_time_remaining:97s,lit_total_time:1600s,id:"minecraft:furnace"}'),
+    '{BlockEntityVersion:0,BurnDuration:1600s,BurnTime:97s,CookTime:104s,Items:[{Count:17b,Damage:0s,Name:"minecraft:raw_iron",Slot:0b,WasPickedUp:0b},{Count:58b,Damage:0s,Name:"minecraft:charcoal",Slot:1b,WasPickedUp:0b},{Count:47b,Damage:0s,Name:"minecraft:iron_ingot",Slot:2b,WasPickedUp:0b}],StoredXPInt:0,id:"Furnace"}');
+  // 醸造台: 瓶は、統合版のスロット 1〜3（Java は 0〜2）。ポーションの種類は Damage（水=0, 凡庸=1, 濃厚=3）
+  assert.strictEqual(conv1('{Items:[{Slot:0b,components:{potion_contents:{potion:"minecraft:water"}},count:1,id:"minecraft:potion"},{Slot:1b,components:{potion_contents:{potion:"minecraft:mundane"}},count:1,id:"minecraft:potion"},{Slot:2b,components:{potion_contents:{potion:"minecraft:thick"}},count:1,id:"minecraft:potion"}],id:"minecraft:brewing_stand"}'),
+    '{BlockEntityVersion:0,CookTime:0s,FuelAmount:0s,FuelTotal:0s,Items:[{Count:1b,Damage:0s,Name:"minecraft:potion",Slot:1b,WasPickedUp:0b},{Count:1b,Damage:1s,Name:"minecraft:potion",Slot:2b,WasPickedUp:0b},{Count:1b,Damage:3s,Name:"minecraft:potion",Slot:3b,WasPickedUp:0b}],id:"BrewingStand"}');
+  // 彫り込み本棚: 6枠固定。空の枠は空のアイテム。Slot は書かない
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:1,id:"minecraft:book"},{Slot:4b,count:1,id:"minecraft:book"},{Slot:5b,count:1,id:"minecraft:book"}],last_interacted_slot:5,id:"minecraft:chiseled_bookshelf"}'),
+    '{BlockEntityVersion:0,Items:[{Count:1b,Damage:0s,Name:"minecraft:book",WasPickedUp:0b},{Count:0b,Damage:0s,Name:"",WasPickedUp:0b},{Count:0b,Damage:0s,Name:"",WasPickedUp:0b},{Count:0b,Damage:0s,Name:"",WasPickedUp:0b},{Count:1b,Damage:0s,Name:"minecraft:book",WasPickedUp:0b},{Count:1b,Damage:0s,Name:"minecraft:book",WasPickedUp:0b}],LastInteractedSlot:5,id:"ChiseledBookshelf"}');
+  // 棚: 3枠固定
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:62,id:"minecraft:zombie_spawn_egg"}],id:"minecraft:shelf"}'),
+    '{BlockEntityVersion:0,Items:[{Count:62b,Damage:0s,Name:"minecraft:zombie_spawn_egg",WasPickedUp:0b},{Count:0b,Damage:0s,Name:"",WasPickedUp:0b},{Count:0b,Damage:0s,Name:"",WasPickedUp:0b}],id:"Shelf"}');
+  // 樽・ホッパー（ブロックのアイテムには Block が付く）・シュルカーボックス
+  const chestItem = '{Block:{name:"minecraft:chest",states:{"minecraft:cardinal_direction":"north"},version:18168865},Count:1b,Damage:0s,Name:"minecraft:chest",Slot:0b,WasPickedUp:0b}';
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:1,id:"minecraft:chest"}],id:"minecraft:barrel"}'), `{BlockEntityVersion:0,Findable:0b,Items:[${chestItem}],id:"Barrel"}`);
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:1,id:"minecraft:chest"}],TransferCooldown:0,id:"minecraft:hopper"}'), `{BlockEntityVersion:0,Items:[${chestItem}],TransferCooldown:0,id:"Hopper"}`);
+  assert.strictEqual(conv1('{Items:[{Slot:0b,count:1,id:"minecraft:zombie_spawn_egg"}],id:"minecraft:red_shulker_box"}'),
+    '{BlockEntityVersion:0,Findable:0b,Items:[{Count:1b,Damage:0s,Name:"minecraft:zombie_spawn_egg",Slot:0b,WasPickedUp:0b}],facing:1b,id:"ShulkerBox"}');
+  // モブスポナー: 種類のあるものだけ。空のスポナーは、書くものが無い（''）
+  assert.strictEqual(conv1('{Delay:0s,MaxNearbyEntities:6s,MaxSpawnDelay:800s,MinSpawnDelay:200s,RequiredPlayerRange:16s,SpawnCount:4s,SpawnData:{entity:{id:"minecraft:zombie"}},SpawnRange:4s,id:"minecraft:mob_spawner"}'),
+    '{BlockEntityVersion:0,Delay:0s,DisplayEntityHeight:1.8f,DisplayEntityScale:1.0f,DisplayEntityWidth:0.8f,EntityIdentifier:"minecraft:zombie",MaxNearbyEntities:6s,MaxSpawnDelay:800s,MinSpawnDelay:200s,RequiredPlayerRange:16s,SpawnCount:4s,SpawnRange:4s,id:"MobSpawner"}');
+  assert.strictEqual(conv1('{SpawnData:{entity:{}},id:"minecraft:mob_spawner"}'), '');
+  // 捨てた components は、数えて報告する（アイテムの名前・説明文・エンチャント・耐久・ポーションは、捨てない）
+  assert.deepStrictEqual(dropped, []);
+  conv1('{Items:[{Slot:0b,components:{profile:{name:"x"}},count:1,id:"minecraft:player_head"}],id:"minecraft:chest"}');
+  assert.deepStrictEqual(dropped, ['アイテムの components profile']);
+});
+
 test('チャンク: 統合版のドアの下半分に、真上の上半分のちょうつがいを写す', () => {
   const { fixDoorHinges } = require('../src/convert/chunks');
   const door = (hinge, upper) => `minecraft:wooden_door[door_hinge_bit=${hinge},minecraft:cardinal_direction="north",open_bit=false,upper_block_bit=${upper}]@1`;
