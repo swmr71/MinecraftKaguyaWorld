@@ -229,8 +229,8 @@ test('ブロック: 実機（統合版 1.26.62）で確認した向き・状態�
   const bed = conv.toBedrock('minecraft:blue_bed[facing=west,occupied=false,part=head]');
   assert.strictEqual(parseBedrock(bed.state).name, 'minecraft:bed');
   assert.deepStrictEqual({ d: parseBedrock(bed.state).props.direction, h: parseBedrock(bed.state).props.head_piece_bit }, { d: 1, h: true });
-  // ピストン: 統合版の facing_direction は Java の facing の逆（水平は実機の確認用ワールドで 180° 逆と確認。上下は予想）
-  for (const [f, n] of Object.entries({ north: 3, south: 2, east: 4, west: 5, up: 0, down: 1 })) assert.strictEqual(props(`minecraft:piston[extended=false,facing=${f}]`).facing_direction, n, `ピストン ${f}`);
+  // ピストン: 水平は、統合版の facing_direction が Java の facing の逆（確認用ワールドで 180° 逆と確認）。上下は同じ値（実機の見え方で確認）
+  for (const [f, n] of Object.entries({ north: 3, south: 2, east: 4, west: 5, up: 1, down: 0 })) assert.strictEqual(props(`minecraft:piston[extended=false,facing=${f}]`).facing_direction, n, `ピストン ${f}`);
   assert.strictEqual(conv.toJava('minecraft:sticky_piston[facing_direction=2]@1', false).state, 'minecraft:sticky_piston[facing=south]');
   assert.ok(conv.toBedrock('minecraft:piston[extended=false,facing=up]').ok);
   assert.strictEqual(conv.toBedrock('minecraft:piston[extended=true,facing=up]').ok, false);
@@ -247,9 +247,13 @@ test('ブロック: 予想で書いた規則（レッドストーンの粉・感
   // ツタ: south=1, west=2, north=4, east=8（予想）。上向きだけのツタは変換しない
   assert.strictEqual(props('minecraft:vine[east=true,north=false,south=true,up=false,west=false]').vine_direction_bits, 9);
   assert.strictEqual(conv.toBedrock('minecraft:vine[east=false,north=false,south=false,up=true,west=false]').ok, false);
-  // グロウライケン: down=1, up=2, north=4, south=8, west=16, east=32（予想）
+  // グロウライケン: down=1, up=2, south=4, west=8, north=16, east=32（確認用ワールドでの見え方から決めた）
   assert.strictEqual(props('minecraft:glow_lichen[down=true,east=false,north=false,south=false,up=false,waterlogged=false,west=false]').multi_face_direction_bits, 1);
-  assert.strictEqual(props('minecraft:glow_lichen[down=false,east=true,north=false,south=false,up=true,waterlogged=false,west=true]').multi_face_direction_bits, 50);
+  for (const [f, bit] of Object.entries({ south: 4, west: 8, north: 16, east: 32 })) {
+    const p = { down: 'false', east: 'false', north: 'false', south: 'false', up: 'false', waterlogged: 'false', west: 'false', [f]: 'true' };
+    assert.strictEqual(props(`minecraft:glow_lichen[${Object.keys(p).sort().map((k) => `${k}=${p[k]}`).join(',')}]`).multi_face_direction_bits, bit, `ライケン ${f}`);
+  }
+  assert.strictEqual(props('minecraft:glow_lichen[down=false,east=true,north=false,south=false,up=true,waterlogged=false,west=true]').multi_face_direction_bits, 42);
   assert.strictEqual(props('minecraft:beehive[facing=north,honey_level=3]').direction, 2);
   assert.strictEqual(props('minecraft:large_amethyst_bud[facing=down,waterlogged=false]')['minecraft:block_face'], 'down');
   assert.deepStrictEqual(props('minecraft:note_block[instrument=bass,note=12,powered=true]'), {});

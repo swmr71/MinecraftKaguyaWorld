@@ -51,9 +51,10 @@ const WALL_TORCHES = { 'minecraft:wall_torch': 'minecraft:torch', 'minecraft:sou
 const STANDING_TORCHES = { 'minecraft:torch': 'minecraft:wall_torch', 'minecraft:soul_torch': 'minecraft:soul_wall_torch', 'minecraft:copper_torch': 'minecraft:copper_wall_torch' };
 const SLOTS = [0, 1, 2, 3, 4, 5].map((i) => `slot_${i}_occupied`);
 const axisName = (f) => (f === 'east' || f === 'west' ? 'east_west' : 'north_south');
-// 予想で書いたもの（実機では未確認）: ビット表。ツタ（south=1, west=2, north=4, east=8）、グロウライケン・スカルクの脈（down=1, up=2, north=4, south=8, west=16, east=32）
+// ビット表。ツタ（south=1, west=2, north=4, east=8）は予想（実機の見え方は合っていた）。グロウライケン・スカルクの脈（down=1, up=2, south=4, west=8, north=16, east=32）は、
+// 確認用ワールドでの見え方（面ごとに1枚ずつ貼った）から決めた（スカルクの脈は、同じ作りだと予想）
 const VINE_BITS = { south: 1, west: 2, north: 4, east: 8 };
-const FACE_BITS = { down: 1, up: 2, north: 4, south: 8, west: 16, east: 32 };
+const FACE_BITS = { down: 1, up: 2, south: 4, west: 8, north: 16, east: 32 };
 const HORIZ = ['north', 'south', 'east', 'west'];
 const OPPOSITE6 = { ...OPPOSITE, up: 'down', down: 'up' };
 const ANVILS = new Set(['minecraft:anvil', 'minecraft:chipped_anvil', 'minecraft:damaged_anvil']);
@@ -258,11 +259,11 @@ const GROUPS = [
     toJ: (q) => ({ facing: TRAPDOOR_DIR_INV[q.direction], half: q.upside_down_bit ? 'top' : 'bottom' }),
     ok: (p) => p.facing in TRAPDOOR_DIR && (p.half === 'bottom' || p.half === 'top'),
   },
-  { // ピストン。統合版の facing_direction は、Java の facing の逆（実機で、確認用ワールドの水平のピストンが 180° 逆に見えた。上下は同じ理屈で反転した予想）
+  { // ピストン。水平は、統合版の facing_direction が Java の facing の逆（確認用ワールドで 180° 逆に見えた）。上下は、同じ値（実機の見え方で確認）
     only: (n) => n === 'minecraft:piston' || n === 'minecraft:sticky_piston',
     j: ['facing'], b: ['facing_direction'],
-    toB: (p) => ({ facing_direction: FD[OPPOSITE6[p.facing]] }),
-    toJ: (q) => ({ facing: OPPOSITE6[FD_INV[q.facing_direction]] }),
+    toB: (p) => ({ facing_direction: FD[p.facing === 'up' || p.facing === 'down' ? p.facing : OPPOSITE[p.facing]] }),
+    toJ: (q) => { const d = FD_INV[q.facing_direction]; return { facing: d === 'up' || d === 'down' ? d : OPPOSITE[d] }; },
     ok: (p) => p.facing in OPPOSITE6,
   },
   { // 6方向（ホッパー・樽など）
