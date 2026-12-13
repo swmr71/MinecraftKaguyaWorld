@@ -183,6 +183,10 @@ addRow('旗（立てた旗）', '色と柄が、Java 版と同じ。左から: �
 addRow('旗（壁の旗）', '上と同じ柄を、壁に付けたもの。支えの石の、その向きの側に付く。左から: 北・東・南・西。', F4.map((f, i) => ({
   label: `wall facing=${f}`, build: (x, z) => { const [tx, tz] = at(x, z, f); put(x, Y, z, STONE); put(tx, Y, tz, S(['black', 'white', 'red', 'blue'][i] + '_wall_banner', { facing: f })); putBE(tx, Y, tz, bannerBE([[['white', 'yellow', 'blue', 'white'][i], ['cross', 'half_horizontal', 'stripe_right', 'circle'][i]]])); },
 })));
+// 飾り壺
+addRow('飾り壺', '4面の陶片が、Java 版と同じ位置に付く。左から: facing=north・east・south・west。陶片は 後ろ=burn（炎）、左=friend（友）、右=danger（危険）、前=prize（賞）（Java の sherds の順 [back, left, right, front]）。りんごが1つ入っている。', F4.map((f) => ({
+  label: `facing=${f}`, build: (x, z) => { put(x, Y, z, S('decorated_pot', { cracked: 'false', facing: f, waterlogged: 'false' })); putBE(x, Y, z, '{components:{},id:"minecraft:decorated_pot",item:{count:1,id:"minecraft:apple"},keepPacked:0b,sherds:["minecraft:burn_pottery_sherd","minecraft:friend_pottery_sherd","minecraft:danger_pottery_sherd","minecraft:prize_pottery_sherd"]}'); },
+})));
 // 吊り看板
 const hsBE = (lines) => `{back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]},front_text:{color:"black",has_glowing_text:0b,messages:[${lines.map((l) => JSON.stringify(l)).join(',')}]},id:"minecraft:hanging_sign",is_waxed:0b}`;
 addRow('吊り看板（天井から）', '石のブロックの下に、鎖で吊られる。文字が、Java 版と同じ。左から: 向き（rotation）0（南向き）・4（西向き）・8（北向き）・12（東向き）。', [0, 4, 8, 12].map((r) => ({
