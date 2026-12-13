@@ -403,6 +403,38 @@ test('フォルダ変換: Java → 統合版 → Java で、ブロックとバ�
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('フォルダ変換: ベッドの色は、統合版ではブロックエンティティで持ち越し、Java へも色つきで戻る', () => {
+  const root = tmp();
+  const jdir = path.join(root, 'java');
+  const bbase = path.join(root, 'bbase');
+  const bout = path.join(root, 'bout');
+  const jback = path.join(root, 'jback');
+  const orig = makeJavaText(jdir);
+  const sec = orig.sections.find((s) => s.y === 0);
+  // セル i=1 → (x=1, y=0, z=0)、i=2 → (x=2, y=0, z=0)。ベッドの足と頭（青）
+  sec.blocks.palette[3] = 'minecraft:blue_bed[facing=east,occupied=false,part=foot]';
+  sec.blocks.palette[4] = 'minecraft:blue_bed[facing=east,occupied=false,part=head]';
+  orig.blockEntities.push({ pos: [1, 0, 0], nbt: '{id:"minecraft:bed"}' });
+  fs.writeFileSync(path.join(jdir, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), JSON.stringify(orig));
+  makeBedrockBase(bbase);
+
+  const report = quiet(() => convertText(jdir, bout, { to: 'bedrock', base: bbase }));
+  assert.strictEqual(report.dropped.get('ブロックエンティティ minecraft:bed'), undefined, 'ベッドは、持ち越すので、捨てた数に入れない');
+  const bchunk = JSON.parse(fs.readFileSync(path.join(bout, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), 'utf8'));
+  const beds = bchunk.blockEntities.filter((b) => /id:"Bed"/.test(b.nbt));
+  assert.deepStrictEqual(beds.map((b) => b.pos).sort(), [[1, 0, 0], [2, 0, 0]]);
+  assert.ok(beds.every((b) => b.nbt === '{BlockEntityVersion:0,color:11b,id:"Bed"}'), '青 = 11');
+  assert.doesNotThrow(() => bedrockChunkFromText(bchunk, 0));
+
+  quiet(() => convertText(bout, jback, { to: 'java', base: jdir }));
+  const back = JSON.parse(fs.readFileSync(path.join(jback, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), 'utf8'));
+  const pal = Object.values(back.sections.find((s) => s.y === 0).blocks.palette);
+  assert.ok(pal.includes('minecraft:blue_bed[facing=east,occupied=false,part=foot]'), pal.join('\n'));
+  assert.ok(pal.includes('minecraft:blue_bed[facing=east,occupied=false,part=head]'));
+  assert.ok(!pal.some((n) => n.includes('red_bed')));
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test('フォルダ変換: 変換できないブロックは、既定では何も書かずにエラー', () => {
   const root = tmp();
   const jdir = path.join(root, 'java');

@@ -308,7 +308,7 @@ node tools/world-text/cli.js to-world   bedrock-out <出力する統合版のワ
 | レバー | `lever_direction`。床・天井は `up_east_west` などの**軸だけ**、壁は Java の `facing`（`north`〜`west`） | 床・壁・天井で確認。床・天井は向きの正負を持たないので、Java へ戻すと `east` / `north` になり、レバーの傾く向きが逆に見えることがある |
 | たいまつ（普通・ソウル・銅） | 壁のたいまつの `torch_facing_direction` = Java の `facing` の**逆**（壁のある側の方角） | 壁を確認。**立っているたいまつ（`top`）は予想**。赤石のたいまつは未対応 |
 | 立て看板・壁看板 | 立て看板は `rotation` と `ground_sign_direction` が同じ 0〜15、壁看板は `facing_direction`（6方向の表） | 確認。文字（ブロックエンティティ）は持ち越さない。吊り看板は未対応 |
-| ベッド | 数値の `direction`（砥石と同じ表）に Java の `facing`、`head_piece_bit` は head | 向きは確認。**色は、統合版ではブロックエンティティ側にあるので持ち越さない**（戻すと赤） |
+| ベッド | 数値の `direction`（砥石と同じ表）に Java の `facing`、`head_piece_bit` は head | 向きは確認。**色は、統合版ではブロックエンティティ（`{id:"Bed", color:<0〜15>b}`）に持つ**ので、Java → 統合版で、そのブロックエンティティを作り、統合版 → Java では、その色から `<色>_bed` に戻す（白=0 …… 赤=14, 黒=15。実機で確認したのは白=0 だけ。残りは、一般的な染料の順に基づく予想） |
 | ピストン（粘着も） | 6方向の `facing_direction` | 伸びていないものだけ。伸びたピストンは、腕のブロックが別に要るので変換しない |
 
 **予想で書いたもの（実機での確認がまだ。プロパティの名前と、Java の仕組みから決めた）**

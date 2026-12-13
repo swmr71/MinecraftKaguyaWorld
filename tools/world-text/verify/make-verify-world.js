@@ -70,7 +70,7 @@ addRow('壁のたいまつ（ソウル）', '上と同じ。', F4.map((f) => ({
   label: `facing=${f}`, build: (x, z) => { const [tx, tz] = at(x, z, f); put(x, Y, z, STONE); put(tx, Y, tz, S('soul_wall_torch', { facing: f })); },
 })));
 // ベッド
-addRow('ベッド（青）＋ 色の確認', '足側から、頭（枕）側が、その向きに伸びる。統合版では、色を持ち越さないので、すべて同じ色（赤の予定）になる。右の2つは、白と赤。', [
+addRow('ベッド（青）＋ 色の確認', '足側から、頭（枕）側が、その向きに伸びる。色は、青・白・赤のとおり（統合版では、ブロックエンティティで色を持ち越す。色の番号は、白=0 だけ実機で確認、ほかは予想）。右の2つは、白と赤。', [
   ...F4.map((f) => ({ label: `blue_bed facing=${f}`, build: (x, z) => { const [hx, hz] = at(x, z, f); put(x, Y, z, S('blue_bed', { facing: f, occupied: 'false', part: 'foot' })); put(hx, Y, hz, S('blue_bed', { facing: f, occupied: 'false', part: 'head' })); } })),
   ...['white_bed', 'red_bed'].map((n) => ({ label: `${n} facing=north`, build: (x, z) => { put(x, Y, z, S(n, { facing: 'north', occupied: 'false', part: 'foot' })); put(x, Y, z - 1, S(n, { facing: 'north', occupied: 'false', part: 'head' })); } })),
 ]);
