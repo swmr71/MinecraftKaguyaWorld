@@ -7,6 +7,8 @@ on:
     paths:
       - 'world/**'
       - 'bedrock-base/**'
+      - 'tools/world-text/src/convert/**'
+      - 'tools/world-text/mappings/**'
 
 permissions:
   contents: write
