@@ -5,7 +5,7 @@
 // 光量・高さマップなど、ゲームが作り直すものは持ち越さない（統合版の高さマップだけは、ブロックから計算して書く）。
 const rle = require('../rle');
 const snbt = require('../snbt');
-const { javaSignToBedrock, bedrockSignToJava, javaBlockEntityToBedrock, bannerToJava } = require('./blockentity');
+const { javaSignToBedrock, bedrockSignToJava, javaBlockEntityToBedrock, bannerToJava, flowerPotToBedrock, itemFrameToBedrock } = require('./blockentity');
 const { canonicalize, paletteToObject, paletteFromObject } = require('../chunk');
 
 const JAVA_AIR = new Set(['minecraft:air', 'minecraft:cave_air', 'minecraft:void_air']);
@@ -146,6 +146,13 @@ function javaChunkToBedrock(text, ctx) {
   const biomeStorages = new Map();
   const javaSecs = [...(text.sections || [])].sort((a, b) => a.y - b.y);
   const bedEntities = [];
+  // 額縁（Java のエンティティ）→ 統合版のブロック + ブロックエンティティ。キーは "x,y,z"
+  const frames = new Map();
+  const placedFrames = new Set(); // 実際にブロックを置けた額縁（空気のセルで、セクションがある）
+  for (const e of text.entities || []) {
+    const f = itemFrameToBedrock(typeof e === 'string' ? e : e.nbt, (kind) => report.drop(kind));
+    if (f) { f.entity = e; frames.set(f.pos.join(','), f); }
+  }
   const secInfo = new Map(); // セクション y → { indices, names0 }（ブロックエンティティを付けるセルの、変換後のブロックを調べる）
 
   for (const sec of javaSecs) {
@@ -166,6 +173,29 @@ function javaChunkToBedrock(text, ctx) {
       const sub = substitute(ctx.onUnmapped, n, air);
       return { ok: false, state: sub, water: false };
     });
+    // 額縁: 空気のセルに、額縁のブロックを置く（その位置のブロックエンティティは、下で付ける）
+    const secFrames = [...frames.values()].filter((f) => Math.floor(f.pos[1] / 16) === sec.y && Math.floor(f.pos[0] / 16) === text.chunk[0] && Math.floor(f.pos[2] / 16) === text.chunk[1]);
+    if (secFrames.length) {
+      jb.indices = Uint16Array.from(jb.indices);
+      const added = new Map();
+      for (const f of secFrames) {
+        const i = mod16(f.pos[1]) * 256 + mod16(f.pos[2]) * 16 + mod16(f.pos[0]);
+        if (!JAVA_AIR.has(jb.names[jb.indices[i]])) continue; // 空気でないセル（壁に埋まった額縁など）には置かない
+        const st = conv.bedrockPlain(f.blockName, { facing_direction: f.facing, item_frame_map_bit: false, item_frame_photo_bit: false });
+        if (!added.has(st)) { added.set(st, jb.names.length); jb.names.push('minecraft:item_frame'); mapped.push({ ok: true, state: st, water: false }); }
+        jb.indices[i] = added.get(st);
+        placedFrames.add(f);
+      }
+    }
+    // 植木鉢: 植物は、ブロックエンティティ（FlowerPot）
+    const pots = jb.names.map((n) => (/^minecraft:potted_/.test(n) ? conv.pottedPlant(n) : null));
+    if (pots.some(Boolean)) {
+      for (let i = 0; i < 4096; i++) {
+        const plant = pots[jb.indices[i]];
+        if (plant) bedEntities.push({ pos: [text.chunk[0] * 16 + (i & 15), sec.y * 16 + (i >> 8), text.chunk[1] * 16 + ((i >> 4) & 15)], nbt: flowerPotToBedrock(plant) });
+        else if (/^minecraft:potted_/.test(jb.names[jb.indices[i]])) report.drop('植木鉢の植物（統合版に同じ植物が無い）');
+      }
+    }
     const names0 = mapped.map((m) => m.state || air);
     secInfo.set(sec.y, { indices: jb.indices, names0, jnames: jb.names });
     const hasWater = mapped.some((m) => m.water);
@@ -230,9 +260,10 @@ function javaChunkToBedrock(text, ctx) {
     carriedKeys.add(be.pos.join(','));
     if (nbt !== '') converted.push({ pos: be.pos, nbt }); // '' は、書くものが無い（種類の空のスポナーなど）
   }
+  for (const f of placedFrames) converted.push({ pos: f.pos, nbt: f.nbt });
   if (bedEntities.length || converted.length) out.blockEntities = [...bedEntities, ...converted];
   for (const be of text.blockEntities || []) if (!carriedKeys.has(be.pos.join(','))) report.drop(`ブロックエンティティ ${entityId(be.nbt)}`);
-  for (const e of text.entities || []) report.drop(`エンティティ ${entityId(e)}`);
+  for (const e of text.entities || []) if (![...placedFrames].some((f) => f.entity === e)) report.drop(`エンティティ ${entityId(e)}`);
   report.chunks++;
   return out;
 }

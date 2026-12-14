@@ -272,6 +272,13 @@ node tools/world-text/cli.js to-world   bedrock-out <出力する統合版のワ
   | モブスポナー | モブの種類（種類が空のスポナーは、ブロックだけ） | 形は実機で確認 |
   | 吊り看板 | 文字（形は看板と同じで、`id` が `HangingSign`）。ブロックは、天井用が `hanging=true`、壁用が `hanging=false`（名前はどちらも `..._hanging_sign`） | 文字の形とブロックの形は実機で確認。向きの対応（`rotation` ↔ `ground_sign_direction`、壁用の `facing` ↔ `facing_direction`）は、看板と同じだと予想 |
   | 飾り壺 | 4面の陶片と、入れたアイテム（陶片が無い面はレンガ）。ブロックは `decorated_pot[direction]` | 形は実機で確認。**陶片の並びの対応（Java の `[back, left, right, front]` と同じ順）と、ブロックの向きの対応は予想** |
+  | コンパレーター | 出力の強さ（`OutputSignal`）。ブロックは `unpowered_comparator` / `powered_comparator`、`output_subtract_bit`（減算）、`output_lit_bit`（通電） | 実機で確認 |
+  | 頭（スカル） | 向き `Rotation`（床の頭だけ。置いた人の向きの角度で、Java の `rotation` 0 = 180）。**プレイヤーの名前・UUID（`profile`）は、個人情報なので持ち越さない** | 床の頭が北向き（180）と、壁の頭の `facing_direction`（2〜5）は実機で確認。**角度の増える向き（時計回りか）は予想** |
+  | 植木鉢 | 植物（`PlantBlock`: 植物のブロックの名前と状態）。ブロックは植物なしの `flower_pot` | 形は実機で確認（オークの苗・ポピー・サボテン・茶色のキノコ）。ほかの植物は、既定の状態を使う予想 |
+  | 怪しげな砂・砂利 | 空の戦利品の `BrushableBlock`（ブロックの `brushed_progress` は 0 だけ対応） | 実機で確認（中身のあるものは捨てて数える） |
+  | 銅のゴーレム像 | `CopperGolemStatue`（`Pose`）。ブロックは向きだけ | **ポーズは、実機で変えられず、立つ=0 以外の値が不明。全部 0 にする**（捨てたポーズを数える） |
+  | 額縁・光る額縁 | Java ではエンティティ。統合版では `frame` / `glow_frame` のブロック（`facing_direction`）+ `ItemFrame` のブロックエンティティ（中身と、45度ごとの `ItemRotation`） | 実機で確認。**地図入りの額縁は、地図のデータを移せないので変換しない** |
+  | 大きいチェスト | 相手の位置（`pairx` / `pairz`）と、先頭か（`pairlead`。正面から見て左の半分が 1） | 4方向の2組で確認 |
   | コマンドブロック | 命令・名前・種類（衝撃・繰り返し・チェーン）・条件つき・常にアクティブ | 実機の形と、文字列が一致（衝撃のブロック）。繰り返し・チェーンの番号（1・2）は予想 |
   | 旗（立て・壁） | 色と柄。ブロックは `standing_banner` / `wall_banner`。色の番号は染料の逆の並び（黒=0, 赤=1, …, 白=15）、柄は2〜3文字の記号（`minecraft:cross` → `cr` など） | 黒=0・白=15、柄 `cr` `hh` `rs`、ブロックの形は実機で確認。ほかの色と柄の記号は予想 |
 
@@ -302,9 +309,8 @@ node tools/world-text/cli.js to-world   bedrock-out <出力する統合版のワ
 点灯するブロック（かまど・レッドストーンランプなど）、雪、光源ブロック、真偽値のプロパティ（open・powered など）、
 **ドア・金床・棚（つながっていないもの）・トラップドア・フェンスゲート・かまど系・チェスト・書見台・キャンプファイヤー・砥石・彫り込み本棚・ボタン・レバー・たいまつ・立て看板と壁看板・ベッド・ピストン（伸びていないもの）**（次の節）。
 
-**このワールド（Java 版 15,876 チャンク）では、チャンクの約 96% が、変換不能なブロックを含まずに変換できます**（`--dry-run` で確認できます）。
-変換できない主なブロックは、グロウライケン、旗、つながる棚（shelf）、吊り看板、ピンクのはなびらなどの花、銅のゴーレム像、飾り壺、
-ツタ、リピーター・コンパレーター・レッドストーンの粉などのレッドストーン回路、植木鉢、ハチの巣などです。
+**このワールド（Java 版 15,876 チャンク）では、チャンクの約 98% が、変換不能なブロックを含まずに変換できます**（`--dry-run` で確認できます）。
+変換できない主なブロックは、淡い苔のカーペット（pale moss carpet）、ストラクチャーブロック、ツタの一部、ジュークボックス、レール、赤石のたいまつ、昼光センサー、ハチの巣のハチなどです（`--dry-run` で一覧が出ます）。
 
 #### 実機で確認して、変換できるようにしたもの（ドア・金床・棚・トラップドア・フェンスゲート）
 
@@ -328,6 +334,11 @@ node tools/world-text/cli.js to-world   bedrock-out <出力する統合版のワ
 | たいまつ（普通・ソウル・銅） | 壁のたいまつの `torch_facing_direction` = Java の `facing` の**逆**（壁のある側の方角） | 壁を確認。**立っているたいまつ（`top`）は予想**。赤石のたいまつは未対応 |
 | 立て看板・壁看板 | 立て看板は `rotation` と `ground_sign_direction` が同じ 0〜15、壁看板は `facing_direction`（6方向の表） | 確認。文字（ブロックエンティティ）は持ち越さない。吊り看板は未対応 |
 | ベッド | 数値の `direction`（砥石と同じ表）に Java の `facing`、`head_piece_bit` は head | 向きは確認。**色は、統合版ではブロックエンティティ（`{id:"Bed", color:<0〜15>b}`）に持つ**ので、Java → 統合版で、そのブロックエンティティを作り、統合版 → Java では、その色から `<色>_bed` に戻す（白=0 …… 赤=14, 黒=15。実機で確認したのは白=0 だけ。残りは、一般的な染料の順に基づく予想） |
+| ピンクのはなびら・wildflowers・落ち葉 | `growth` = 個数 - 1、向きの `minecraft:cardinal_direction` = Java の `facing`（置いた人の反対側） | 実機で確認 |
+| リピーター・コンパレーター | リピーターの `repeater_delay` = 遅延 - 1、向きは Java の `facing`。点灯は、ブロック名（`unpowered_` / `powered_`）で表す | 実機で確認（リピーターの通電のブロック名 `powered_repeater` は予想） |
+| 足場 | `stability` = `distance`、`bottom`、`stability_check` は常に true | 実機で確認 |
+| 竹 | `bamboo_stalk_thickness`（Java の `age`: 0=thin, 1=thick）、`bamboo_leaf_size`（`no_leaves` / `small_leaves` / `large_leaves`）、`age_bit`（実機は全部 true。Java の `stage`=0 に当てるのは予想） | 実機で確認 |
+| 頭（スカル） | 床は `facing_direction=1`、壁は Java の `facing`（2〜5）。壁用の頭も同じブロック名 | 実機で確認 |
 | ピストン（粘着も） | 6方向の `facing_direction`。**水平は Java の `facing` の逆**、上下は同じ値 | 伸びていないものだけ。伸びたピストンは、腕のブロックが別に要るので変換しない。確認用ワールドの見え方で決めた |
 | グロウライケン・スカルクの脈 | `multi_face_direction_bits`: down=1, up=2, **south=4, west=8, north=16, east=32** | グロウライケンは、確認用ワールドで、石の面ごとに1枚ずつ貼って、見え方から決めた。スカルクの脈は、同じ作りだとみなしている |
 

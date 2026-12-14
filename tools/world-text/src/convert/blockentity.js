@@ -329,6 +329,87 @@ function commandBlockToBedrock(t, javaState) {
   return `{BlockEntityVersion:0,Command:${q(cmd && cmd.type === 'string' ? cmd.value : '')},CustomName:${q(cn ? componentText(cn) : '')},ExecuteOnFirstTick:0b,LPCommandMode:${mode},LPCondionalMode:${conditional}b,LPRedstoneMode:${auto}b,LastExecution:0L,LastOutput:"",LastOutputIsRawMessage:0b,LastOutputParams:[],SuccessCount:${num(t, 'SuccessCount')},TickDelay:0,TrackOutput:${num(t, 'TrackOutput', 1)}b,Version:57,auto:${auto}b,conditionMet:${num(t, 'conditionMet')}b,id:"CommandBlock",powered:${num(t, 'powered')}b}`;
 }
 
+
+// ---- 実機（統合版 1.26.62）で確認した、そのほかのブロックエンティティ
+
+const FLOAT = (v) => `${Number.isInteger(v) ? v.toFixed(1) : v}f`;
+const CW_DIR = { north: 'east', east: 'south', south: 'west', west: 'north' };
+const CCW_DIR = Object.fromEntries(Object.entries(CW_DIR).map(([k, v]) => [v, k]));
+const STEP = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] };
+const stateProp = (javaState, k) => { const m = new RegExp(`[\\[,]${k}=([a-z0-9_]+)`).exec(javaState || ''); return m ? m[1] : undefined; };
+
+/** 大きいチェスト: 相手の位置（pairx/pairz）と、先頭か（pairlead）。実機で、4方向の2組から確認。
+ *  先頭 = 正面から見て左側の半分（Java の type=left）。左の半分の相手は、facing の反時計回りの隣、右の半分の相手は、時計回りの隣 */
+function chestPair(nbt, pos, javaState) {
+  const type = stateProp(javaState, 'type');
+  const facing = stateProp(javaState, 'facing');
+  if ((type !== 'left' && type !== 'right') || !CW_DIR[facing]) return nbt;
+  const [dx, dz] = STEP[type === 'left' ? CCW_DIR[facing] : CW_DIR[facing]];
+  return `${nbt.slice(0, -1)},pairlead:${type === 'left' ? 1 : 0}b,pairx:${pos[0] + dx},pairz:${pos[2] + dz}}`;
+}
+
+/** 頭（スカル）: 床に置いたときの向きは Rotation（角度。置いた人の向きと同じ。Java の rotation 0 = 南向きの頭 = 北を向いた人が置いた = 180）。壁は 0。SkullType は、実機で全種類 -1。
+ *  Java の profile（プレイヤーの名前・UUID）は、個人情報になるので、持ち越さない */
+function skullToBedrock(t, javaState) {
+  const rot = stateProp(javaState, 'rotation');
+  let yaw = 0;
+  if (rot !== undefined) { yaw = (Number(rot) * 22.5 + 180) % 360; if (yaw > 180) yaw -= 360; }
+  return `{BlockEntityVersion:0,DoingAnimation:0b,MouthTickCount:0,Rotation:${FLOAT(yaw)},SkullType:-1b,id:"Skull"}`;
+}
+
+/** 銅のゴーレム像: ポーズは Pose（立つ = 0 だけ確認。ほかのポーズの値は未確認なので、0 にして数える） */
+function copperGolemStatueToBedrock(javaState, drop) {
+  const pose = stateProp(javaState, 'copper_golem_pose');
+  if (pose && pose !== 'standing') drop(`銅のゴーレム像のポーズ（${pose}）`);
+  return '{Actor:{ActorIdentifier:"minecraft:copper_golem<>",SaveData:{}},BlockEntityVersion:0,Pose:0,id:"CopperGolemStatue"}';
+}
+
+/** 怪しげな砂・砂利（中身は、空の戦利品）。Java に中身のアイテムがあるときは捨てて数える */
+function brushableToBedrock(t, javaState, drop) {
+  const type = /^(minecraft:suspicious_(?:sand|gravel))/.exec(javaState || '');
+  if (!type) return null;
+  if (t.value.get('item') || t.value.get('loot_table')) drop('怪しげな砂・砂利の中身');
+  return `{BlockEntityVersion:0,LootTable:"loot_tables/entities/empty_brushable_block.json",LootTableSeed:0,brush_count:0,brush_direction:6b,id:"BrushableBlock",type:${q(type[1])}}`;
+}
+
+/** 植木鉢の植物（PlantBlock）: 植物のブロックの名前と、既定の状態。states は統合版の NBT（真偽値は 0b/1b、数は整数、文字は文字列）。実機: oak_sapling {age_bit:0b}、cactus {age:0}、poppy {}、brown_mushroom {} */
+function flowerPotToBedrock(plant) {
+  const states = Object.keys(plant.states).sort().map((k) => {
+    const v = plant.states[k];
+    return `${k}:${typeof v === 'boolean' ? (v ? '1b' : '0b') : typeof v === 'number' ? v : q(v)}`;
+  });
+  return `{BlockEntityVersion:0,PlantBlock:{name:${q(plant.name)},states:{${states.join(',')}},version:${plant.version}},id:"FlowerPot"}`;
+}
+
+/** 額縁（Java はエンティティ、統合版はブロック + ブロックエンティティ）。地図が入ったもの・読めない中身は、変換しない（null）。
+ *  向き Facing は 6方向の表（下0 上1 北2 南3 西4 東5）で、統合版の facing_direction と同じ。ItemRotation は 45 度ごと（Java 0〜7 → 角度） */
+function itemFrameToBedrock(snbtText, drop) {
+  let t;
+  try { t = snbt.parse(snbtText); } catch { return null; }
+  const id = t.value.get('id') && t.value.get('id').value;
+  if (id !== 'minecraft:item_frame' && id !== 'minecraft:glow_item_frame') return null;
+  const bp = t.value.get('block_pos');
+  const f = t.value.get('Facing');
+  if (!bp || bp.type !== 'intArray' || !f) return null;
+  const pos = [bp.value[0], bp.value[1], bp.value[2]];
+  const item = t.value.get('Item');
+  let itemNbt = '';
+  if (item && item.type === 'compound') {
+    const iid = item.value.get('id');
+    if (iid && iid.value === 'minecraft:filled_map') { drop('地図入りの額縁（地図のデータは、統合版に移せない）'); return null; }
+    const conv = javaItemToBedrock(item.value, null, drop);
+    if (conv) itemNbt = `Item:${conv},`;
+  }
+  const rot = Number(t.value.get('ItemRotation') ? t.value.get('ItemRotation').value : 0) * 45;
+  const glow = id === 'minecraft:glow_item_frame';
+  return {
+    pos,
+    blockName: glow ? 'minecraft:glow_frame' : 'minecraft:frame',
+    facing: Number(f.value),
+    nbt: `{BlockEntityVersion:0,${itemNbt}ItemDropChance:1.0f,ItemRotation:${FLOAT(rot)},id:"${glow ? 'GlowItemFrame' : 'ItemFrame'}"}`,
+  };
+}
+
 /** Java のブロックエンティティ（{pos, nbt}）→ 統合版の SNBT。対象外・読めないときは null。drop(kind) で、捨てたものを数える */
 function javaBlockEntityToBedrock(be, drop, javaState) {
   let t;
@@ -340,6 +421,11 @@ function javaBlockEntityToBedrock(be, drop, javaState) {
   if (id === 'minecraft:command_block') return commandBlockToBedrock(t, javaState);
   if (id === 'minecraft:decorated_pot') return decoratedPotToBedrock(t, drop);
   if (id === 'minecraft:banner') return bannerToBedrock(t, javaState);
+  if (id === 'minecraft:comparator') return `{BlockEntityVersion:0,OutputSignal:${num(t, 'OutputSignal')},id:"Comparator"}`;
+  if (id === 'minecraft:skull') return skullToBedrock(t, javaState);
+  if (id === 'minecraft:copper_golem_statue') return copperGolemStatueToBedrock(javaState, drop);
+  if (id === 'minecraft:brushable_block') return brushableToBedrock(t, javaState, drop);
+  if (id === 'minecraft:chest' || id === 'minecraft:trapped_chest') return chestPair(CONTAINERS[id](t, drop), be.pos, javaState);
   if (CONTAINERS[id]) return CONTAINERS[id](t, drop);
   if (isShulker(id)) return `{BlockEntityVersion:0,Findable:0b,Items:${slottedItems(t, drop)},facing:1b,id:"ShulkerBox"}`;
   if (id === 'minecraft:mob_spawner') {
@@ -352,4 +438,4 @@ function javaBlockEntityToBedrock(be, drop, javaState) {
   return null;
 }
 
-module.exports = { componentText, listTags, q, bannerToJava, javaSignToBedrock, bedrockSignToJava, javaItemToBedrock, javaBlockEntityToBedrock, POTION_TYPES, ENCHANT_IDS };
+module.exports = { flowerPotToBedrock, itemFrameToBedrock, componentText, listTags, q, bannerToJava, javaSignToBedrock, bedrockSignToJava, javaItemToBedrock, javaBlockEntityToBedrock, POTION_TYPES, ENCHANT_IDS };

@@ -6,7 +6,8 @@
 // `to-text` すると、ブロックエンティティの形が分かる。看板の文字は、convert の看板の変換（Java → 統合版）で作っている。
 //
 // 使い方:
-//   node verify/make-template-world.js --java-text <Java版のテキストフォルダ（world/）> --bedrock-base <統合版の土台（bedrock-base/）> --out <出力フォルダ>
+//   node verify/make-template-world.js --java-text <Java版のテキストフォルダ（world/）> --bedrock-base <統合版の土台（bedrock-base/）> --out <出力フォルダ> [--set be|blocks]
+//   --set be: ブロックエンティティ（入れ物の中身・看板・旗など）。blocks: まだ変換できないブロック（花・銅のゴーレム像・竹・リピーターなど）
 // 出力: <out>/bedrock-world/（統合版のワールド）、<out>/GUIDE.md（置く場所の一覧）
 //
 // 足場は y=106 の石、ブロックは y=107。金のブロックは「ここに自分で置く」の目印（変換できないブロックや、自分で置く必要があるもの）。
@@ -22,6 +23,7 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.a
 const javaTextDir = arg('--java-text');
 const bedrockBase = arg('--bedrock-base');
 const outDir = arg('--out');
+const setName = arg('--set') || 'be';
 if (!javaTextDir || !bedrockBase || !outDir) {
   console.error('使い方: node verify/make-template-world.js --java-text <world/> --bedrock-base <bedrock-base/> --out <出力フォルダ>');
   process.exit(2);
@@ -29,7 +31,7 @@ if (!javaTextDir || !bedrockBase || !outDir) {
 
 const PLATFORM_Y = 106;
 const Y = 107;
-const SIZE = 64; // 4x4 チャンク
+const SIZE = 96; // 6x6 チャンク
 const S = (name, props = {}) => formatJava(`minecraft:${name}`, props);
 const STONE = 'minecraft:stone';
 const GOLD = 'minecraft:gold_block';
@@ -47,17 +49,18 @@ const sign = (x, z, lines) => {
 
 const stations = [];
 /** 1つの置き場。item(x, z) でブロックを置き、signs（最大2枚）を、右隣（x+2, x+3）に立てる */
-function station(title, note, signs, item) {
+function station(title, note, signs, item, width = 1) {
   const i = stations.length;
-  const x = 3 + 12 * (i % 4);
-  const z = 6 + 10 * Math.floor(i / 4);
+  const x = 3 + 20 * (i % 3);
+  const z = 7 + 10 * Math.floor(i / 3);
   item(x, z);
-  signs.forEach((lines, k) => sign(x + 2 + k, z, lines));
+  signs.forEach((lines, k) => { const sx = x + Math.max(2, width + 1) + k; if (sx >= SIZE - 1) throw new Error(`看板が足場の外に出ます: ${title}`); sign(sx, z, lines); }); // 看板は、置き場の右隣（置き場の幅の分、右）
   stations.push({ x, z, title, note });
 }
 const marker = (x, z, n = 1) => { for (let k = 0; k < n; k++) put(x + k, Y, z, GOLD); };
 const sh = (f) => S('chiseled_bookshelf', { facing: f, slot_0_occupied: 'false', slot_1_occupied: 'false', slot_2_occupied: 'false', slot_3_occupied: 'false', slot_4_occupied: 'false', slot_5_occupied: 'false' });
 
+function setBE() {
 station('チェスト', '4種類のアイテムを、別のスロットに入れる（普通のアイテム、道具、名前つき、エンチャントつき）。', [
   ['チェスト', '①りんご', '②ダイヤの剣', '③名前つきの石'], ['④エンチャント', 'のついた剣', '全部ちがう', 'スロットへ'],
 ], (x, z) => put(x, Y, z, S('chest', { facing: 'south', type: 'single', waterlogged: 'false' })));
@@ -107,7 +110,65 @@ station('額縁', '金のブロックの横に、額縁を付けて、アイテ�
 station('頭（スカル）', '金のブロックの上に、プレイヤーの頭と、ゾンビの頭を、1つずつ。', [
   ['頭', '金ブロックの', '上に2個', 'プレイヤー,ゾンビ'],
 ], (x, z) => marker(x, z, 2));
-if (stations.length > 20) throw new Error('置き場が多すぎます（4列 x 5行 まで）');
+}
+
+function setBlocks() {
+  const row = (x, z, xs, state = GOLD) => xs.forEach((dx) => put(x + dx, Y, z, state));
+  station('ピンクのはなびら（量）', 'はなびらを、金ブロックの上に置く。左から 1個・2個・3個・4個（同じブロックに重ねて増やす）。全部、南に立って、北を向いて置く。', [
+    ['ピンクの', 'はなびら', '左から1個,2個', '3個,4個'], ['南に立って', '北を向いて', '置く', ''],
+  ], (x, z) => row(x, z, [0, 1, 2, 3]), 4);
+  station('ピンクのはなびら（向き）', 'はなびら1個を、4つの向きで置く。左から: 南に立って北向き / 西に立って東向き / 北に立って南向き / 東に立って西向き。', [
+    ['はなびら1個', '4つの向きで', '左から:', '南→北向き'], ['西→東向き', '北→南向き', '東→西向き', ''],
+  ], (x, z) => row(x, z, [0, 1, 2, 3]), 4);
+  station('wildflowers・落ち葉', '左から: wildflowers（花の群生のブロック。/give @s wildflowers）1個、落ち葉（leaf_litter。/give @s leaf_litter）1個。南に立って北向きに置く。', [
+    ['wildflowers', 'と leaf_litter', '(落ち葉)を', '1個ずつ'], ['南から北向き', '/give @s', 'wildflowers', ''],
+  ], (x, z) => row(x, z, [0, 1]), 2);
+  station('銅のゴーレム像（向き）', '像を、4つの向きで置く。左から: 南から北向き / 西から東向き / 北から南向き / 東から西向き。（統合版の像にはポーズの状態が無いので、ポーズは、変えなくてよい）', [
+    ['ゴーレム像', 'を4つの向き', '南→北,西→東', ''], ['北→南', '東→西', '', ''],
+  ], (x, z) => row(x, z, [0, 1, 2, 3]), 4);
+  station('銅のゴーレム像（酸化・ろう引き）', '像を、4つの状態で置く。左から: 通常 / 少し酸化 / 風化 / 錆びた。あれば、ろう引きしたもの（金ブロックをもう1つ置いてある）。', [
+    ['銅の像:', '通常,少し酸化', '風化,錆びた', '右端:ろう引き'],
+  ], (x, z) => row(x, z, [0, 1, 2, 3, 4]), 5);
+  station('淡いコケのカーペット', '**pale moss carpet**（/give @s pale_moss_carpet。普通のコケのカーペットとは別のブロック）を3か所に置く。左: 周りに何も無い / 真ん中: 横に石が1段（高さ1）/ 右: 横に石が2段（高さ2）。石は、置いてある。', [
+    ['pale_moss_', 'carpet（淡い）', '左:単独', '中:横に石1段'], ['右:横に石2段', '石は置いて', 'ある', ''],
+  ], (x, z) => { row(x, z, [0, 4, 8]); put(x + 5, Y + 1, z, STONE); put(x + 9, Y + 1, z, STONE); put(x + 9, Y + 2, z, STONE); }, 9);
+  station('怪しげな砂・砂利', '左: 怪しげな砂、右: 怪しげな砂利を、1個ずつ置く。', [
+    ['怪しげな砂', 'と怪しげな', '砂利を', '1個ずつ'],
+  ], (x, z) => row(x, z, [0, 1]), 2);
+  station('竹', '竹を3種類。左から: 苗（植えたばかり）/ 3ブロックの高さ（葉の小さい）/ 骨粉で育てた太い竹。', [
+    ['竹3種類', '左から:苗,', '高さ3の竹,', '骨粉で育てた竹'],
+  ], (x, z) => row(x, z, [0, 2, 4]), 5);
+  station('リピーター', '遅延1〜4を、北向きで置く（左4つ）。そのあと、遅延1を4つの向きで（右4つ）。', [
+    ['リピーター', '左4つ:遅延', '1〜4(北向き)', '右4つ:向き違い'], ['右4つは', '北,東,南,西', '向きで', ''],
+  ], (x, z) => row(x, z, [0, 1, 2, 3, 5, 6, 7, 8]), 9);
+  station('コンパレーター', '左から: 比較モード / 減算モード（前のたいまつをクリック）/ 比較で通電 / 減算で通電（後ろにレバーを置いて入れる）。北向き。', [
+    ['コンパレー', 'ター4つ', '比較,減算,', '通電2つ'],
+  ], (x, z) => row(x, z, [0, 1, 2, 3, 4]), 5);
+  station('足場', '足場を3通り。左: 1個 / 真ん中: 3個積む / 右: 横に5個つなげる。', [
+    ['足場', '左:1個', '中:3個積む', '右:横に5個'],
+  ], (x, z) => row(x, z, [0, 2, 4]), 5);
+  station('植木鉢', '植木鉢に、植物を入れる。左から: オークの苗 / ポピー / サボテン / 赤いキノコ。', [
+    ['植木鉢4つ', '左から:苗,', 'ポピー,', 'サボテン,キノコ'],
+  ], (x, z) => row(x, z, [0, 1, 2, 3]), 4);
+  station('大きいチェスト（向き）', '大きいチェストを、4つの向きで作る（各組の片方にりんご）。左から: 南に立って北向き（左右に並べる）/ 西から東向き（前後に並べる）/ 北から南向き / 東から西向き。', [
+    ['大きい', 'チェスト4組', '向き:北,東,', '南,西'], ['北,南向き:', '左右に並べる', '東,西向き:', '前後に並べる'],
+  ], (x, z) => { for (let k = 0; k < 4; k++) { put(x + k * 4, Y, z, GOLD); put(x + k * 4 + 1, Y, z, GOLD); } }, 16);
+  station('頭（スカル）', '頭を、金ブロックの上（床）に。左から: プレイヤー（自分）/ ゾンビ / スケルトン / クリーパー / ウィザースケルトン。右に、壁の頭4つ（石の側面に付ける）。', [
+    ['頭を置く', '左5つ:床', 'プレイヤー,', 'ゾンビ,スケルトン'], ['クリーパー,', 'ウィザー骨', '右の石4つ:', '壁に付ける'],
+  ], (x, z) => { row(x, z, [0, 1, 2, 3, 4]); for (let k = 0; k < 4; k++) put(x + 6 + k, Y, z, STONE); }, 10);
+  station('額縁', '額縁（普通・光る）を、金ブロックの4つの面に付けて、りんごを入れ、回す（回転0〜3）。', [
+    ['額縁', '金ブロックの', '4面に付けて', 'りんごを入れる'], ['回転0〜3を', '1つずつ', '光る額縁も', ''],
+  ], (x, z) => row(x, z, [0, 3]), 4);
+}
+
+const SETS = { be: setBE, blocks: setBlocks };
+if (!SETS[setName]) throw new Error(`--set は be か blocks にしてください: ${setName}`);
+SETS[setName]();
+// スポーン地点のそばの案内の看板
+sign(3, 3, ['置き場の', 'ワールド', '金ブロック=', 'ここに置く']);
+sign(5, 3, ['指定がなければ', '南に立って', '北を向いて', '置く']);
+sign(7, 3, ['看板は', '置き場の', '右隣にある', '']);
+if (stations.length > 27) throw new Error('置き場が多すぎます（3列 x 9行 まで）');
 
 // ---------------------------------------------------------------- Java 版のテキスト → 統合版
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'template-world-'));

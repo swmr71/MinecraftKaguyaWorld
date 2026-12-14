@@ -80,9 +80,8 @@ test('ブロック: 雪・光・点灯したかまど・水・壁・柵', () => 
 
 test('ブロック: 規則が無いものは推測せず変換不能になる', () => {
   for (const s of [
-    'minecraft:scaffolding[bottom=false,distance=0,waterlogged=false]',
-    'minecraft:player_head[rotation=0]',
-    'minecraft:repeater[delay=1,facing=north,locked=false,powered=false]',
+    'minecraft:pale_moss_carpet[bottom=false,east=none,north=none,south=none,west=none]',
+    'minecraft:structure_block[mode=save]',
   ]) {
     const r = conv.toBedrock(s);
     assert.strictEqual(r.ok, false, s);
@@ -398,6 +397,10 @@ function normalize(state) {
     delete p.props.powered;
     if (p.props.half === 'lower') delete p.props.hinge;
   }
+  if (/_(head|skull)$/.test(p.name) && 'rotation' in p.props) p.props.rotation = '0'; // 床の頭の向きは、ブロックエンティティ側（チャンクの変換で戻す）
+  if (/_(head|skull)$/.test(p.name) && 'powered' in p.props) p.props.powered = 'false'; // ドラゴン・ピグリンの口の動き（レッドストーン）は、統合版に無い
+  if (p.name.startsWith('minecraft:potted_')) return 'minecraft:flower_pot'; // 植物は、ブロックエンティティ側
+  if ('copper_golem_pose' in p.props) p.props.copper_golem_pose = 'standing'; // ポーズは、統合版ではブロックエンティティ側（対応が未確認で、立つだけ戻る）
   delete p.props.snowy; // 統合版に無く、ゲームが計算し直す（グラスブロックなど）
   return formatJava(p.name, p.props);
 }
@@ -545,7 +548,7 @@ test('フォルダ変換: 変換できないブロックは、既定では何も
   const bbase = path.join(root, 'bbase');
   const bout = path.join(root, 'bout');
   const orig = makeJavaText(jdir);
-  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:scaffolding[bottom=false,distance=0,waterlogged=false]';
+  orig.sections.find((s) => s.y === 0).blocks.palette[1] = 'minecraft:pale_moss_carpet[bottom=false,east=none,north=none,south=none,west=none]';
   fs.writeFileSync(path.join(jdir, 'dimensions/minecraft/overworld/chunks/r.0.0/c.0.0.json'), JSON.stringify(orig));
   makeBedrockBase(bbase);
 
@@ -567,4 +570,75 @@ test('フォルダ変換: 版の取り違えは拒否する', () => {
   assert.throws(() => convertText(jdir, path.join(root, 'o2'), { to: 'bedrock', base: jdir }), /bedrock 版のテキストフォルダ/);
   assert.throws(() => convertText(jdir, path.join(root, 'o3'), { to: 'bedrock' }), /--base/);
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('ブロック: 実機（統合版 1.26.62）の値 — はなびら・リピーター・コンパレーター・足場・頭・竹など', () => {
+  const T = (java, bedrock) => { const r = conv.toBedrock(java); assert.ok(r.ok, `${java}: ${r.reason}`); assert.strictEqual(r.state, `${bedrock}@18168865`, java); };
+  // 置いた人が北を向いて置くと、向きは南（= Java の facing と同じ方角）。個数 - 1 が growth
+  T('minecraft:pink_petals[facing=south,flower_amount=4]', 'minecraft:pink_petals[growth=3,minecraft:cardinal_direction="south"]');
+  T('minecraft:pink_petals[facing=west,flower_amount=1]', 'minecraft:pink_petals[growth=0,minecraft:cardinal_direction="west"]');
+  T('minecraft:wildflowers[facing=south,flower_amount=1]', 'minecraft:wildflowers[growth=0,minecraft:cardinal_direction="south"]');
+  T('minecraft:leaf_litter[facing=south,segment_amount=1]', 'minecraft:leaf_litter[growth=0,minecraft:cardinal_direction="south"]');
+  T('minecraft:unpowered_repeater'.replace('unpowered_', '') + '[delay=4,facing=south,locked=false,powered=false]', 'minecraft:unpowered_repeater[locked=false,minecraft:cardinal_direction="south",repeater_delay=3]');
+  T('minecraft:repeater[delay=1,facing=east,locked=false,powered=false]', 'minecraft:unpowered_repeater[locked=false,minecraft:cardinal_direction="east",repeater_delay=0]');
+  T('minecraft:comparator[facing=south,mode=compare,powered=false]', 'minecraft:unpowered_comparator[minecraft:cardinal_direction="south",output_lit_bit=false,output_subtract_bit=false]');
+  T('minecraft:comparator[facing=south,mode=subtract,powered=true]', 'minecraft:powered_comparator[minecraft:cardinal_direction="south",output_lit_bit=true,output_subtract_bit=true]');
+  T('minecraft:scaffolding[bottom=true,distance=4,waterlogged=false]', 'minecraft:scaffolding[bottom=true,stability=4,stability_check=true]');
+  T('minecraft:scaffolding[bottom=false,distance=0,waterlogged=false]', 'minecraft:scaffolding[bottom=false,stability=0,stability_check=true]');
+  T('minecraft:suspicious_sand[dusted=0]', 'minecraft:suspicious_sand[brushed_progress=0,hanging=true]');
+  T('minecraft:suspicious_gravel[dusted=0]', 'minecraft:suspicious_gravel[brushed_progress=0,hanging=true]');
+  T('minecraft:copper_golem_statue[copper_golem_pose=standing,facing=east,waterlogged=false]', 'minecraft:copper_golem_statue[minecraft:cardinal_direction="east"]');
+  T('minecraft:waxed_copper_golem_statue[copper_golem_pose=star,facing=south,waterlogged=false]', 'minecraft:waxed_copper_golem_statue[minecraft:cardinal_direction="south"]');
+  // 頭: 床は facing_direction=1、壁は 2〜5（石の側面に付けて、外を向く）
+  T('minecraft:player_head[powered=false,rotation=3]', 'minecraft:player_head[facing_direction=1]');
+  T('minecraft:player_wall_head[facing=north,powered=false]', 'minecraft:player_head[facing_direction=2]');
+  T('minecraft:player_wall_head[facing=south,powered=false]', 'minecraft:player_head[facing_direction=3]');
+  T('minecraft:player_wall_head[facing=west,powered=false]', 'minecraft:player_head[facing_direction=4]');
+  T('minecraft:player_wall_head[facing=east,powered=false]', 'minecraft:player_head[facing_direction=5]');
+  T('minecraft:skeleton_wall_skull[facing=north,powered=false]', 'minecraft:skeleton_skull[facing_direction=2]');
+  T('minecraft:wither_skeleton_skull[powered=false,rotation=0]', 'minecraft:wither_skeleton_skull[facing_direction=1]');
+  // 竹: 太さと葉の大きさ
+  T('minecraft:bamboo[age=0,leaves=none,stage=0]', 'minecraft:bamboo[age_bit=true,bamboo_leaf_size="no_leaves",bamboo_stalk_thickness="thin"]');
+  T('minecraft:bamboo[age=1,leaves=large,stage=0]', 'minecraft:bamboo[age_bit=true,bamboo_leaf_size="large_leaves",bamboo_stalk_thickness="thick"]');
+  T('minecraft:bamboo[age=1,leaves=small,stage=0]', 'minecraft:bamboo[age_bit=true,bamboo_leaf_size="small_leaves",bamboo_stalk_thickness="thick"]');
+  // 植木鉢: ブロックは、植物なしの鉢。植物は、ブロックエンティティ
+  T('minecraft:potted_poppy', 'minecraft:flower_pot[update_bit=true]');
+  T('minecraft:flower_pot', 'minecraft:flower_pot[update_bit=true]');
+});
+
+test('ブロックエンティティ: 実機（統合版 1.26.62）の形 — コンパレーター・頭・植木鉢・怪しげな砂・銅のゴーレム像・額縁・大きいチェスト', () => {
+  const { javaBlockEntityToBedrock, flowerPotToBedrock, itemFrameToBedrock } = require('../src/convert/blockentity');
+  const noDrop = () => {};
+  const BE = (nbt, pos, state) => javaBlockEntityToBedrock({ pos: pos || [0, 0, 0], nbt }, noDrop, state);
+  assert.strictEqual(BE('{OutputSignal:15,components:{},id:"minecraft:comparator",keepPacked:0b}', null, 'minecraft:comparator[facing=south,mode=compare,powered=true]'), '{BlockEntityVersion:0,OutputSignal:15,id:"Comparator"}');
+  // 頭: 北を向いた人が床に置くと 180。壁は 0。profile（プレイヤー名）は書かない
+  assert.strictEqual(BE('{components:{},id:"minecraft:skull",keepPacked:0b,profile:{name:"someone"}}', null, 'minecraft:player_head[powered=false,rotation=0]'), '{BlockEntityVersion:0,DoingAnimation:0b,MouthTickCount:0,Rotation:180.0f,SkullType:-1b,id:"Skull"}');
+  assert.strictEqual(BE('{id:"minecraft:skull"}', null, 'minecraft:player_wall_head[facing=north,powered=false]'), '{BlockEntityVersion:0,DoingAnimation:0b,MouthTickCount:0,Rotation:0.0f,SkullType:-1b,id:"Skull"}');
+  assert.ok(!BE('{id:"minecraft:skull",profile:{name:"someone"}}', null, 'minecraft:player_head[powered=false,rotation=4]').includes('someone'));
+  assert.strictEqual(BE('{components:{},id:"minecraft:brushable_block",keepPacked:0b}', null, 'minecraft:suspicious_gravel[dusted=0]'), '{BlockEntityVersion:0,LootTable:"loot_tables/entities/empty_brushable_block.json",LootTableSeed:0,brush_count:0,brush_direction:6b,id:"BrushableBlock",type:"minecraft:suspicious_gravel"}');
+  assert.strictEqual(BE('{components:{},id:"minecraft:copper_golem_statue",keepPacked:0b}', null, 'minecraft:copper_golem_statue[copper_golem_pose=standing,facing=north,waterlogged=false]'), '{Actor:{ActorIdentifier:"minecraft:copper_golem<>",SaveData:{}},BlockEntityVersion:0,Pose:0,id:"CopperGolemStatue"}');
+  // 植木鉢の植物
+  assert.strictEqual(flowerPotToBedrock(conv.pottedPlant('minecraft:potted_oak_sapling')), '{BlockEntityVersion:0,PlantBlock:{name:"minecraft:oak_sapling",states:{age_bit:0b},version:18168865},id:"FlowerPot"}');
+  assert.strictEqual(flowerPotToBedrock(conv.pottedPlant('minecraft:potted_cactus')), '{BlockEntityVersion:0,PlantBlock:{name:"minecraft:cactus",states:{age:0},version:18168865},id:"FlowerPot"}');
+  assert.strictEqual(flowerPotToBedrock(conv.pottedPlant('minecraft:potted_poppy')), '{BlockEntityVersion:0,PlantBlock:{name:"minecraft:poppy",states:{},version:18168865},id:"FlowerPot"}');
+  assert.strictEqual(flowerPotToBedrock(conv.pottedPlant('minecraft:potted_brown_mushroom')), '{BlockEntityVersion:0,PlantBlock:{name:"minecraft:brown_mushroom",states:{},version:18168865},id:"FlowerPot"}');
+  // 額縁: 回転は 45 度ごと、光る額縁は GlowItemFrame。地図入りは変換しない
+  const frame = (facing, rot, extra, id = 'minecraft:item_frame') => `{Facing:${facing}b,ItemRotation:${rot}b,Item:{count:1,id:"minecraft:apple"},block_pos:[I;3,107,56]${extra || ''},id:"${id}"}`;
+  const f = itemFrameToBedrock(frame(2, 2), noDrop);
+  assert.deepStrictEqual([f.pos, f.blockName, f.facing], [[3, 107, 56], 'minecraft:frame', 2]);
+  assert.strictEqual(f.nbt, '{BlockEntityVersion:0,Item:{Count:1b,Damage:0s,Name:"minecraft:apple",WasPickedUp:0b},ItemDropChance:1.0f,ItemRotation:90.0f,id:"ItemFrame"}');
+  const g = itemFrameToBedrock(frame(1, 0, '', 'minecraft:glow_item_frame'), noDrop);
+  assert.deepStrictEqual([g.blockName, g.facing], ['minecraft:glow_frame', 1]);
+  assert.strictEqual(itemFrameToBedrock('{Facing:2b,ItemRotation:0b,Item:{count:1,id:"minecraft:filled_map",components:{"minecraft:map_id":1}},block_pos:[I;0,0,0],id:"minecraft:item_frame"}', noDrop), null);
+  // 大きいチェスト（実機の4方向）: 先頭 = 正面から見て左側。相手の位置を持つ
+  const chest = '{id:"minecraft:chest"}';
+  const pair = (pos, st) => BE(chest, pos, st).replace(/^.*id:"Chest"/, '');
+  assert.strictEqual(pair([23, 108, 47], 'minecraft:chest[facing=south,type=left,waterlogged=false]'), ',pairlead:1b,pairx:24,pairz:47}');
+  assert.strictEqual(pair([24, 108, 47], 'minecraft:chest[facing=south,type=right,waterlogged=false]'), ',pairlead:0b,pairx:23,pairz:47}');
+  assert.strictEqual(pair([27, 108, 46], 'minecraft:chest[facing=west,type=left,waterlogged=false]'), ',pairlead:1b,pairx:27,pairz:47}');
+  assert.strictEqual(pair([27, 108, 47], 'minecraft:chest[facing=west,type=right,waterlogged=false]'), ',pairlead:0b,pairx:27,pairz:46}');
+  assert.strictEqual(pair([35, 108, 47], 'minecraft:chest[facing=east,type=left,waterlogged=false]'), ',pairlead:1b,pairx:35,pairz:46}');
+  assert.strictEqual(pair([35, 108, 46], 'minecraft:chest[facing=east,type=right,waterlogged=false]'), ',pairlead:0b,pairx:35,pairz:47}');
+  assert.strictEqual(pair([32, 108, 47], 'minecraft:chest[facing=north,type=left,waterlogged=false]'), ',pairlead:1b,pairx:31,pairz:47}');
+  assert.strictEqual(pair([5, 5, 5], 'minecraft:chest[facing=north,type=single,waterlogged=false]'), '}');
 });
