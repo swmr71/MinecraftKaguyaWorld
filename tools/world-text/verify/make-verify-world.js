@@ -230,6 +230,49 @@ addRow('ピストン', '向き（facing）の側に、押し出す面（木の�
   label: `piston facing=${f}`, build: (x, z) => put(x, Y, z, S('piston', { extended: 'false', facing: f })),
 })));
 
+// ---- 実機のテンプレートワールドの値で作った規則（2026-12）。Java 版と統合版を見比べる
+addRow('はなびら・wildflowers・落ち葉（向き）', '花が、同じ向きで咲く（Java の facing は、置いた人の反対側）。左から: ピンクのはなびら facing=north・east・south・west / wildflowers south / 落ち葉 south。', [
+  ...F4.map((f) => ({ label: `pink_petals facing=${f}`, build: (x, z) => put(x, Y, z, S('pink_petals', { facing: f, flower_amount: '2' })) })),
+  { label: 'wildflowers facing=south', build: (x, z) => put(x, Y, z, S('wildflowers', { facing: 'south', flower_amount: '3' })) },
+  { label: 'leaf_litter facing=south', build: (x, z) => put(x, Y, z, S('leaf_litter', { facing: 'south', segment_amount: '2' })) },
+]);
+addRow('はなびらの個数', '1個〜4個。個数が同じになる。', [1, 2, 3, 4].map((n) => ({ label: `pink_petals ${n}個`, build: (x, z) => put(x, Y, z, S('pink_petals', { facing: 'south', flower_amount: String(n) })) })));
+addRow('リピーター', '正面の向き（入力側と出力側）と、遅延が同じ。左から: 遅延1〜4（facing=south）/ 遅延1の facing=north・east・west / 通電した遅延2。', [
+  ...[1, 2, 3, 4].map((d) => ({ label: `repeater delay=${d} facing=south`, build: (x, z) => put(x, Y, z, S('repeater', { delay: String(d), facing: 'south', locked: 'false', powered: 'false' })) })),
+  ...['north', 'east', 'west'].map((f) => ({ label: `repeater facing=${f}`, build: (x, z) => put(x, Y, z, S('repeater', { delay: '1', facing: f, locked: 'false', powered: 'false' })) })),
+  { label: 'repeater powered delay=2', build: (x, z) => put(x, Y, z, S('repeater', { delay: '2', facing: 'south', locked: 'false', powered: 'true' })) },
+]);
+addRow('コンパレーター', '比較（前のたいまつが消えている）と減算（前のたいまつが点いている）。左から: 比較 / 減算 / 比較で通電 / 減算で通電 / 比較 facing=north・east・west。', [
+  ...[['compare', 'false'], ['subtract', 'false'], ['compare', 'true'], ['subtract', 'true']].map(([m, pw]) => ({ label: `comparator ${m} powered=${pw}`, build: (x, z) => { put(x, Y, z, S('comparator', { facing: 'south', mode: m, powered: pw })); putBE(x, Y, z, `{OutputSignal:${pw === 'true' ? 15 : 0},id:"minecraft:comparator"}`); } })),
+  ...['north', 'east', 'west'].map((f) => ({ label: `comparator facing=${f}`, build: (x, z) => { put(x, Y, z, S('comparator', { facing: f, mode: 'compare', powered: 'false' })); putBE(x, Y, z, '{OutputSignal:0,id:"minecraft:comparator"}'); } })),
+]);
+addRow('足場', '1個・3個積み・横に4つ（distance 0〜3）。', [
+  { label: '足場1個', build: (x, z) => put(x, Y, z, S('scaffolding', { bottom: 'false', distance: '0', waterlogged: 'false' })) },
+  { label: '足場3個積み', build: (x, z) => { for (let k = 0; k < 3; k++) put(x, Y + k, z, S('scaffolding', { bottom: 'false', distance: '0', waterlogged: 'false' })); } },
+  { label: '足場 横に4つ（distance 0〜3、bottom=true）', build: (x, z) => { for (let k = 0; k < 4; k++) put(x + k, Y, z, S('scaffolding', { bottom: k > 0 ? 'true' : 'false', distance: String(k), waterlogged: 'false' })); } },
+]);
+addRow('竹', '細い竹・太い竹・葉の大きさ。左から: 細い（葉なし）/ 細い（小さい葉）/ 太い（葉なし）/ 太い（小さい葉）/ 太い（大きい葉）。', [
+  ['0', 'none'], ['0', 'small'], ['1', 'none'], ['1', 'small'], ['1', 'large'],
+].map(([age, leaves]) => ({ label: `bamboo age=${age} leaves=${leaves}`, build: (x, z) => { put(x, Y - 1, z, 'minecraft:dirt'); put(x, Y, z, S('bamboo', { age, leaves, stage: '0' })); } })));
+addRow('頭（床・壁）', '床の頭は、向き（rotation 0=南向き …）が同じ。壁の頭は、支えの石の、その向きの面に付く。左から: プレイヤーの頭 rotation=0・4・8・12 / ゾンビの壁の頭 facing=north・east・south・west。', [
+  ...[0, 4, 8, 12].map((r) => ({ label: `player_head rotation=${r}`, build: (x, z) => { put(x, Y, z, S('player_head', { powered: 'false', rotation: String(r) })); putBE(x, Y, z, '{id:"minecraft:skull"}'); } })),
+  ...F4.map((f) => ({ label: `zombie_wall_head facing=${f}`, build: (x, z) => { const [tx, tz] = at(x, z, opposite[f]); put(tx, Y, tz, STONE); put(x, Y, z, S('zombie_wall_head', { facing: f, powered: 'false' })); putBE(x, Y, z, '{id:"minecraft:skull"}'); } })),
+]);
+addRow('植木鉢', '植物が鉢に入っている。左から: オークの苗 / ポピー / サボテン / 茶色のキノコ。', ['oak_sapling', 'poppy', 'cactus', 'brown_mushroom'].map((n) => ({ label: `potted_${n}`, build: (x, z) => put(x, Y, z, S(`potted_${n}`)) })));
+addRow('大きいチェスト', '2個がつながって1つの大きいチェストになる。左から: facing=south（左右に並ぶ）/ north / west（前後に並ぶ）/ east。りんごが入っている。', [
+  { label: 'south', build: (x, z) => { put(x, Y, z, S('chest', { facing: 'south', type: 'left', waterlogged: 'false' })); put(x + 1, Y, z, S('chest', { facing: 'south', type: 'right', waterlogged: 'false' })); putBE(x, Y, z, '{Items:[{count:1,id:"minecraft:apple",Slot:0b}],id:"minecraft:chest"}'); putBE(x + 1, Y, z, '{Items:[],id:"minecraft:chest"}'); } },
+  { label: 'north', build: (x, z) => { put(x, Y, z, S('chest', { facing: 'north', type: 'right', waterlogged: 'false' })); put(x + 1, Y, z, S('chest', { facing: 'north', type: 'left', waterlogged: 'false' })); putBE(x, Y, z, '{Items:[{count:1,id:"minecraft:apple",Slot:0b}],id:"minecraft:chest"}'); putBE(x + 1, Y, z, '{Items:[],id:"minecraft:chest"}'); } },
+  { label: 'west', build: (x, z) => { put(x, Y, z, S('chest', { facing: 'west', type: 'left', waterlogged: 'false' })); put(x, Y, z + 1, S('chest', { facing: 'west', type: 'right', waterlogged: 'false' })); putBE(x, Y, z, '{Items:[{count:1,id:"minecraft:apple",Slot:0b}],id:"minecraft:chest"}'); putBE(x, Y, z + 1, '{Items:[],id:"minecraft:chest"}'); } },
+  { label: 'east', build: (x, z) => { put(x, Y, z, S('chest', { facing: 'east', type: 'right', waterlogged: 'false' })); put(x, Y, z + 1, S('chest', { facing: 'east', type: 'left', waterlogged: 'false' })); putBE(x, Y, z, '{Items:[{count:1,id:"minecraft:apple",Slot:0b}],id:"minecraft:chest"}'); putBE(x, Y, z + 1, '{Items:[],id:"minecraft:chest"}'); } },
+]);
+addRow('銅のゴーレム像・怪しげな砂', '像は、向きと、酸化・ろうが同じ（ポーズは、統合版では全部同じ）。左から: 像 facing=north・east・south・west / 酸化した像 / ろう引きの像 / 怪しげな砂 / 怪しげな砂利。', [
+  ...F4.map((f) => ({ label: `copper_golem_statue facing=${f}`, build: (x, z) => { put(x, Y, z, S('copper_golem_statue', { copper_golem_pose: 'standing', facing: f, waterlogged: 'false' })); putBE(x, Y, z, '{id:"minecraft:copper_golem_statue"}'); } })),
+  { label: 'oxidized_copper_golem_statue', build: (x, z) => { put(x, Y, z, S('oxidized_copper_golem_statue', { copper_golem_pose: 'standing', facing: 'south', waterlogged: 'false' })); putBE(x, Y, z, '{id:"minecraft:copper_golem_statue"}'); } },
+  { label: 'waxed_copper_golem_statue', build: (x, z) => { put(x, Y, z, S('waxed_copper_golem_statue', { copper_golem_pose: 'standing', facing: 'south', waterlogged: 'false' })); putBE(x, Y, z, '{id:"minecraft:copper_golem_statue"}'); } },
+  { label: 'suspicious_sand', build: (x, z) => { put(x, Y, z, S('suspicious_sand', { dusted: '0' })); putBE(x, Y, z, '{id:"minecraft:brushable_block"}'); } },
+  { label: 'suspicious_gravel', build: (x, z) => { put(x, Y, z, S('suspicious_gravel', { dusted: '0' })); putBE(x, Y, z, '{id:"minecraft:brushable_block"}'); } },
+]);
+
 // ---------------------------------------------------------------- Java 版のテキストを作る
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-world-'));
 const javaText = path.join(work, 'java-text');
