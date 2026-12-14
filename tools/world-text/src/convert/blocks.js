@@ -58,7 +58,21 @@ const FACE_BITS = { down: 1, up: 2, south: 4, west: 8, north: 16, east: 32 };
 const HORIZ = ['north', 'south', 'east', 'west'];
 const OPPOSITE6 = { ...OPPOSITE, up: 'down', down: 'up' };
 // 統合版のカタログ（全ブロック展示から作った）に無い、実機で確認したブロック。壁の旗は facing_direction（壁から離れる向き。6方向の表）
-const EXTRA_BEDROCK_BLOCKS = { 'minecraft:wall_banner': { facing_direction: 0 } };
+// カタログに無い（または、実機の状態より足りない）統合版のブロック。ブロック全体を、ここの定義で置き換える
+const EXTRA_BEDROCK_BLOCKS = {
+  'minecraft:wall_banner': { facing_direction: 0 },
+  'minecraft:scaffolding': { bottom: false, stability: 0, stability_check: true }, // 実機（1.26.62）で確認
+  'minecraft:unpowered_repeater': { locked: false, 'minecraft:cardinal_direction': 'south', repeater_delay: 0 }, // 実機で確認
+  'minecraft:powered_repeater': { locked: false, 'minecraft:cardinal_direction': 'south', repeater_delay: 0 }, // 名前は予想（形は unpowered と同じ）
+  'minecraft:flower_pot': { update_bit: true }, // 植物は、ブロックエンティティ側（実機で確認）
+  'minecraft:frame': { facing_direction: 0, item_frame_map_bit: false, item_frame_photo_bit: false },
+  'minecraft:glow_frame': { facing_direction: 0, item_frame_map_bit: false, item_frame_photo_bit: false },
+};
+const LEAF_TO_B = { none: 'no_leaves', small: 'small_leaves', large: 'large_leaves' };
+const LEAF_TO_J = Object.fromEntries(Object.entries(LEAF_TO_B).map(([k, v]) => [v, k]));
+const HEAD_NAME = /^minecraft:([a-z_]+)_(head|skull)$/;
+const WALL_HEAD_NAME = /^minecraft:([a-z_]+)_wall_(head|skull)$/;
+const isFloorHead = (n) => HEAD_NAME.test(n) && n !== 'minecraft:piston_head' && !WALL_HEAD_NAME.test(n);
 const ANVILS = new Set(['minecraft:anvil', 'minecraft:chipped_anvil', 'minecraft:damaged_anvil']);
 const WALL_TO_B = { none: 'none', low: 'short', tall: 'tall' };
 const WALL_TO_J = { none: 'none', short: 'low', tall: 'tall' };
@@ -73,6 +87,74 @@ const boolGroup = (j, b) => ({
 
 /** プロパティの系統。順に試し、使ったプロパティは後の系統から使えない */
 const GROUPS = [
+  { // ピンクのはなびら・wildflowers: 向きは Java の facing と同じ方角、growth = 個数 - 1（実機で確認。向きは、置いた人の反対側を向く）
+    only: (n) => n === 'minecraft:pink_petals' || n === 'minecraft:wildflowers',
+    j: ['facing', 'flower_amount'], b: ['minecraft:cardinal_direction', 'growth'],
+    toB: (p) => ({ 'minecraft:cardinal_direction': p.facing, growth: Number(p.flower_amount) - 1 }),
+    toJ: (q) => ({ facing: q['minecraft:cardinal_direction'], flower_amount: String(q.growth + 1) }),
+    ok: (p) => p.facing in OPPOSITE && Number(p.flower_amount) >= 1 && Number(p.flower_amount) <= 4,
+  },
+  { // 落ち葉: 同じ作り（segment_amount = 個数）
+    only: (n) => n === 'minecraft:leaf_litter',
+    j: ['facing', 'segment_amount'], b: ['minecraft:cardinal_direction', 'growth'],
+    toB: (p) => ({ 'minecraft:cardinal_direction': p.facing, growth: Number(p.segment_amount) - 1 }),
+    toJ: (q) => ({ facing: q['minecraft:cardinal_direction'], segment_amount: String(q.growth + 1) }),
+    ok: (p) => p.facing in OPPOSITE && Number(p.segment_amount) >= 1 && Number(p.segment_amount) <= 4,
+  },
+  { // 銅のゴーレム像: 統合版のブロックは向きだけ。ポーズは、ブロックエンティティ側の Pose（値の対応は未確認で、立つ=0 だけ）
+    only: (n) => /copper_golem_statue$/.test(n),
+    j: ['facing', 'copper_golem_pose'], b: ['minecraft:cardinal_direction'],
+    toB: (p) => ({ 'minecraft:cardinal_direction': p.facing }),
+    toJ: (q) => ({ facing: q['minecraft:cardinal_direction'], copper_golem_pose: 'standing' }),
+    ok: (p) => p.facing in OPPOSITE,
+  },
+  { // 竹: age = 太さ（0=細い、1=太い）、leaves = 葉の大きさ。age_bit は、実機で置いたものが全部 true だった（Java の stage=0 に当たると予想）
+    only: (n) => n === 'minecraft:bamboo',
+    j: ['age', 'leaves', 'stage'], b: ['bamboo_stalk_thickness', 'bamboo_leaf_size', 'age_bit'],
+    toB: (p) => ({ bamboo_stalk_thickness: p.age === '1' ? 'thick' : 'thin', bamboo_leaf_size: LEAF_TO_B[p.leaves], age_bit: p.stage === '0' }),
+    toJ: (q) => ({ age: q.bamboo_stalk_thickness === 'thick' ? '1' : '0', leaves: LEAF_TO_J[q.bamboo_leaf_size], stage: q.age_bit ? '0' : '1' }),
+    ok: (p) => p.leaves in LEAF_TO_B,
+  },
+  { // リピーター: 向きは Java の facing と同じ方角（置いた人の反対側）、repeater_delay = 遅延 - 1（実機で確認）。点灯は、ブロック名（unpowered_/powered_）で表す
+    only: (n) => n === 'minecraft:repeater',
+    j: ['facing', 'delay', 'locked', 'powered'], b: ['minecraft:cardinal_direction', 'repeater_delay', 'locked'],
+    toB: (p) => ({ 'minecraft:cardinal_direction': p.facing, repeater_delay: Number(p.delay) - 1, locked: p.locked === 'true' }),
+    toJ: (q) => ({ facing: q['minecraft:cardinal_direction'], delay: String(q.repeater_delay + 1), locked: jbool(q.locked) }), // powered は、ブロック名から（上で）
+    ok: (p) => p.facing in OPPOSITE && Number(p.delay) >= 1 && Number(p.delay) <= 4,
+  },
+  { // コンパレーター: 向きは Java の facing と同じ方角。mode=subtract → output_subtract_bit、powered → output_lit_bit（実機で確認）。点灯は、ブロック名も変わる
+    only: (n) => n === 'minecraft:comparator',
+    j: ['facing', 'mode', 'powered'], b: ['minecraft:cardinal_direction', 'output_subtract_bit', 'output_lit_bit'],
+    toB: (p) => ({ 'minecraft:cardinal_direction': p.facing, output_subtract_bit: p.mode === 'subtract', output_lit_bit: p.powered === 'true' }),
+    toJ: (q) => ({ facing: q['minecraft:cardinal_direction'], mode: q.output_subtract_bit ? 'subtract' : 'compare', powered: jbool(q.output_lit_bit) }),
+    ok: (p) => p.facing in OPPOSITE,
+  },
+  { // 足場: distance → stability、stability_check は常に true（実機で確認）
+    only: (n) => n === 'minecraft:scaffolding',
+    j: ['bottom', 'distance'], b: ['bottom', 'stability', 'stability_check'],
+    toB: (p) => ({ bottom: p.bottom === 'true', stability: Number(p.distance), stability_check: true }),
+    toJ: (q) => ({ bottom: jbool(q.bottom), distance: String(q.stability) }),
+  },
+  { // 怪しげな砂・砂利: dusted → brushed_progress。hanging は、実機で常に true（金ブロックの上でも）だったので既定のまま。0 以外の値の対応は未確認
+    only: (n) => n === 'minecraft:suspicious_sand' || n === 'minecraft:suspicious_gravel',
+    j: ['dusted'], b: ['brushed_progress'],
+    toB: (p) => ({ brushed_progress: Number(p.dusted) }),
+    toJ: (q) => (q.brushed_progress === 0 ? { dusted: '0' } : { dusted: undefined }),
+    ok: (p) => p.dusted === '0',
+  },
+  { // 壁に付けた頭: 統合版は、床用と同じブロック名で、facing_direction（6方向の表）が 2〜5
+    only: (n) => WALL_HEAD_NAME.test(n),
+    j: ['facing', 'powered'], b: ['facing_direction'],
+    toB: (p) => ({ facing_direction: FD[p.facing] }),
+    toJ: (q) => ({ facing: FD_INV[q.facing_direction], powered: 'false' }),
+    ok: (p) => p.facing in OPPOSITE,
+  },
+  { // 床に置いた頭: facing_direction=1。向き（rotation）は、ブロックエンティティ側の Rotation（角度）
+    only: isFloorHead,
+    j: ['rotation', 'powered'], b: ['facing_direction'],
+    toB: () => ({ facing_direction: 1 }),
+    toJ: (q) => (q.facing_direction === 1 ? { rotation: '0', powered: 'false' } : { rotation: undefined }),
+  },
   { // 丸太・柱など
     j: ['axis'], b: ['pillar_axis'],
     toB: (p) => ({ pillar_axis: p.axis }),
@@ -394,7 +476,14 @@ const BEDROCK_ALIASES = { 'minecraft:flowing_water': 'minecraft:water', 'minecra
 
 function createConverter(opts = {}) {
   const bedrock = opts.bedrock || load('bedrock-blocks.json');
-  const javaCatalog = (opts.java || load('java-blocks.json')).blocks;
+  const javaCatalog = { ...(opts.java || load('java-blocks.json')).blocks };
+  // このワールドに無くてカタログに載っていない、銅のゴーレム像の全種類（酸化の4段階 × ろうの有無）。プロパティは、載っているものと同じ
+  const statueProps = javaCatalog['minecraft:waxed_copper_golem_statue'];
+  if (statueProps) {
+    for (const wax of ['', 'waxed_']) for (const ox of ['', 'exposed_', 'weathered_', 'oxidized_']) {
+      javaCatalog[`minecraft:${wax}${ox}copper_golem_statue`] = javaCatalog[`minecraft:${wax}${ox}copper_golem_statue`] || statueProps;
+    }
+  }
   const renames = opts.names || load('block-names.json');
   const defaults = { ...bedrock.blocks, ...EXTRA_BEDROCK_BLOCKS };
   const version = bedrock.stateVersion;
@@ -411,6 +500,11 @@ function createConverter(opts = {}) {
     if (/^minecraft:[a-z_]+_wall_banner$/.test(name)) n = 'minecraft:wall_banner'; // 旗の色と柄は、統合版ではブロックエンティティ側
     else if (/^minecraft:[a-z_]+_banner$/.test(name)) n = 'minecraft:standing_banner';
     if (WALL_TORCHES[name]) n = WALL_TORCHES[name];
+    if (name === 'minecraft:repeater') n = props.powered === 'true' ? 'minecraft:powered_repeater' : 'minecraft:unpowered_repeater';
+    if (name === 'minecraft:comparator') n = props.powered === 'true' ? 'minecraft:powered_comparator' : 'minecraft:unpowered_comparator';
+    if (/^minecraft:potted_/.test(name)) n = 'minecraft:flower_pot'; // 植物は、ブロックエンティティ側
+    const wh = WALL_HEAD_NAME.exec(name);
+    if (wh) n = `minecraft:${wh[1]}_${wh[2]}`; // 壁用の頭は、床用と同じブロック名
     if (name.endsWith('_slab') && props.type === 'double') n = n.replace(/_slab$/, '_double_slab');
     const base = name.replace(/^minecraft:/, '');
     if (LIT_BLOCKS.includes(base) && props.lit === 'true' && defaults[`minecraft:lit_${base}`]) n = `minecraft:lit_${base}`;
@@ -485,6 +579,9 @@ function createConverter(opts = {}) {
       const dbl = /^(.*)_double_slab$/.exec(b);
       if (dbl) { b = `${dbl[1]}_slab`; extra.type = 'double'; delete q['minecraft:vertical_half']; }
       jname = toJ.get(b) || b;
+      if (jname === 'minecraft:unpowered_repeater' || jname === 'minecraft:powered_repeater') { extra.powered = jname.startsWith('minecraft:powered') ? 'true' : 'false'; jname = 'minecraft:repeater'; }
+      if (jname === 'minecraft:unpowered_comparator' || jname === 'minecraft:powered_comparator') jname = 'minecraft:comparator';
+      if (isFloorHead(jname) && q.facing_direction !== undefined && q.facing_direction !== 1) jname = jname.replace(/_(head|skull)$/, '_wall_$1'); // 壁に付けた頭
       if (jname === 'minecraft:bed') jname = 'minecraft:red_bed'; // 色は、ブロックエンティティ側にあるので、ここでは分からない
       if (/_hanging_sign$/.test(jname) && q.hanging === false) jname = jname.replace(/_hanging_sign$/, '_wall_hanging_sign'); // 壁に付ける吊り看板
       if (jname === 'minecraft:standing_banner') jname = 'minecraft:white_banner'; // 旗の色も、ブロックエンティティ側（チャンクの変換で、色に直す）
@@ -532,6 +629,13 @@ function createConverter(opts = {}) {
     /** 統合版の、プロパティを既定値にしたブロックの状態文字列（空気・水など） */
     bedrockPlain(name, props = {}) {
       return formatBedrock(name, { ...(defaults[name] || {}), ...props }, version);
+    },
+    /** 植木鉢（potted_…）の植物 → 統合版のブロックの名前と既定の状態（ブロックエンティティ FlowerPot の PlantBlock 用）。無ければ null */
+    pottedPlant(javaName) {
+      const m = /^minecraft:potted_(.+)$/.exec(javaName);
+      if (!m) return null;
+      const bn = bedrockName(`minecraft:${m[1]}`, {});
+      return bn ? { name: bn, states: { ...defaults[bn] }, version } : null;
     },
     toBedrock(s) {
       if (!cacheB.has(s)) cacheB.set(s, javaToBedrock(s));
